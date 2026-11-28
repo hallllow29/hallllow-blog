@@ -63,13 +63,17 @@ theme = "PaperMod"
   url = "/whoami/"
   weight = 1
 [[menu.main]]
-  name = "write-ups"
+  name = "raids"
   url = "/posts/"
   weight = 2
 [[menu.main]]
-  name = "research"
+  name = "lore"
   url = "/research/"
   weight = 3
+[[menu.main]]
+  name = "arsenal"
+  url = "/arsenal/"
+  weight = 4
 
 # archive + search pages still exist (/archive/, /search/) but are kept out of the top nav
 

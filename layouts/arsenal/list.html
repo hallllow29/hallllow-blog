@@ -1,0 +1,23 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+
+{{- with .Content }}<div class="post-content" style="margin-bottom:1.6rem;">{{ . }}</div>{{ end }}
+
+<div class="hw-realm" style="margin:.2rem 0 1.6rem;">◇ Svartálfheim — forged in the dark</div>
+
+{{- with .Site.Data.arsenal }}
+<div class="hw-arsenal">
+  {{- range . }}
+  <a class="hw-relic" href="{{ .url | default "#" }}"{{ if .url }} target="_blank" rel="noopener noreferrer"{{ end }}>
+    <div class="rh"><span class="g">{{ .rune }}</span> {{ .name }}</div>
+    <p>{{ .desc }}</p>
+    <div class="meta"><span class="lang">{{ .lang }}</span><span>{{ .tag }}</span></div>
+  </a>
+  {{- end }}
+</div>
+{{- else }}
+<p class="wu-empty">The armoury is being forged — more to come.</p>
+{{- end }}
+{{- end }}

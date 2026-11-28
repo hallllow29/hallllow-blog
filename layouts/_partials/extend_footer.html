@@ -23,8 +23,8 @@
   var ctx=c.getContext('2d'), reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),fl=[];
   function resize(){W=window.innerWidth;H=window.innerHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
-    var n=reduce?0:Math.round(Math.min(170,W/10)); fl=[];
-    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.3+0.5,s:Math.random()*0.6+0.22,d:Math.random()*6.28,sw:Math.random()*0.8+0.2,a:Math.random()*0.45+0.3});}
+    var n=reduce?0:Math.round(Math.min(110,W/15)); fl=[];
+    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+0.5,s:Math.random()*0.5+0.2,d:Math.random()*6.28,sw:Math.random()*0.7+0.2,a:Math.random()*0.4+0.25});}
   var t0=performance.now();
   function draw(now){var t=now-t0;ctx.clearRect(0,0,W,H);
     for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*0.9;f.x+=Math.sin(t*0.0006+f.d)*f.sw*0.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;

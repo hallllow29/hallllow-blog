@@ -2,7 +2,7 @@
 /* LIGHT = aged maester's parchment.  DARK = carved runestone at night. */
 :root {
   --ink:#2a2318; --ink-dim:#5f543f; --ink-soft:#8a7c60;
-  --panel: rgba(243,236,220,.9); --panel-soft: rgba(247,241,227,.8);
+  --panel: rgba(242,235,219,.96); --panel-soft: rgba(246,240,226,.92);
   --hair: rgba(70,58,34,.18);
   --accent:#9a7420; --accent-strong:#86631a;
   --ochre:#9c2f2f; --ochre-bright:#b23a3a; --steel:#4f6476;
@@ -18,19 +18,19 @@
 }
 :root[data-theme="dark"] {
   --ink:#d9dee3; --ink-dim:#9aa0a7; --ink-soft:#747a82;
-  --panel: rgba(12,16,21,.82); --panel-soft: rgba(15,19,25,.64);
+  --panel: rgba(12,16,21,.94); --panel-soft: rgba(16,20,26,.84);
   --hair: rgba(255,255,255,.1);
   --accent:#c79a3e; --accent-strong:#e3bd66;
   --ochre:#a7323a; --ochre-bright:#d05660; --steel:#7f9cb0;
   --hero-ink:#f3eee3; --hero-sub:#bcd0de; --hero-shadow: 0 2px 22px rgba(0,0,0,.6);
-  --header-bg: rgba(8,10,13,.72);
-  --veil: linear-gradient(180deg, rgba(8,10,13,.12), rgba(8,10,13,.32) 55%, rgba(8,10,13,.6));
+  --header-bg: rgba(8,10,13,.86);
+  --veil: linear-gradient(180deg, rgba(8,10,13,.14), rgba(8,10,13,.34) 55%, rgba(8,10,13,.62));
   --hero-scrim: linear-gradient(90deg, rgba(8,10,13,.82) 2%, rgba(8,10,13,.5) 34%, transparent 62%);
   --banner-fade: linear-gradient(180deg, rgba(12,16,21,0) 30%, rgba(10,13,17,.9));
 }
 @media (prefers-color-scheme: dark) { :root[data-theme="auto"] {
   --ink:#d9dee3; --ink-dim:#9aa0a7; --ink-soft:#747a82;
-  --panel: rgba(12,16,21,.82); --panel-soft: rgba(15,19,25,.64); --hair: rgba(255,255,255,.1);
+  --panel: rgba(12,16,21,.94); --panel-soft: rgba(16,20,26,.84); --hair: rgba(255,255,255,.1);
   --accent:#c79a3e; --accent-strong:#e3bd66; --ochre:#a7323a; --ochre-bright:#d05660; --steel:#7f9cb0;
   --hero-ink:#f3eee3; --hero-sub:#bcd0de; --hero-shadow: 0 2px 22px rgba(0,0,0,.6);
   --header-bg: rgba(8,10,13,.72);
@@ -42,7 +42,7 @@
 /* ==================  SITE-WIDE WALLPAPER + SNOW  =================== */
 body.hw-on { background: transparent !important; overflow-x: hidden; }
 .hw-wall { position: fixed; inset: 0; z-index: -3;
-  background: var(--veil), url("/images/wallpaper.jpg") center / cover no-repeat fixed, #0a0b0c; }
+  background: var(--veil), url("/images/wallpaper.jpg") center / cover no-repeat, #0a0b0c; }
 .hw-veil { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: none; }
 #hw-snow { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
 
@@ -50,22 +50,33 @@ body.hw-on .nav, body.hw-on header.header { background: var(--header-bg); backdr
 
 /* ===== Header / brand: HALLLLOW ===== */
 .logo a { font-family: var(--display); color: var(--accent) !important; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
-#menu a { color: var(--ink-dim); }
-#menu a:hover, #menu .active, #menu a.active, #menu li.active a { color: var(--accent); }
-#menu .active::after { background: var(--accent) !important; }
+#menu li a { position: relative; color: var(--ink-dim); padding: .4rem .25rem; font-family: var(--mono); text-transform: uppercase; font-size: .78rem; letter-spacing: .18em; font-weight: 600; transition: color .15s ease; }
+#menu li a:hover { color: var(--accent); }
+#menu li a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--ochre)); transform: scaleX(0); transform-origin: left; transition: transform .26s ease; }
+#menu li a:hover::after { transform: scaleX(1); }
+#menu li a.active, #menu li.active a { color: var(--accent); }
+#menu li a.active::after, #menu li.active a::after { transform: scaleX(1); }
+/* themed tab icons (original line-icons, masked to the link colour) */
+#menu li a::before { content: ""; display: inline-block; width: 15px; height: 15px; margin-right: .5rem; vertical-align: -3px; background-color: currentColor; opacity: .92;
+  -webkit-mask: center / contain no-repeat var(--ic, none); mask: center / contain no-repeat var(--ic, none); }
+#menu li a:not([href]):before, #menu li a[href=""]::before { display: none; }
+#menu li a[href$="/whoami/"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M5 21c0-4 3-6 7-6s7 2 7 6'/%3E%3C/svg%3E"); }
+#menu li a[href$="/posts/"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4l6 6-2 2-6-6z'/%3E%3Cpath d='M10 4L4 10l2 2 6-6z'/%3E%3Cpath d='M4 20l5-5'/%3E%3Cpath d='M20 20l-5-5'/%3E%3C/svg%3E"); }
+#menu li a[href$="/research/"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6v14'/%3E%3Cpath d='M12 6C9.5 4 5.5 4 3 5.5v13C5.5 17 9.5 17 12 19'/%3E%3Cpath d='M12 6c2.5-2 6.5-2 9-.5v13c-2.5-1.5-6.5-1.5-9 .5'/%3E%3C/svg%3E"); }
+#menu li a[href$="/arsenal/"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='13' height='6' rx='1'/%3E%3Cpath d='M10.5 10v10'/%3E%3Cpath d='M8 20h5'/%3E%3C/svg%3E"); }
 
 /* ==================  INNER PAGES = GLASS/STONE PANELS  ================= */
 body.hw-on.list:not(.hw-home) main.main,
 body.hw-on .post-single {
-  background: var(--panel); backdrop-filter: blur(10px);
+  background: var(--panel);
   border: 1px solid var(--hair); border-radius: 16px;
   padding: clamp(1.4rem, 4vw, 2.8rem); margin-top: 2rem; margin-bottom: 3rem;
-  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  box-shadow: 0 20px 50px rgba(0,0,0,.32);
 }
 
 /* titles */
 .page-header h1, .post-title { font-family: var(--display); letter-spacing: .4px; color: var(--ink); }
-.page-header h1 { font-size: clamp(2rem, 5vw, 2.8rem); position: relative; padding-left: .85rem; }
+.page-header h1 { font-size: clamp(2rem, 5vw, 2.8rem); position: relative; padding-left: .9rem; text-transform: uppercase; letter-spacing: .06em; }
 .page-header h1::before { content: ""; position: absolute; left: 0; top: .12em; bottom: .12em; width: 4px; border-radius: 3px; background: linear-gradient(var(--accent), var(--ochre)); }
 .post-title { color: var(--accent); }
 .post-description { color: var(--ink-dim); }
@@ -129,7 +140,7 @@ body.hw-home main.main { max-width: none; width: 100%; padding: 0; margin: 0; }
 .hw-btn .rune { font-family: var(--mono); opacity: .85; }
 
 .hw-main { position: relative; z-index: 3; }
-.hw-band { padding-block: 4.6rem; background: var(--panel); backdrop-filter: blur(10px); border-top: 1px solid var(--hair); }
+.hw-band { padding-block: 4.6rem; background: var(--panel); border-top: 1px solid var(--hair); }
 .hw-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: .4rem; flex-wrap: wrap; }
 .hw-sec-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem,3.4vw,2.3rem); color: var(--ink); display: flex; align-items: center; gap: .75rem; letter-spacing: .4px; margin: 0; }
 .hw-sec-title .mark { color: var(--accent); font-family: var(--runic); font-size: .85em; }
@@ -217,13 +228,14 @@ body.hw-on .hw-reveal.in { opacity: 1; transform: none; }
 
 .wu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.3rem; }
 .wu-card { position: relative; display: flex; flex-direction: column; background: var(--panel-soft); border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .14s ease, border-color .15s ease, box-shadow .18s ease; }
-.wu-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 44px rgba(0,0,0,.45); }
+.wu-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 30px rgba(0,0,0,.3); }
 /* banner from featured.png */
 .wu-banner { position: relative; height: 150px; background-size: cover; background-position: center; }
 .wu-banner::after { content: ""; position: absolute; inset: 0; background: var(--banner-fade); }
-.wu-banner.noimg { background: linear-gradient(135deg, rgba(199,154,62,.18), rgba(167,50,58,.14)); }
-.wu-pill { position: absolute; top: .7rem; right: .7rem; z-index: 2; font-family: var(--mono); font-size: .68rem; font-weight: 600; padding: .22rem .6rem; border-radius: 999px; letter-spacing: .04em; backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.18); }
-.wu-os { position: absolute; top: .7rem; left: .7rem; z-index: 2; font-family: var(--mono); font-size: .68rem; color: #eef1f4; background: rgba(8,10,13,.5); border: 1px solid rgba(255,255,255,.16); padding: .22rem .55rem; border-radius: 999px; display: inline-flex; align-items: center; gap: .35rem; backdrop-filter: blur(6px); }
+.wu-banner.noimg { background: linear-gradient(135deg, rgba(199,154,62,.2), rgba(167,50,58,.16)), var(--panel-soft); }
+.wu-banner.noimg::before { content: "ᚺ"; position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; font-family: var(--runic); font-size: 3.6rem; color: rgba(199,154,62,.26); text-shadow: 0 2px 10px rgba(0,0,0,.25); letter-spacing: .3em; }
+.wu-pill { position: absolute; top: .7rem; right: .7rem; z-index: 2; font-family: var(--mono); font-size: .68rem; font-weight: 600; padding: .22rem .6rem; border-radius: 999px; letter-spacing: .04em; border: 1px solid rgba(255,255,255,.2); }
+.wu-os { position: absolute; top: .7rem; left: .7rem; z-index: 2; font-family: var(--mono); font-size: .68rem; color: #eef1f4; background: rgba(8,10,13,.62); border: 1px solid rgba(255,255,255,.16); padding: .22rem .55rem; border-radius: 999px; display: inline-flex; align-items: center; gap: .35rem; }
 .wu-os .dot { width: 6px; height: 6px; border-radius: 50%; }
 .wu-os.win .dot { background: var(--steel); } .wu-os.nix .dot { background: var(--accent); }
 .wu-card-body { flex: 1 1 auto; padding: 1rem 1.15rem .4rem; }

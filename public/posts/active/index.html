@@ -10,7 +10,7 @@
 <meta name="description" content="HTB Active (Easy). Anonymous SMB access to a Replication share leaks a GPP-encrypted password for svc_tgs, decrypted to reach the Users share and user.txt, then Kerberoasting the SPN-enabled Administrator account cracks to full domain compromise.">
 <meta name="author" content="hallllow">
 <link rel="canonical" href="http://localhost:1313/posts/active/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.2a4b342872d1d148f36799e1b324b8d6918d0d8e2d1b06a1ca0211345f0ee577.css" integrity="sha256-Kks0KHLR0UjzZ5nhsyS41pGNDY4tGwahygIRNF8O5Xc=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.3489aed264cf5aee50566933153bc9df9ab47c3a3e45d53a30498ff1d6d75cac.css" integrity="sha256-NImu0mTPWu5QVmkzFTvJ35q0fDo&#43;RdU6MEmP8dbXXKw=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -73,13 +73,18 @@
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/" title="write-ups">
-                    <span>write-ups</span>
+                <a href="http://localhost:1313/posts/" title="raids">
+                    <span>raids</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/research/" title="research">
-                    <span>research</span>
+                <a href="http://localhost:1313/research/" title="lore">
+                    <span>lore</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/arsenal/" title="arsenal">
+                    <span>arsenal</span>
                 </a>
             </li>
         </ul>
@@ -95,7 +100,7 @@
                 stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
                 <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
-            <a href="/posts/">write-ups</a>
+            <a href="/posts/">Raids</a>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
         <polyline points="9 18 15 12 9 6"></polyline>
@@ -274,8 +279,8 @@
   var ctx=c.getContext('2d'), reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),fl=[];
   function resize(){W=window.innerWidth;H=window.innerHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
-    var n=reduce?0:Math.round(Math.min(170,W/10)); fl=[];
-    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.3+0.5,s:Math.random()*0.6+0.22,d:Math.random()*6.28,sw:Math.random()*0.8+0.2,a:Math.random()*0.45+0.3});}
+    var n=reduce?0:Math.round(Math.min(110,W/15)); fl=[];
+    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+0.5,s:Math.random()*0.5+0.2,d:Math.random()*6.28,sw:Math.random()*0.7+0.2,a:Math.random()*0.4+0.25});}
   var t0=performance.now();
   function draw(now){var t=now-t0;ctx.clearRect(0,0,W,H);
     for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*0.9;f.x+=Math.sin(t*0.0006+f.d)*f.sw*0.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;

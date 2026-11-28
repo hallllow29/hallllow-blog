@@ -32,6 +32,9 @@
     <loc>http://localhost:1313/tags/pivoting/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>http://localhost:1313/posts/</loc>
+    <lastmod>2026-11-27T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/tags/redis/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
@@ -39,9 +42,6 @@
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/</loc>
-    <lastmod>2026-11-27T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/posts/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/acl-abuse/</loc>
@@ -290,13 +290,15 @@
     <loc>http://localhost:1313/research/cve-2026-14236/</loc>
     <lastmod>2026-07-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/open-redirect/</loc>
-    <lastmod>2026-07-27T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>http://localhost:1313/research/</loc>
     <lastmod>2026-07-27T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>http://localhost:1313/tags/open-redirect/</loc>
+    <lastmod>2026-07-27T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/archive/</loc>
+  </url><url>
+    <loc>http://localhost:1313/arsenal/</loc>
   </url><url>
     <loc>http://localhost:1313/search/</loc>
   </url><url>
