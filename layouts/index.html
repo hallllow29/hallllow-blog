@@ -1,41 +1,153 @@
 {{- define "main" }}
 {{- $me := .Site.Params.author | default .Site.Title }}
-<section class="hero">
-  <div class="term">
-    <div class="term-bar">
-      <span class="term-dots"><i></i><i></i><i></i></span>
-      <span class="term-title">{{ $me }}@blog: ~</span>
-    </div>
 
-    {{- $logo := resources.Get "images/logo.png" }}
-    <img class="term-avatar"
-      src="{{ with $logo }}{{ .RelPermalink }}{{ else }}{{ "images/logo.png" | relURL }}{{ end }}"
-      alt="{{ $me }}" width="120" height="120" loading="eager">
+{{/* ---- page-wide Norse wallpaper + snow (home only) ---- */}}
+<div class="hw-wall"></div>
+<div class="hw-veil"></div>
+<canvas id="hw-snow"></canvas>
 
-    <div class="term-body">
-      <p class="t-line"><span class="t-prompt">guest@blog<span class="t-path">:~</span>$</span> <span class="t-cmd">whoami</span></p>
-      <p class="t-out"><span class="t-name">{{ $me }}</span>{{ with .Site.Params.roles }} <span class="t-dim">— {{ . }}</span>{{ end }}</p>
+<section class="hw-hero">
+  <div class="hw-hero-shade"></div>
 
-      <p class="t-line"><span class="t-prompt">guest@blog<span class="t-path">:~</span>$</span> <span class="t-cmd">cat about.txt</span></p>
-      {{- with .Site.Params.intro1 }}<p class="t-out">{{ . }}</p>{{ end }}
-      {{- with .Site.Params.intro2 }}<p class="t-out">{{ . }}</p>{{ end }}
+  <svg class="hw-seal" viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="ring" cx="60" cy="60" r="56" stroke-width="1"></circle>
+    <circle class="ring" cx="60" cy="60" r="44" stroke-width="1"></circle>
+    <defs><path id="hwrc" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"></path></defs>
+    <text class="ring-txt"><textPath href="#hwrc" startOffset="0">ᚱᛟᛟᛏ · ᛏᛟ · ᚲᚱᛟᚹᚾ · ᚹᚺᛟᚨᛗᛁ · </textPath></text>
+    <path class="bind" d="M60 34 L60 86 M60 34 L48 48 M60 34 L72 48 M60 60 L46 70 M60 60 L74 70 M52 86 L68 86"></path>
+  </svg>
 
-      <p class="t-line"><span class="t-prompt">guest@blog<span class="t-path">:~</span>$</span> <span class="t-cmd">ls ~/</span></p>
-      <p class="t-out t-ls">
-        <a href="{{ "posts" | relLangURL }}">write-ups/</a>
-        <a href="{{ "research" | relLangURL }}">research/</a>
-        <a href="{{ "whoami" | relLangURL }}">whoami/</a>
-      </p>
-
-      {{- with .Site.Params.socialIcons }}
-      <p class="t-line"><span class="t-prompt">guest@blog<span class="t-path">:~</span>$</span> <span class="t-cmd">cat contact.txt</span></p>
-      <p class="t-out t-social">
-        {{- range . }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a> {{ end }}
-      </p>
-      {{- end }}
-
-      <p class="t-line"><span class="t-prompt">guest@blog<span class="t-path">:~</span>$</span> <span class="t-cursor" aria-hidden="true"></span></p>
+  <div class="hw-wrap hw-hero-in">
+    <div class="hw-eyebrow">// offensive security <span class="rune">ᚾᛁᚦᚺᛟᚷᚷᚱ</span></div>
+    <h1 class="hw-title">Up the frozen peaks,<br><span class="blood">root</span> to <em>crown</em>.</h1>
+    <div class="hw-motto">ᚠᚱᛟᛗ · ᚺᛖᛚᚺᛖᛁᛗ · ᛏᛟ · ᚨᛋᚷᚨᚱᚦ</div>
+    <div class="hw-cap">from helheim to asgard — foothold to domain admin</div>
+    {{- with .Site.Params.intro1 }}<p class="hw-lede">{{ . | safeHTML }}</p>{{ else }}
+    <p class="hw-lede"><b>I climb Active Directory.</b> Write-ups from the boxes and CTFs I break, the CVEs I trip over, and notes from every rabbit hole — strictly offensive, from the roots up.</p>{{ end }}
+    {{- with .Site.Params.roles }}
+    <div class="hw-roles">
+      {{- range split . "·" }}<span class="chip">{{ . | trim " " }}</span>{{ end }}
+    </div>{{ end }}
+    <div class="hw-cta">
+      <a class="hw-btn hw-btn-solid" href="{{ "posts" | relLangURL }}">Read the sagas</a>
+      <a class="hw-btn hw-btn-ghost" href="{{ "whoami" | relLangURL }}"><span class="rune">ᚹ</span> whoami</a>
     </div>
   </div>
 </section>
+
+<div class="hw-main">
+  {{/* ---------- whoami saga card ---------- */}}
+  <section class="hw-band">
+    <div class="hw-wrap hw-saga-grid">
+      <div class="hw-portrait hw-reveal">
+        {{- $logo := resources.Get "images/logo.png" }}
+        <div class="frame"><img src="{{ with $logo }}{{ .RelPermalink }}{{ else }}{{ "images/logo.png" | relURL }}{{ end }}" alt="{{ $me }}"></div>
+        <svg class="runering" viewBox="0 0 238 238" aria-hidden="true">
+          <defs><path id="hwpr" d="M119,119 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"></path></defs>
+          <text><textPath href="#hwpr" startOffset="0">ᚺᚨᛚᛚᛚᛚᛟᚹ · ᚱᛖᛞ · ᛏᛖᚨᛗ · ᚨᚲᛏᛁᚹᛖ · ᛞᛁᚱᛖᚲᛏᛟᚱᚤ · ᛟᚠᚠᛖᚾᛊᛁᚹᛖ · </textPath></text>
+        </svg>
+      </div>
+      <div class="hw-saga-body hw-reveal">
+        <div class="hw-kenning">ᚹ whoami — the one who climbs</div>
+        <div class="hw-name">{{ $me | upper }}</div>
+        {{- with .Site.Params.intro2 }}<p class="hw-bio">{{ . | safeHTML }}</p>{{ else }}
+        <p class="hw-bio">I'm a <b>red teamer</b> and relentless <b>Active Directory</b> enthusiast. My nights go to breaking boxes, chaining CVEs and dragging low-priv footholds all the way up to Domain Admin — then writing down exactly how, so the next climber moves faster.</p>{{ end }}
+        <div class="hw-attrs">
+          <div class="hw-attr"><span class="g">ᛉ</span><div><div class="k">Class</div><div class="v">Red Teamer</div></div></div>
+          <div class="hw-attr"><span class="g">ᚨ</span><div><div class="k">Focus</div><div class="v">Active Directory</div></div></div>
+          <div class="hw-attr"><span class="g">ᛊ</span><div><div class="k">Allegiance</div><div class="v">Offensive</div></div></div>
+          <div class="hw-attr"><span class="g">ᚱ</span><div><div class="k">Rank</div><div class="v">Student, climbing</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* ---------- latest raids: built from real posts ---------- */}}
+  {{- $dmap := dict "easy" "easy" "medium" "med" "hard" "hard" "insane" "insane" }}
+  {{- $posts := where .Site.RegularPages "Section" "posts" }}
+  {{- if $posts }}
+  <section class="hw-band">
+    <div class="hw-wrap">
+      <div class="hw-sec-head hw-reveal">
+        <h2 class="hw-sec-title"><span class="mark">ᚱ</span> Latest raids</h2>
+        <a class="hw-seelink" href="{{ "posts" | relLangURL }}">all write-ups →</a>
+      </div>
+      <div class="hw-realm hw-reveal">◇ Midgard — boxes &amp; CTFs, freshly rooted</div>
+      <div class="hw-ops">
+        {{- range first 4 $posts }}
+        {{- $os := cond (eq (lower (.Params.os | default "")) "windows") "win" "nix" }}
+        {{- $dc := index $dmap (lower (.Params.difficulty | default "medium")) | default "med" }}
+        <a class="hw-op hw-reveal" href="{{ .Permalink }}">
+          <div class="op-top">
+            <span class="os {{ $os }}"><span class="dot"></span>{{ .Params.os | default "box" }}</span>
+            {{- with .Params.difficulty }}<span class="diff {{ $dc }}">{{ . }}</span>{{ end }}
+          </div>
+          <div class="op-body">
+            <div class="op-name">{{ .Title | replaceRE "(?i)^htb\\s*-\\s*" "" }}</div>
+            <p class="op-desc">{{ .Params.description | default .Summary | truncate 128 }}</p>
+          </div>
+          {{- with .Params.tags }}
+          <div class="tags">{{ range first 3 . }}<span class="tag">{{ . }}</span>{{ end }}</div>
+          {{- end }}
+          <div class="op-foot">
+            <span>{{ .Date.Format "2006" }}{{ with .Params.categories }} · {{ index . 0 }}{{ end }}</span>
+            <span class="read">read →</span>
+          </div>
+        </a>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{/* ---------- arsenal: from data/arsenal.yaml ---------- */}}
+  {{- with .Site.Data.arsenal }}
+  <section class="hw-band">
+    <div class="hw-wrap">
+      <div class="hw-sec-head hw-reveal">
+        <h2 class="hw-sec-title"><span class="mark">ᛗ</span> Arsenal</h2>
+        {{- with site.Params.socialIcons }}{{ range . }}{{ if eq .name "github" }}<a class="hw-seelink" href="{{ .url }}">github →</a>{{ end }}{{ end }}{{ end }}
+      </div>
+      <div class="hw-realm hw-reveal">◇ Svartálfheim — tools forged in the dark</div>
+      <div class="hw-arsenal">
+        {{- range . }}
+        <a class="hw-relic hw-reveal" href="{{ .url | default "#" }}">
+          <div class="rh"><span class="g">{{ .rune }}</span> {{ .name }}</div>
+          <p>{{ .desc }}</p>
+          <div class="meta"><span class="lang">{{ .lang }}</span><span>{{ .tag }}</span></div>
+        </a>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+</div>
+
+<script>
+(function(){
+  try{ document.body.classList.add('hw-on'); }catch(e){}
+
+  /* reveal on scroll */
+  var els=[].slice.call(document.querySelectorAll('.hw-reveal'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12});
+    els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e);});
+  } else { els.forEach(function(e){e.classList.add('in');}); }
+
+  /* page-wide snow */
+  var c=document.getElementById('hw-snow'); if(!c) return;
+  var ctx=c.getContext('2d'), reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),fl=[];
+  function resize(){W=window.innerWidth;H=window.innerHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=reduce?0:Math.round(Math.min(190,W/9)); fl=[];
+    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+0.6,s:Math.random()*0.7+0.25,d:Math.random()*6.28,sw:Math.random()*0.8+0.2,a:Math.random()*0.5+0.35});}
+  var t0=performance.now();
+  function draw(now){var t=now-t0;ctx.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*0.9;f.x+=Math.sin(t*0.0006+f.d)*f.sw*0.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(233,240,246,'+f.a+')';ctx.fill();}
+    requestAnimationFrame(draw);}
+  window.addEventListener('resize',resize);resize();
+  if(!reduce)requestAnimationFrame(draw);
+})();
+</script>
 {{- end }}
