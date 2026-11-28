@@ -17,7 +17,7 @@ a master&rsquo;s in Information Security at FCUP. Along the way I picked up my C
 eJPTv2, and TryHackMe&rsquo;s PT1.">
 <meta name="author" content="hallllow">
 <link rel="canonical" href="http://localhost:1313/whoami/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.c8f30aa586be0b066fdefa5936bf762cd6decb42027ffce15ff126727c5e6f33.css" integrity="sha256-yPMKpYa&#43;CwZv3vpZNr92LNbey0ICf/zhX/EmcnxebzM=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.2a4b342872d1d148f36799e1b324b8d6918d0d8e2d1b06a1ca0211345f0ee577.css" integrity="sha256-Kks0KHLR0UjzZ5nhsyS41pGNDY4tGwahygIRNF8O5Xc=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -35,7 +35,13 @@ eJPTv2, and TryHackMe&rsquo;s PT1.">
         }
 
     </style>
-</noscript><link rel="preconnect" href="https://fonts.googleapis.com">
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "light") {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 
@@ -45,6 +51,28 @@ eJPTv2, and TryHackMe&rsquo;s PT1.">
     <nav class="header-nav">
         <div class="logo">
             <a href="http://localhost:1313/" accesskey="h" title="hallllow (Alt + H)">hallllow</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
         </div>
         <ul id="menu" class="menu">
             <li>
@@ -65,19 +93,30 @@ eJPTv2, and TryHackMe&rsquo;s PT1.">
         </ul>
     </nav>
 </header>
-<main class="main"> 
-<header class="page-header"><nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
-        <polyline points="9 18 15 12 9 6"></polyline>
-    </svg>
-</nav>
-  <h1>
-    whoami
-  </h1>
-</header>
-<div class="post-content md-content"><p>Hey, I&rsquo;m hallllow.</p>
+<main class="main">
+<div class="hw-whoami">
+  <div class="hw-saga-grid">
+    <div class="hw-portrait">
+      <div class="frame"><img src="/images/logo.png" alt="hallllow"></div>
+      <svg class="runering" viewBox="0 0 238 238" aria-hidden="true">
+        <defs><path id="wpr" d="M119,119 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"></path></defs>
+        <text><textPath href="#wpr" startOffset="0">ᚺᚨᛚᛚᛚᛚᛟᚹ · ᚱᛖᛞ · ᛏᛖᚨᛗ · ᚨᚲᛏᛁᚹᛖ · ᛞᛁᚱᛖᚲᛏᛟᚱᚤ · ᛟᚠᚠᛖᚾᛊᛁᚹᛖ · </textPath></text>
+      </svg>
+    </div>
+    <div>
+      <div class="hw-kenning">ᚹ whoami — the one who climbs</div>
+      <div class="hw-name">HALLLLOW</div>
+      <div class="hw-titles">Red teamer · Breaker of domains · Student of the offensive arts</div>
+      <div class="hw-attrs" style="margin-top:1.3rem">
+        <div class="hw-attr"><span class="g">ᛉ</span><div><div class="k">Class</div><div class="v">Red Teamer</div></div></div>
+        <div class="hw-attr"><span class="g">ᚨ</span><div><div class="k">Focus</div><div class="v">Active Directory</div></div></div>
+        <div class="hw-attr"><span class="g">ᛊ</span><div><div class="k">Allegiance</div><div class="v">Offensive</div></div></div>
+        <div class="hw-attr"><span class="g">ᚱ</span><div><div class="k">Rank</div><div class="v">Student, climbing</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hw-bio" style="max-width:none;margin-top:2.2rem"><p>Hey, I&rsquo;m hallllow.</p>
 <p>Before any of this, I spent 6.5 years in the military, including two
 deployments: one in Afghanistan and one in Romania. That&rsquo;s where I got used to
 working under pressure and paying attention to detail, and it&rsquo;s a big part of
@@ -89,8 +128,16 @@ eJPTv2, and TryHackMe&rsquo;s PT1.</p>
 teaming and Active Directory are what I keep coming back to.</p>
 <p>This blog is where I dump my write-ups, notes, and whatever research I find
 worth sharing.</p>
+</div>
 
-
+  <div class="hw-honours">
+    <span class="sigil">CCNA</span>
+    <span class="sigil">eJPTv2</span>
+    <span class="sigil">THM PT1</span>
+    <span class="sigil">MSc Information Security — FCUP</span>
+    <span class="sigil">BSc InfoSec &amp; Networks — ESTG</span>
+    <span class="sigil">6.5 yrs military</span>
+  </div>
 </div>
     </main>
     
@@ -192,6 +239,19 @@ worth sharing.</p>
             toplink.classList.add("hidden");
         }
     };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
 
 </script>
 </body>

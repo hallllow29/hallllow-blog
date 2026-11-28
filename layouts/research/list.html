@@ -32,13 +32,15 @@
       {{- range $p := $group }}
         {{- $tagline := delimit (first 3 (default (slice) $p.Params.tags)) " · " }}
         {{- $search := lower (printf "%s %s %s" $p.Title (delimit (default (slice) $p.Params.tags) " ") (delimit (default (slice) $p.Params.categories) " ")) }}
+        {{- $cover := $p.Resources.GetMatch "featured.*" }}
         <a class="wu-card" href="{{ $p.RelPermalink }}" data-search="{{ $search }}">
+          <div class="wu-banner{{ if not $cover }} noimg{{ end }}"{{ with $cover }} style="background-image:url('{{ (.Fill "600x300").RelPermalink }}')"{{ end }}></div>
           <div class="wu-card-body">
             <h3 class="wu-title">{{ $p.Title }}</h3>
             {{- with $tagline }}<p class="wu-sub">{{ . }}</p>{{ end }}
             <p class="wu-meta">{{ $p.Date.Format "Jan 2, 2006" }}</p>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-foot"><span>Read →</span></div>
         </a>
       {{- end }}
     </div>

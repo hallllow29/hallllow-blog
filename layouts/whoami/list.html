@@ -1,0 +1,37 @@
+{{- define "main" }}
+{{- $me := .Site.Params.author | default "hallllow" }}
+<div class="hw-whoami">
+  <div class="hw-saga-grid">
+    <div class="hw-portrait">
+      {{- $logo := resources.Get "images/logo.png" }}
+      <div class="frame"><img src="{{ with $logo }}{{ .RelPermalink }}{{ else }}{{ "images/logo.png" | relURL }}{{ end }}" alt="{{ $me }}"></div>
+      <svg class="runering" viewBox="0 0 238 238" aria-hidden="true">
+        <defs><path id="wpr" d="M119,119 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"></path></defs>
+        <text><textPath href="#wpr" startOffset="0">ᚺᚨᛚᛚᛚᛚᛟᚹ · ᚱᛖᛞ · ᛏᛖᚨᛗ · ᚨᚲᛏᛁᚹᛖ · ᛞᛁᚱᛖᚲᛏᛟᚱᚤ · ᛟᚠᚠᛖᚾᛊᛁᚹᛖ · </textPath></text>
+      </svg>
+    </div>
+    <div>
+      <div class="hw-kenning">ᚹ whoami — the one who climbs</div>
+      <div class="hw-name">{{ $me | upper }}</div>
+      <div class="hw-titles">Red teamer · Breaker of domains · Student of the offensive arts</div>
+      <div class="hw-attrs" style="margin-top:1.3rem">
+        <div class="hw-attr"><span class="g">ᛉ</span><div><div class="k">Class</div><div class="v">Red Teamer</div></div></div>
+        <div class="hw-attr"><span class="g">ᚨ</span><div><div class="k">Focus</div><div class="v">Active Directory</div></div></div>
+        <div class="hw-attr"><span class="g">ᛊ</span><div><div class="k">Allegiance</div><div class="v">Offensive</div></div></div>
+        <div class="hw-attr"><span class="g">ᚱ</span><div><div class="k">Rank</div><div class="v">Student, climbing</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hw-bio" style="max-width:none;margin-top:2.2rem">{{ .Content }}</div>
+
+  <div class="hw-honours">
+    <span class="sigil">CCNA</span>
+    <span class="sigil">eJPTv2</span>
+    <span class="sigil">THM PT1</span>
+    <span class="sigil">MSc Information Security — FCUP</span>
+    <span class="sigil">BSc InfoSec &amp; Networks — ESTG</span>
+    <span class="sigil">6.5 yrs military</span>
+  </div>
+</div>
+{{- end }}

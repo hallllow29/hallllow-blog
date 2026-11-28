@@ -10,7 +10,7 @@
 <meta name="description" content="write-ups - hallllow">
 <meta name="author" content="hallllow">
 <link rel="canonical" href="http://localhost:1313/posts/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.c8f30aa586be0b066fdefa5936bf762cd6decb42027ffce15ff126727c5e6f33.css" integrity="sha256-yPMKpYa&#43;CwZv3vpZNr92LNbey0ICf/zhX/EmcnxebzM=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.2a4b342872d1d148f36799e1b324b8d6918d0d8e2d1b06a1ca0211345f0ee577.css" integrity="sha256-Kks0KHLR0UjzZ5nhsyS41pGNDY4tGwahygIRNF8O5Xc=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -28,7 +28,13 @@
         }
 
     </style>
-</noscript><link rel="preconnect" href="https://fonts.googleapis.com">
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "light") {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 
@@ -38,6 +44,28 @@
     <nav class="header-nav">
         <div class="logo">
             <a href="http://localhost:1313/" accesskey="h" title="hallllow (Alt + H)">hallllow</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
         </div>
         <ul id="menu" class="menu">
             <li>
@@ -71,112 +99,148 @@
     <h2 class="wu-group-title">HackTheBox</h2>
     <div class="wu-grid">
         <a class="wu-card" href="/posts/reddish/" data-search="htb - reddish node-red docker pivoting ligolo rsync redis crontab docker-escape hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Reddish</h3><p class="wu-sub">node-red · docker · pivoting</p><p class="wu-meta">Linux · Insane</p>
+          <div class="wu-banner" style="background-image:url('/posts/reddish/featured_hu_c8ba1f23e78cd64c.png')"><span class="wu-os nix"><span class="dot"></span>Linux</span><span class="wu-pill diff insane">Insane</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Reddish</h3><p class="wu-sub">node-red · docker · pivoting</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/manager/" data-search="htb - manager active-directory mssql adcs esc7 password-spraying acl-abuse hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Manager</h3><p class="wu-sub">active-directory · mssql · adcs</p><p class="wu-meta">Windows · Medium</p>
+          <div class="wu-banner" style="background-image:url('/posts/manager/featured_hu_47a520f82173e52b.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff med">Medium</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Manager</h3><p class="wu-sub">active-directory · mssql · adcs</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/driver/" data-search="htb - driver smb responder scf netntlm ricoh-driver metasploit hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Driver</h3><p class="wu-sub">smb · responder · scf</p><p class="wu-meta">Windows · Easy</p>
+          <div class="wu-banner" style="background-image:url('/posts/driver/featured_hu_54c31bdb394767a7.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff easy">Easy</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Driver</h3><p class="wu-sub">smb · responder · scf</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/redelegate/" data-search="htb - redelegate active-directory keepass password-spraying acl-abuse constrained-delegation dcsync hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Redelegate</h3><p class="wu-sub">active-directory · keepass · password-spraying</p><p class="wu-meta">Windows · Hard</p>
+          <div class="wu-banner" style="background-image:url('/posts/redelegate/featured_hu_55c181b0727ebb2c.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff hard">Hard</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Redelegate</h3><p class="wu-sub">active-directory · keepass · password-spraying</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/craft/" data-search="htb - craft eval-injection gogs api mysql hashicorp-vault ssh hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Craft</h3><p class="wu-sub">eval-injection · gogs · api</p><p class="wu-meta">Linux · Medium</p>
+          <div class="wu-banner" style="background-image:url('/posts/craft/featured_hu_32b4552ecd71e678.png')"><span class="wu-os nix"><span class="dot"></span>Linux</span><span class="wu-pill diff med">Medium</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Craft</h3><p class="wu-sub">eval-injection · gogs · api</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/voleur/" data-search="htb - voleur active-directory kerberoasting writespn dpapi ad-recycle-bin ntds hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Voleur</h3><p class="wu-sub">active-directory · kerberoasting · writespn</p><p class="wu-meta">Windows · Medium</p>
+          <div class="wu-banner" style="background-image:url('/posts/voleur/featured_hu_122980d03999a761.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff med">Medium</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Voleur</h3><p class="wu-sub">active-directory · kerberoasting · writespn</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/ghost/" data-search="htb - ghost active-directory ldap-injection command-injection adfs golden-saml mssql golden-ticket dcsync hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Ghost</h3><p class="wu-sub">active-directory · ldap-injection · command-injection</p><p class="wu-meta">Windows · Insane</p>
+          <div class="wu-banner" style="background-image:url('/posts/ghost/featured_hu_aedeb2104fcc30e1.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff insane">Insane</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Ghost</h3><p class="wu-sub">active-directory · ldap-injection · command-injection</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/metatwo/" data-search="htb - metatwo wordpress sqli xxe ftp passpie password-cracking hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">MetaTwo</h3><p class="wu-sub">wordpress · sqli · xxe</p><p class="wu-meta">Linux · Easy</p>
+          <div class="wu-banner" style="background-image:url('/posts/metatwo/featured_hu_274dc5e5884b35bd.png')"><span class="wu-os nix"><span class="dot"></span>Linux</span><span class="wu-pill diff easy">Easy</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">MetaTwo</h3><p class="wu-sub">wordpress · sqli · xxe</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/authority/" data-search="htb - authority active-directory adcs esc1 ansible-vault responder ldap hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Authority</h3><p class="wu-sub">active-directory · adcs · esc1</p><p class="wu-meta">Windows · Medium</p>
+          <div class="wu-banner" style="background-image:url('/posts/authority/featured_hu_58f797fe2e60306e.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff med">Medium</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Authority</h3><p class="wu-sub">active-directory · adcs · esc1</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/delivery/" data-search="htb - delivery osticket mattermost hashcat-rules hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Delivery</h3><p class="wu-sub">osticket · mattermost · hashcat-rules</p><p class="wu-meta">Linux · Easy</p>
+          <div class="wu-banner" style="background-image:url('/posts/delivery/featured_hu_2b3e17b8759503d9.png')"><span class="wu-os nix"><span class="dot"></span>Linux</span><span class="wu-pill diff easy">Easy</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Delivery</h3><p class="wu-sub">osticket · mattermost · hashcat-rules</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/remote/" data-search="htb - remote nfs umbraco printspoofer hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Remote</h3><p class="wu-sub">nfs · umbraco · printspoofer</p><p class="wu-meta">Windows · Easy</p>
+          <div class="wu-banner" style="background-image:url('/posts/remote/featured_hu_faf3875efa94ba58.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff easy">Easy</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Remote</h3><p class="wu-sub">nfs · umbraco · printspoofer</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/active/" data-search="htb - active active-directory gpp-password kerberoasting hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Active</h3><p class="wu-sub">active-directory · gpp-password · kerberoasting</p><p class="wu-meta">Windows · Easy</p>
+          <div class="wu-banner" style="background-image:url('/posts/active/featured_hu_fdaeb5c1e03369c9.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff easy">Easy</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Active</h3><p class="wu-sub">active-directory · gpp-password · kerberoasting</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/administrator/" data-search="htb - administrator active-directory bloodhound acl-abuse dcsync hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Administrator</h3><p class="wu-sub">active-directory · bloodhound · acl-abuse</p><p class="wu-meta">Windows · Medium</p>
+          <div class="wu-banner" style="background-image:url('/posts/administrator/featured_hu_cc1c36f52d3e5b23.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff med">Medium</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Administrator</h3><p class="wu-sub">active-directory · bloodhound · acl-abuse</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/soccer/" data-search="htb - soccer file-upload websocket-sqli gtfobins hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Soccer</h3><p class="wu-sub">file-upload · websocket-sqli · gtfobins</p><p class="wu-meta">Linux · Easy</p>
+          <div class="wu-banner" style="background-image:url('/posts/soccer/featured_hu_fc33bb0978ffcea3.png')"><span class="wu-os nix"><span class="dot"></span>Linux</span><span class="wu-pill diff easy">Easy</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Soccer</h3><p class="wu-sub">file-upload · websocket-sqli · gtfobins</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/forest/" data-search="htb - forest asrep-roasting acl-abuse dcsync hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Forest</h3><p class="wu-sub">asrep-roasting · acl-abuse · dcsync</p><p class="wu-meta">Windows · Easy</p>
+          <div class="wu-banner" style="background-image:url('/posts/forest/featured_hu_678ffdc03485daa1.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff easy">Easy</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Forest</h3><p class="wu-sub">asrep-roasting · acl-abuse · dcsync</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/media/" data-search="htb - media llmnr-poisoning file-upload symlink hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Media</h3><p class="wu-sub">llmnr-poisoning · file-upload · symlink</p><p class="wu-meta">Windows · Medium</p>
+          <div class="wu-banner" style="background-image:url('/posts/media/featured_hu_3da4ccf01de89c2a.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff med">Medium</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Media</h3><p class="wu-sub">llmnr-poisoning · file-upload · symlink</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/tombwatcher/" data-search="htb - tombwatcher active-directory kerberoasting gmsa adcs hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">TombWatcher</h3><p class="wu-sub">active-directory · kerberoasting · gmsa</p><p class="wu-meta">Windows · Medium</p>
+          <div class="wu-banner" style="background-image:url('/posts/tombwatcher/featured_hu_b0ca08ae08fa659b.png')"><span class="wu-os win"><span class="dot"></span>Windows</span><span class="wu-pill diff med">Medium</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">TombWatcher</h3><p class="wu-sub">active-directory · kerberoasting · gmsa</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/postman/" data-search="htb - postman redis webmin ssh hackthebox">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Postman</h3><p class="wu-sub">redis · webmin · ssh</p><p class="wu-meta">Linux · Easy</p>
+          <div class="wu-banner" style="background-image:url('/posts/postman/featured_hu_fb7ee4e1bfd087db.png')"><span class="wu-os nix"><span class="dot"></span>Linux</span><span class="wu-pill diff easy">Easy</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Postman</h3><p class="wu-sub">redis · webmin · ssh</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
     </div>
   </section>
@@ -184,16 +248,20 @@
     <h2 class="wu-group-title">CTF&#39;s</h2>
     <div class="wu-grid">
         <a class="wu-card" href="/posts/ma/" data-search="hack.lu - ma active-directory kerberoasting gmsa golden-ticket sid-history hack.lu">
-          <div class="wu-card-body">
-            <h3 class="wu-title">MA</h3><p class="wu-sub">active-directory · kerberoasting · gmsa</p><p class="wu-meta">Windows</p>
+          <div class="wu-banner noimg"><span class="wu-os win"><span class="dot"></span>Windows</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">MA</h3><p class="wu-sub">active-directory · kerberoasting · gmsa</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
         <a class="wu-card" href="/posts/technical-debt/" data-search="hack.lu - technical debt active-directory gpo-abuse adcs wsus dns-hijack hack.lu">
-          <div class="wu-card-body">
-            <h3 class="wu-title">Technical Debt</h3><p class="wu-sub">active-directory · gpo-abuse · adcs</p><p class="wu-meta">Windows</p>
+          <div class="wu-banner noimg"><span class="wu-os win"><span class="dot"></span>Windows</span>
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-body">
+            <h3 class="wu-title">Technical Debt</h3><p class="wu-sub">active-directory · gpo-abuse · adcs</p>
+          </div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
     </div>
   </section>
@@ -320,6 +388,19 @@
             toplink.classList.add("hidden");
         }
     };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
 
 </script>
 </body>

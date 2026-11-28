@@ -30,13 +30,19 @@
         {{- with $p.Params.os }}{{ $meta = $meta | append . }}{{ end }}
         {{- with $p.Params.difficulty }}{{ $meta = $meta | append . }}{{ end }}
         {{- $search := lower (printf "%s %s %s" $p.Title (delimit (default (slice) $p.Params.tags) " ") (delimit (default (slice) $p.Params.categories) " ")) }}
+        {{- $cover := $p.Resources.GetMatch "featured.*" }}
+        {{- $os := cond (eq (lower (default "" $p.Params.os)) "windows") "win" "nix" }}
+        {{- $dc := index (dict "easy" "easy" "medium" "med" "hard" "hard" "insane" "insane") (lower (default "medium" $p.Params.difficulty)) | default "med" }}
         <a class="wu-card" href="{{ $p.RelPermalink }}" data-search="{{ $search }}">
+          <div class="wu-banner{{ if not $cover }} noimg{{ end }}"{{ with $cover }} style="background-image:url('{{ (.Fill "600x300").RelPermalink }}')"{{ end }}>
+            {{- with $p.Params.os }}<span class="wu-os {{ $os }}"><span class="dot"></span>{{ . }}</span>{{ end }}
+            {{- with $p.Params.difficulty }}<span class="wu-pill diff {{ $dc }}">{{ . }}</span>{{ end }}
+          </div>
           <div class="wu-card-body">
             <h3 class="wu-title">{{ $title }}</h3>
             {{- with $tagline }}<p class="wu-sub">{{ . }}</p>{{ end }}
-            {{- with delimit $meta " · " }}<p class="wu-meta">{{ . }}</p>{{ end }}
           </div>
-          <div class="wu-card-foot"><span>Read More →</span></div>
+          <div class="wu-card-foot"><span>Read the saga →</span></div>
         </a>
       {{- end }}
     </div>

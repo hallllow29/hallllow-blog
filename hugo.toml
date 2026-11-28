@@ -8,7 +8,6 @@ theme = "PaperMod"
   
 [params]
   defaultTheme = "dark"
-  disableThemeToggle = true
   ShowReadingTime = true
   ShowShareButtons = false
   ShowCodeCopyButtons = true
