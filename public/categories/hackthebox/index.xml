@@ -6,8 +6,15 @@
     <description>Recent content in HackTheBox on hallllow</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/categories/hackthebox/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HTB - VulnCicada</title>
+      <link>http://localhost:1313/posts/vulncicada/</link>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/vulncicada/</guid>
+      <description>HTB VulnCicada (Medium). An NFS export leaks user profiles, and in one of them a photo of a sticky note hands me Rosie.Powell&amp;#39;s password. NTLM is off so I forge a Kerberos TGT to authenticate. Certipy flags the CA as ESC8, but with NTLM disabled I relay Kerberos over SMB with krbrelayx &#43; PetitPotam to enroll a certificate as the DC machine account. From the DC account I DCSync the domain, pass-the-hash as Administrator, and own the box.</description>
+    </item>
     <item>
       <title>HTB - Reddish</title>
       <link>http://localhost:1313/posts/reddish/</link>

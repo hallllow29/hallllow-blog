@@ -11,7 +11,7 @@
 <meta name="description" content="">
 <meta name="author" content="hallllow">
 <link rel="canonical" href="http://localhost:1313/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.3489aed264cf5aee50566933153bc9df9ab47c3a3e45d53a30498ff1d6d75cac.css" integrity="sha256-NImu0mTPWu5QVmkzFTvJ35q0fDo&#43;RdU6MEmP8dbXXKw=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e70df40fe2abe3781c0f72a365f0d096ff9de0192655c6fb958d63524d7250b9.css" integrity="sha256-5w30D&#43;Kr43gcD3KjZfDQlv&#43;d4BkmVcb7lY1jUk1yULk=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -38,199 +38,213 @@
 
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 
 </head>
-<body class="list" id="top">
-    <header class="header">
-    <nav class="header-nav">
-        <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="hallllow (Alt + H)">hallllow</a>
-            <div class="logo-switches">
-                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
-                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                </button>
-            </div>
-        </div>
-        <ul id="menu" class="menu">
-            <li>
-                <a href="http://localhost:1313/whoami/" title="whoami">
-                    <span>whoami</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/posts/" title="raids">
-                    <span>raids</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/research/" title="lore">
-                    <span>lore</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/arsenal/" title="arsenal">
-                    <span>arsenal</span>
-                </a>
-            </li>
-        </ul>
+<body class="list hw-on hw-home" id="top">
+    <div class="hw-wall" aria-hidden="true"></div>
+    <div class="hw-veil" aria-hidden="true"></div>
+    <canvas id="hw-ripple" aria-hidden="true"></canvas>
+
+    <div class="hw-shell">
+<aside class="hw-side hw-side-left">
+  <div class="hw-side-inner">
+
+    <a class="hw-ava" href="/" aria-label="home">
+      <span class="hw-ava-glow" aria-hidden="true"></span><img class="hw-ava-img" src="/images/logo_hu_209964ef409b5723.png" width="100" height="100" alt="hallllow">
+    </a>
+
+    <h1 class="hw-ava-name">hallllow</h1>
+    <div class="hw-ava-handle">@hallllow<span class="hw-cur" aria-hidden="true"></span></div>
+
+    <div class="hw-ava-row">
+      <button id="theme-toggle" class="hw-theme" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <p class="hw-ava-motto">Beneath me, the earth — above me, only sky.</p>
+    </div>
+
+    <nav class="hw-nav" aria-label="main">
+      <ul>
+        <li><a href="/" class="active" data-ic="home"><span class="ic" aria-hidden="true"></span><span class="p">~/home</span></a></li>
+          <li><a href="/whoami/" data-ic="whoami" href-key="/whoami/"><span class="ic" aria-hidden="true"></span><span class="p">whoami</span></a></li>
+          <li><a href="/posts/" data-ic="raids" href-key="/posts/"><span class="ic" aria-hidden="true"></span><span class="p">~/raids</span></a></li>
+          <li><a href="/research/" data-ic="lore" href-key="/research/"><span class="ic" aria-hidden="true"></span><span class="p">~/lore</span></a></li>
+          <li><a href="/arsenal/" data-ic="arsenal" href-key="/arsenal/"><span class="ic" aria-hidden="true"></span><span class="p">~/arsenal</span></a></li>
+      </ul>
     </nav>
-</header>
-<main class="main">
 
-<section class="hw-hero">
-  <div class="hw-hero-shade"></div>
-
-  <svg class="hw-seal" viewBox="0 0 120 120" aria-hidden="true">
-    <circle class="ring" cx="60" cy="60" r="56" stroke-width="1"></circle>
-    <circle class="ring" cx="60" cy="60" r="44" stroke-width="1"></circle>
-    <defs><path id="hwrc" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"></path></defs>
-    <text class="ring-txt"><textPath href="#hwrc" startOffset="0">ᚱᛟᛟᛏ · ᛏᛟ · ᚲᚱᛟᚹᚾ · ᚹᚺᛟᚨᛗᛁ · </textPath></text>
-    <path class="bind" d="M60 34 L60 86 M60 34 L48 48 M60 34 L72 48 M60 60 L46 70 M60 60 L74 70 M52 86 L68 86"></path>
-  </svg>
-
-  <div class="hw-wrap hw-hero-in">
-    <div class="hw-eyebrow">// offensive security <span class="rune">ᚾᛁᚦᚺᛟᚷᚷᚱ</span></div>
-    <h1 class="hw-title">Up the frozen peaks,<br><span class="blood">root</span> to <em>crown</em>.</h1>
-    <div class="hw-motto">ᚠᚱᛟᛗ · ᚺᛖᛚᚺᛖᛁᛗ · ᛏᛟ · ᚨᛋᚷᚨᚱᚦ</div>
-    <div class="hw-cap">from helheim to asgard — foothold to domain admin</div><p class="hw-lede">This is where I dump write-ups from the boxes and CTFs I play, the CVEs and bugs I run into, and notes from whatever rabbit hole I happen to be down.</p>
-    <div class="hw-roles"><span class="chip"></span><span class="chip"></span><span class="chip"></span>
+    <div class="hw-side-foot">
+      <a href="https://github.com/hallllow29" target="_blank" rel="noopener me" aria-label="GitHub" title="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.72c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/pedro-antunes-286165254/" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.75 2.63 4.75 6.06V21h-4v-5.3c0-1.26-.02-2.9-1.76-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"/></svg>
+      </a>
     </div>
-    <div class="hw-cta">
-      <a class="hw-btn hw-btn-solid" href="/posts">Read the sagas</a>
-      <a class="hw-btn hw-btn-ghost" href="/whoami"><span class="rune">ᚹ</span> whoami</a>
-    </div>
+
   </div>
-</section>
+</aside>
 
-<div class="hw-main">
-  
-  <section class="hw-band">
-    <div class="hw-wrap hw-saga-grid">
-      <div class="hw-portrait hw-reveal">
-        <div class="frame"><img src="/images/logo.png" alt="hallllow"></div>
-        <svg class="runering" viewBox="0 0 238 238" aria-hidden="true">
-          <defs><path id="hwpr" d="M119,119 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"></path></defs>
-          <text><textPath href="#hwpr" startOffset="0">ᚺᚨᛚᛚᛚᛚᛟᚹ · ᚱᛖᛞ · ᛏᛖᚨᛗ · ᚨᚲᛏᛁᚹᛖ · ᛞᛁᚱᛖᚲᛏᛟᚱᚤ · ᛟᚠᚠᛖᚾᛊᛁᚹᛖ · </textPath></text>
-        </svg>
-      </div>
-      <div class="hw-saga-body hw-reveal">
-        <div class="hw-kenning">ᚹ whoami — the one who climbs</div>
-        <div class="hw-name">HALLLLOW</div><p class="hw-bio">I'm firmly on the offensive side — red teaming and Active Directory are what I keep coming back to.</p>
-        <div class="hw-attrs">
-          <div class="hw-attr"><span class="g">ᛉ</span><div><div class="k">Class</div><div class="v">Red Teamer</div></div></div>
-          <div class="hw-attr"><span class="g">ᚨ</span><div><div class="k">Focus</div><div class="v">Active Directory</div></div></div>
-          <div class="hw-attr"><span class="g">ᛊ</span><div><div class="k">Allegiance</div><div class="v">Offensive</div></div></div>
-          <div class="hw-attr"><span class="g">ᚱ</span><div><div class="k">Rank</div><div class="v">Student, climbing</div></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <main class="main">
 
-  
-  <section class="hw-band">
-    <div class="hw-wrap">
-      <div class="hw-sec-head hw-reveal">
-        <h2 class="hw-sec-title"><span class="mark">ᚱ</span> Latest raids</h2>
-        <a class="hw-seelink" href="/posts">all raids →</a>
-      </div>
-      <div class="hw-realm hw-reveal">◇ Midgard — boxes &amp; CTFs, freshly rooted</div>
-      <div class="hw-ops">
-        <a class="hw-op hw-reveal" href="http://localhost:1313/posts/reddish/">
-          <div class="op-top">
-            <span class="os nix"><span class="dot"></span>Linux</span><span class="diff insane">Insane</span>
-          </div>
-          <div class="op-body">
-            <div class="op-name">Reddish</div>
-            <p class="op-desc">HTB Reddish (Insane). A single port exposes Node-RED, which I turn into a reverse shell inside a Docker container. From there it …</p>
-          </div>
-          <div class="tags"><span class="tag">node-red</span><span class="tag">docker</span><span class="tag">pivoting</span></div>
-          <div class="op-foot">
-            <span>2026 · HackTheBox</span>
-            <span class="read">read →</span>
-          </div>
-        </a>
-        <a class="hw-op hw-reveal" href="http://localhost:1313/posts/manager/">
-          <div class="op-top">
-            <span class="os win"><span class="dot"></span>Windows</span><span class="diff med">Medium</span>
-          </div>
-          <div class="op-body">
-            <div class="op-name">Manager</div>
-            <p class="op-desc">HTB Manager (Medium). SMB guest access plus a RID brute and a lazy password spray land operator:operator, who has MSSQL access. …</p>
-          </div>
-          <div class="tags"><span class="tag">active-directory</span><span class="tag">mssql</span><span class="tag">adcs</span></div>
-          <div class="op-foot">
-            <span>2026 · HackTheBox</span>
-            <span class="read">read →</span>
-          </div>
-        </a>
-        <a class="hw-op hw-reveal" href="http://localhost:1313/posts/driver/">
-          <div class="op-top">
-            <span class="os win"><span class="dot"></span>Windows</span><span class="diff easy">Easy</span>
-          </div>
-          <div class="op-body">
-            <div class="op-name">Driver</div>
-            <p class="op-desc">HTB Driver (Easy). A printer admin panel with admin:admin lets me drop an SCF file on a share. When tony browses it, Explorer …</p>
-          </div>
-          <div class="tags"><span class="tag">smb</span><span class="tag">responder</span><span class="tag">scf</span></div>
-          <div class="op-foot">
-            <span>2026 · HackTheBox</span>
-            <span class="read">read →</span>
-          </div>
-        </a>
-        <a class="hw-op hw-reveal" href="http://localhost:1313/posts/redelegate/">
-          <div class="op-top">
-            <span class="os win"><span class="dot"></span>Windows</span><span class="diff hard">Hard</span>
-          </div>
-          <div class="op-body">
-            <div class="op-name">Redelegate</div>
-            <p class="op-desc">HTB Redelegate (Hard). Anonymous FTP leaks a KeePass vault, cracked with a SeasonYear! wordlist. The stored creds plus a …</p>
-          </div>
-          <div class="tags"><span class="tag">active-directory</span><span class="tag">keepass</span><span class="tag">password-spraying</span></div>
-          <div class="op-foot">
-            <span>2026 · HackTheBox</span>
-            <span class="read">read →</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  
-  <section class="hw-band">
-    <div class="hw-wrap">
-      <div class="hw-sec-head hw-reveal">
-        <h2 class="hw-sec-title"><span class="mark">ᛗ</span> Arsenal</h2><a class="hw-seelink" href="https://github.com/hallllow29">github →</a>
-      </div>
-      <div class="hw-realm hw-reveal">◇ Svartálfheim — tools forged in the dark</div>
-      <div class="hw-arsenal">
-        <a class="hw-relic hw-reveal" href="https://github.com/hallllow29/hackbot">
-          <div class="rh"><span class="g">ᚺ</span> hackbot</div>
-          <p>A hacking assistant I built — my first tool in the armoury, sitting on GitHub. More to come.</p>
-          <div class="meta"><span class="lang">Python</span><span>offensive</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
+<div class="feed-head">
+  <span class="feed-prompt">hallllow@valhalla</span><span class="feed-colon">:</span><span class="feed-path">~/home</span>
+  <span class="feed-cur" aria-hidden="true"></span>
 </div>
-    </main>
+
+<div class="feed">
+    <article class="feed-card hw-reveal">
+      <a class="feed-body" href="/posts/vulncicada/">
+        <h2 class="feed-title">VulnCicada</h2>
+        <p class="feed-ex"> TL;DR - NFS has a world-readable /profiles export, and inside Rosie.Powell&rsquo;s folder there&rsquo;s a photo of a sticky note with her password. NTLM is disabled on the domain, …</p>
+        <div class="feed-meta">
+          <span class="fm date"><span class="fm-ic cal"></span>28/11/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm diff medium">Medium</span>
+        </div>
+      </a>
+      <a class="feed-thumb" href="/posts/vulncicada/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/vulncicada/featured_hu_e9b96d8437ef887e.png')"></a>
+    </article>
+    <article class="feed-card hw-reveal">
+      <a class="feed-body" href="/posts/reddish/">
+        <h2 class="feed-title">Reddish</h2>
+        <p class="feed-ex"> TL;DR - One port, 1880, running Node-RED. I abuse its flow editor (inject -&gt; exec -&gt; debug) to get a reverse shell inside a Docker container. That container sits on two …</p>
+        <div class="feed-meta">
+          <span class="fm date"><span class="fm-ic cal"></span>27/11/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm diff insane">Insane</span>
+        </div>
+      </a>
+      <a class="feed-thumb" href="/posts/reddish/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/reddish/featured_hu_c1495cae05eb266b.png')"></a>
+    </article>
+    <article class="feed-card hw-reveal">
+      <a class="feed-body" href="/posts/manager/">
+        <h2 class="feed-title">Manager</h2>
+        <p class="feed-ex"> TL;DR - SMB allows guest access, so I RID-brute the users and spray their own names as passwords, which lands operator:operator. That account can talk to MSSQL, and from there I …</p>
+        <div class="feed-meta">
+          <span class="fm date"><span class="fm-ic cal"></span>20/11/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm diff medium">Medium</span>
+        </div>
+      </a>
+      <a class="feed-thumb" href="/posts/manager/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/manager/featured_hu_1841306da9b96b7.png')"></a>
+    </article>
+    <article class="feed-card hw-reveal">
+      <a class="feed-body" href="/posts/driver/">
+        <h2 class="feed-title">Driver</h2>
+        <p class="feed-ex"> TL;DR - A printer management panel on port 80 opens with admin:admin, and it has a firmware upload that really just drops files on an SMB share. So I upload a malicious SCF file …</p>
+        <div class="feed-meta">
+          <span class="fm date"><span class="fm-ic cal"></span>15/11/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm diff easy">Easy</span>
+        </div>
+      </a>
+      <a class="feed-thumb" href="/posts/driver/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/driver/featured_hu_389f8df0eca599c7.png')"></a>
+    </article>
+    <article class="feed-card hw-reveal">
+      <a class="feed-body" href="/posts/redelegate/">
+        <h2 class="feed-title">Redelegate</h2>
+        <p class="feed-ex"> TL;DR - Anonymous FTP drops a few .txt files and a KeePass vault. A training doc hints at a SeasonYear! password pattern, so I build a wordlist and crack the vault to Fall2024!. …</p>
+        <div class="feed-meta">
+          <span class="fm date"><span class="fm-ic cal"></span>14/11/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm diff hard">Hard</span>
+        </div>
+      </a>
+      <a class="feed-thumb" href="/posts/redelegate/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/redelegate/featured_hu_3832e859a343ce8d.png')"></a>
+    </article>
+    <article class="feed-card hw-reveal">
+      <a class="feed-body" href="/posts/craft/">
+        <h2 class="feed-title">Craft</h2>
+        <p class="feed-ex"> TL;DR - A brewery site points at a Gogs instance and a REST API. A public commit on Gogs leaks dinesh&rsquo;s creds, and digging through the API code I find an eval() on the abv …</p>
+        <div class="feed-meta">
+          <span class="fm date"><span class="fm-ic cal"></span>04/11/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm diff medium">Medium</span>
+        </div>
+      </a>
+      <a class="feed-thumb" href="/posts/craft/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/craft/featured_hu_9ff2560ce237f79e.png')"></a>
+    </article>
+    <article class="feed-card hw-reveal">
+      <a class="feed-body" href="/posts/voleur/">
+        <h2 class="feed-title">Voleur</h2>
+        <p class="feed-ex"> TL;DR - An assumed-breach, Kerberos-only box starting with ryan.naylor:HollowOct31Nyt. A share holds a password-protected Access_Review.xlsx, cracked with John, which leaks …</p>
+        <div class="feed-meta">
+          <span class="fm date"><span class="fm-ic cal"></span>04/11/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm diff medium">Medium</span>
+        </div>
+      </a>
+      <a class="feed-thumb" href="/posts/voleur/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/voleur/featured_hu_1a2bf4ce444160a1.png')"></a>
+    </article>
+    <article class="feed-card hw-reveal">
+      <a class="feed-body" href="/posts/ghost/">
+        <h2 class="feed-title">Ghost</h2>
+        <p class="feed-ex"> TL;DR - A long one. A boolean LDAP injection on the intranet lets me log in as kathryn.holland with */*, then brute-force the password of gitea_temp_principal. Inside Gitea the …</p>
+        <div class="feed-meta">
+          <span class="fm date"><span class="fm-ic cal"></span>03/11/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm diff insane">Insane</span>
+        </div>
+      </a>
+      <a class="feed-thumb" href="/posts/ghost/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/ghost/featured_hu_bb87af835789d368.png')"></a>
+    </article>
+    <article class="feed-card hw-reveal">
+      <a class="feed-body" href="/posts/metatwo/">
+        <h2 class="feed-title">MetaTwo</h2>
+        <p class="feed-ex"> TL;DR - A WordPress site vulnerable to CVE-2022-0739 (a BookingPress SQL injection) dumps the manager and admin hashes. Cracking manager gives partylikearockstar and a wp-admin …</p>
+        <div class="feed-meta">
+          <span class="fm date"><span class="fm-ic cal"></span>28/10/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm diff easy">Easy</span>
+        </div>
+      </a>
+      <a class="feed-thumb" href="/posts/metatwo/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/metatwo/featured_hu_8215495bc46341e4.png')"></a>
+    </article>
+    <article class="feed-card hw-reveal">
+      <a class="feed-body" href="/posts/authority/">
+        <h2 class="feed-title">Authority</h2>
+        <p class="feed-ex"> TL;DR — Port 8443 runs PWM, a self-service password portal, and SMB allows anonymous/guest access. That guest read on the Development share exposes Ansible automation whose PWM …</p>
+        <div class="feed-meta">
+          <span class="fm date"><span class="fm-ic cal"></span>27/10/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm diff medium">Medium</span>
+        </div>
+      </a>
+      <a class="feed-thumb" href="/posts/authority/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/authority/featured_hu_9e9c26fd4146f2dc.png')"></a>
+    </article>
+</div>
+<nav class="feed-nav"><span></span>
+  <span class="fn-count">1 / 3</span><a class="fn-btn" href="/page/2/">older ›</a>
+</nav>
+        </main>
+<aside class="hw-side hw-side-right">
+  <div class="hw-side-inner">
+
+    <section class="rail-sec">
+      <h2 class="rail-h">most_read</h2>
+      <ul class="rail-reads">
+          <li><a href="/posts/vulncicada/">VulnCicada</a></li>
+          <li><a href="/posts/reddish/">Reddish</a></li>
+          <li><a href="/posts/manager/">Manager</a></li>
+          <li><a href="/posts/driver/">Driver</a></li>
+      </ul>
+    </section>
+    <section class="rail-sec">
+      <h2 class="rail-h">#tags</h2>
+      <div class="rail-tags">
+          <a href="/tags/active-directory/">Active-Directory</a>
+          <a href="/tags/adcs/">Adcs</a>
+          <a href="/tags/dcsync/">Dcsync</a>
+          <a href="/tags/acl-abuse/">Acl-Abuse</a>
+          <a href="/tags/kerberoasting/">Kerberoasting</a>
+          <a href="/tags/bloodhound/">Bloodhound</a>
+          <a href="/tags/file-upload/">File-Upload</a>
+          <a href="/tags/gmsa/">Gmsa</a>
+          <a href="/tags/golden-ticket/">Golden-Ticket</a>
+          <a href="/tags/mssql/">Mssql</a>
+          <a href="/tags/nfs/">Nfs</a>
+          <a href="/tags/password-spraying/">Password-Spraying</a>
+      </div>
+    </section>
+
+    <section class="rail-sec">
+      <h2 class="rail-h">timeline</h2>
+      <ul class="rail-time">
+          <li><span class="mo">11/2026</span><span class="ct">8 posts</span></li>
+          <li><span class="mo">10/2026</span><span class="ct">12 posts</span></li>
+          <li><span class="mo">09/2026</span><span class="ct">1 post</span></li>
+          <li><span class="mo">07/2026</span><span class="ct">1 post</span></li>
+      </ul>
+    </section>
+
+  </div>
+</aside>
+
+    </div>
+
     
 <footer class="footer">
         <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
@@ -249,39 +263,39 @@
         <polyline points="17 11 12 6 7 11"></polyline>
         <polyline points="17 18 12 13 7 18"></polyline>
     </svg>
-</a><div class="hw-wall" aria-hidden="true"></div>
-<div class="hw-veil" aria-hidden="true"></div>
-<canvas id="hw-snow" aria-hidden="true"></canvas>
-<script>
+</a><script>
 (function(){
-  try{
-    document.body.classList.add('hw-on');
-    document.body.classList.add('hw-home');
-  }catch(e){}
-
    
   var els=[].slice.call(document.querySelectorAll('.hw-reveal'));
   if(els.length){
     if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1});
-      els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e);});
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+      els.forEach(function(e,i){e.style.transitionDelay=(i%5)*60+'ms';io.observe(e);});
     } else { els.forEach(function(e){e.classList.add('in');}); }
   }
 
    
-  var c=document.getElementById('hw-snow'); if(!c) return;
-  var ctx=c.getContext('2d'), reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),fl=[];
-  function resize(){W=window.innerWidth;H=window.innerHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
-    var n=reduce?0:Math.round(Math.min(110,W/15)); fl=[];
-    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+0.5,s:Math.random()*0.5+0.2,d:Math.random()*6.28,sw:Math.random()*0.7+0.2,a:Math.random()*0.4+0.25});}
+  var c=document.getElementById('hw-ripple'); if(!c) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  var ctx=c.getContext('2d'), DPR=Math.min(window.devicePixelRatio||1,2), W=0,H=0, flakes=[];
+  function resize(){
+    W=window.innerWidth; H=window.innerHeight; c.width=W*DPR; c.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.round(Math.min(130, W/14)); flakes=[];
+    for(var i=0;i<n;i++) flakes.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*2+0.6, s:Math.random()*0.55+0.22, d:Math.random()*6.28, sw:Math.random()*0.8+0.3, a:Math.random()*0.45+0.25});
+  }
   var t0=performance.now();
-  function draw(now){var t=now-t0;ctx.clearRect(0,0,W,H);
-    for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*0.9;f.x+=Math.sin(t*0.0006+f.d)*f.sw*0.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
-      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(233,240,246,'+f.a+')';ctx.fill();}
-    requestAnimationFrame(draw);}
-  window.addEventListener('resize',resize);resize();
-  if(!reduce)requestAnimationFrame(draw);
+  function draw(now){
+    var t=now-t0; ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){ var f=flakes[i];
+      f.y+=f.s*0.9; f.x+=Math.sin(t*0.0005+f.d)*f.sw*0.4;
+      if(f.y>H+4){ f.y=-4; f.x=Math.random()*W; } if(f.x>W+4) f.x=-4; if(f.x<-4) f.x=W+4;
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.2832); ctx.fillStyle='rgba(228,234,242,'+f.a+')'; ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize); resize();
+  requestAnimationFrame(draw);
 })();
 </script>
 

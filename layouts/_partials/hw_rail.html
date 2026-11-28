@@ -1,0 +1,38 @@
+{{- /* hallllow — right rail: most_read, tags, timeline */ -}}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $all := where site.RegularPages "Section" "in" (slice "posts" "research") }}
+<aside class="hw-side hw-side-right">
+  <div class="hw-side-inner">
+
+    <section class="rail-sec">
+      <h2 class="rail-h">most_read</h2>
+      <ul class="rail-reads">
+        {{- range first 4 (sort $posts "Date" "desc") }}
+          {{- $t := .Title | replaceRE "(?i)^(htb|hack\\.lu)\\s*-\\s*" "" }}
+          <li><a href="{{ .RelPermalink }}">{{ $t }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
+
+    {{- with site.Taxonomies.tags }}
+    <section class="rail-sec">
+      <h2 class="rail-h">#tags</h2>
+      <div class="rail-tags">
+        {{- range first 12 .ByCount }}
+          <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+    <section class="rail-sec">
+      <h2 class="rail-h">timeline</h2>
+      <ul class="rail-time">
+        {{- range first 12 ($all.GroupByDate "01/2006") }}
+          <li><span class="mo">{{ .Key }}</span><span class="ct">{{ len .Pages }} post{{ if gt (len .Pages) 1 }}s{{ end }}</span></li>
+        {{- end }}
+      </ul>
+    </section>
+
+  </div>
+</aside>

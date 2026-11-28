@@ -1,37 +1,42 @@
 {{- define "main" }}
-{{- $me := .Site.Params.author | default "hallllow" }}
-<div class="hw-whoami">
-  <div class="hw-saga-grid">
-    <div class="hw-portrait">
-      {{- $logo := resources.Get "images/logo.png" }}
-      <div class="frame"><img src="{{ with $logo }}{{ .RelPermalink }}{{ else }}{{ "images/logo.png" | relURL }}{{ end }}" alt="{{ $me }}"></div>
-      <svg class="runering" viewBox="0 0 238 238" aria-hidden="true">
-        <defs><path id="wpr" d="M119,119 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"></path></defs>
-        <text><textPath href="#wpr" startOffset="0">ᚺᚨᛚᛚᛚᛚᛟᚹ · ᚱᛖᛞ · ᛏᛖᚨᛗ · ᚨᚲᛏᛁᚹᛖ · ᛞᛁᚱᛖᚲᛏᛟᚱᚤ · ᛟᚠᚠᛖᚾᛊᛁᚹᛖ · </textPath></text>
-      </svg>
+<article class="who">
+
+  <div class="who-head hw-reveal">
+    <div class="who-prompt">$ whoami</div>
+    <h1 class="who-name">{{ site.Params.author | default "hallllow" }}</h1>
+    <p class="who-tagline"><span class="who-handle">@hallllow</span> · Red Teaming · Active Directory · Security Student</p>
+    <p class="who-loc">Portugal · MSc Information Security @ FCUP · former military (6.5y)</p>
+    <p class="who-quote">“Up the frozen peaks — from a foothold to the whole domain.”</p>
+  </div>
+
+  <div class="who-certs hw-reveal">
+    <div class="cert">
+      <span class="cert-ic"><img src="/images/certs/ccna.png" alt="CCNA" loading="lazy"></span>
+      <span class="cert-t">CCNA</span>
+      <span class="cert-d">Cisco Certified Network Associate</span>
     </div>
-    <div>
-      <div class="hw-kenning">ᚹ whoami — the one who climbs</div>
-      <div class="hw-name">{{ $me | upper }}</div>
-      <div class="hw-titles">Red teamer · Breaker of domains · Student of the offensive arts</div>
-      <div class="hw-attrs" style="margin-top:1.3rem">
-        <div class="hw-attr"><span class="g">ᛉ</span><div><div class="k">Class</div><div class="v">Red Teamer</div></div></div>
-        <div class="hw-attr"><span class="g">ᚨ</span><div><div class="k">Focus</div><div class="v">Active Directory</div></div></div>
-        <div class="hw-attr"><span class="g">ᛊ</span><div><div class="k">Allegiance</div><div class="v">Offensive</div></div></div>
-        <div class="hw-attr"><span class="g">ᚱ</span><div><div class="k">Rank</div><div class="v">Student, climbing</div></div></div>
-      </div>
+    <div class="cert">
+      <span class="cert-ic"><img src="/images/certs/ejpt.svg" alt="eJPTv2" loading="lazy"></span>
+      <span class="cert-t">eJPTv2</span>
+      <span class="cert-d">eLearnSecurity Junior Penetration Tester</span>
+    </div>
+    <div class="cert">
+      <span class="cert-ic"><img src="/images/certs/pt1.svg" alt="THM PT1" loading="lazy"></span>
+      <span class="cert-t">THM PT1</span>
+      <span class="cert-d">TryHackMe Pentesting Level 1</span>
     </div>
   </div>
 
-  <div class="hw-bio" style="max-width:none;margin-top:2.2rem">{{ .Content }}</div>
-
-  <div class="hw-honours">
-    <span class="sigil">CCNA</span>
-    <span class="sigil">eJPTv2</span>
-    <span class="sigil">THM PT1</span>
-    <span class="sigil">MSc Information Security — FCUP</span>
-    <span class="sigil">BSc InfoSec &amp; Networks — ESTG</span>
-    <span class="sigil">6.5 yrs military</span>
+  <h2 class="who-about hw-reveal"><span class="bar" aria-hidden="true"></span>About</h2>
+  <div class="who-body post-content hw-reveal">
+    {{ .Content }}
   </div>
-</div>
+
+  <a class="who-story hw-reveal" href="/posts/">
+    <span class="who-story-prompt">$ cat ~/raids.md</span>
+    <span class="who-story-t">Read the write-ups →</span>
+    <span class="who-story-d">Boxes, CTFs and the rabbit holes in between.</span>
+  </a>
+
+</article>
 {{- end }}

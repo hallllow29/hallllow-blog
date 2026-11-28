@@ -7,8 +7,11 @@
 
 {{- $items := where site.RegularPages "Section" "research" }}
 
-<input id="wuSearch" type="search" autocomplete="off" aria-label="search research"
-  placeholder="Search research by title, tag or category…" class="wu-search">
+<div class="term-win">
+  <div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span><span class="term-title">hallllow@lore: ~</span></div>
+  <input id="wuSearch" type="search" autocomplete="off" aria-label="search research"
+    placeholder="grep -i 'note' …" class="wu-search">
+</div>
 
 <div id="wuNoResults" class="wu-empty" hidden>Nothing matches that search.</div>
 

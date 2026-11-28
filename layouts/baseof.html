@@ -1,0 +1,38 @@
+{{- if lt hugo.Version "0.146.0" }}
+{{- errorf "=> hugo v0.146.0 or greater is required for hugo-PaperMod to build " }}
+{{- end -}}
+
+<!DOCTYPE html>
+{{- $theme := site.Params.defaultTheme | default "auto" }}
+{{- if eq $theme "dark" }}
+<html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}" data-theme="dark">
+{{- else if eq $theme "light" }}
+<html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}" data-theme="light">
+{{- else }}
+<html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}" data-theme="auto">
+{{- end }}
+
+<head>
+    {{- partial "head.html" . }}
+</head>
+
+{{- $isList := (or (ne .Kind "page") (eq .Layout "archives") (eq .Layout "search")) }}
+<body class="{{ if $isList }}list {{ end }}hw-on{{ if .IsHome }} hw-home{{ end }}" id="top">
+
+    {{- /* site-wide immersive background: wallpaper + mood veil + moving water-ripples */}}
+    <div class="hw-wall" aria-hidden="true"></div>
+    <div class="hw-veil" aria-hidden="true"></div>
+    <canvas id="hw-ripple" aria-hidden="true"></canvas>
+
+    <div class="hw-shell">
+        {{- partial "hw_sidebar.html" . }}
+        <main class="main">
+            {{- block "main" . }}{{ end }}
+        </main>
+        {{- partial "hw_rail.html" . }}
+    </div>
+
+    {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+</body>
+
+</html>

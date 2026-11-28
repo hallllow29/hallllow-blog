@@ -3,49 +3,87 @@
   <h1>{{ .Title }}</h1>
 </header>
 
+<div class="term-win">
+  <div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span><span class="term-title">hallllow@raids: ~</span></div>
+  <input id="wuSearch" type="search" autocomplete="off" aria-label="search raids"
+    placeholder="grep -i 'box name' …" class="wu-search">
+</div>
+<div id="wuNoResults" class="wu-empty" hidden>No raids match that search.</div>
+
 {{- $posts := where site.RegularPages "Section" "posts" }}
-
-<input id="wuSearch" type="search" autocomplete="off" aria-label="search write-ups"
-  placeholder="Search write-ups by title, tag or category…" class="wu-search">
-
-<div id="wuNoResults" class="wu-empty" hidden>No write-ups match that search.</div>
-
-{{- /* HackTheBox in its own section; every other category (hack.lu + future CTFs) under "CTF's" */ -}}
 {{- $htb := where $posts "Params.categories" "intersect" (slice "HackTheBox") }}
 {{- $ctf := complement $htb $posts }}
-{{- $groups := slice (dict "name" "HackTheBox" "pages" $htb) (dict "name" "CTF's" "pages" $ctf) }}
+{{- $diffs := slice "Insane" "Hard" "Medium" "Easy" }}
 
-{{- range $g := $groups }}
-  {{- $group := sort $g.pages "Date" "desc" }}
-  {{- if $group }}
-  <section class="wu-group" data-group>
-    <h2 class="wu-group-title">{{ $g.name }}</h2>
-    <div class="wu-grid">
-      {{- range $p := $group }}
-        {{- $title := $p.Title }}
-        {{- $title = strings.TrimPrefix "HTB - " $title }}
-        {{- $title = strings.TrimPrefix "hack.lu - " $title }}
-        {{- $tagline := delimit (first 3 (default (slice) $p.Params.tags)) " · " }}
-        {{- $meta := slice }}
-        {{- with $p.Params.os }}{{ $meta = $meta | append . }}{{ end }}
-        {{- with $p.Params.difficulty }}{{ $meta = $meta | append . }}{{ end }}
-        {{- $search := lower (printf "%s %s %s" $p.Title (delimit (default (slice) $p.Params.tags) " ") (delimit (default (slice) $p.Params.categories) " ")) }}
-        {{- $cover := $p.Resources.GetMatch "featured.*" }}
-        {{- $os := cond (eq (lower (default "" $p.Params.os)) "windows") "win" "nix" }}
-        {{- $dc := index (dict "easy" "easy" "medium" "med" "hard" "hard" "insane" "insane") (lower (default "medium" $p.Params.difficulty)) | default "med" }}
-        <a class="wu-card" href="{{ $p.RelPermalink }}" data-search="{{ $search }}">
-          <div class="wu-banner{{ if not $cover }} noimg{{ end }}"{{ with $cover }} style="background-image:url('{{ (.Fill "600x300").RelPermalink }}')"{{ end }}>
-            {{- with $p.Params.os }}<span class="wu-os {{ $os }}"><span class="dot"></span>{{ . }}</span>{{ end }}
-            {{- with $p.Params.difficulty }}<span class="wu-pill diff {{ $dc }}">{{ . }}</span>{{ end }}
-          </div>
-          <div class="wu-card-body">
-            <h3 class="wu-title">{{ $title }}</h3>
-            {{- with $tagline }}<p class="wu-sub">{{ . }}</p>{{ end }}
-          </div>
-          <div class="wu-card-foot"><span>Read the saga →</span></div>
-        </a>
+{{- $platforms := slice
+  (dict "name" "HackTheBox" "pages" $htb "byDiff" true)
+  (dict "name" "CTF's"      "pages" $ctf "byDiff" false) }}
+
+{{- range $plat := $platforms }}
+  {{- if $plat.pages }}
+  <section class="idx-plat" data-plat>
+    <h2 class="idx-plat-title">{{ $plat.name }}</h2>
+
+    {{- if $plat.byDiff }}
+      {{/* HackTheBox / VulnLab — grouped by difficulty */}}
+      {{- range $d := $diffs }}
+        {{- $grp := sort (where $plat.pages "Params.difficulty" $d) "Date" "desc" }}
+        {{- if $grp }}
+        <details class="idx-group">
+          <summary>
+            <span class="idx-caret"></span>
+            <span class="idx-group-name diff-{{ lower $d }}">{{ $d }}</span>
+            <span class="idx-count">{{ len $grp }}</span>
+          </summary>
+          <ul class="idx-list">
+            {{- range $grp }}
+              {{- $title := .Title | replaceRE "(?i)^htb\\s*-\\s*" "" }}
+              {{- $search := lower (printf "%s %s %s" .Title (delimit (default (slice) .Params.tags) " ") (delimit (default (slice) .Params.categories) " ")) }}
+              <li class="idx-row" data-search="{{ $search }}">
+                <a href="{{ .RelPermalink }}">
+                  <span class="idx-mark">❖</span>
+                  <span class="idx-name">{{ $title }}</span>
+                  {{- with .Params.os }}<span class="idx-os {{ if eq (lower .) "windows" }}win{{ else }}nix{{ end }}"><span class="dot"></span>{{ . }}</span>{{ end }}
+                  <span class="idx-go">read →</span>
+                </a>
+              </li>
+            {{- end }}
+          </ul>
+        </details>
+        {{- end }}
       {{- end }}
-    </div>
+
+    {{- else }}
+      {{/* CTF's — grouped by event, no difficulty */}}
+      {{- $cats := slice }}
+      {{- range $plat.pages }}{{ range .Params.categories }}{{ $cats = $cats | append . }}{{ end }}{{ end }}
+      {{- $cats = $cats | uniq | sort }}
+      {{- range $c := $cats }}
+        {{- $grp := sort (where $plat.pages "Params.categories" "intersect" (slice $c)) "Date" "desc" }}
+        {{- if $grp }}
+        <details class="idx-group">
+          <summary>
+            <span class="idx-caret"></span>
+            <span class="idx-group-name">{{ $c }}</span>
+            <span class="idx-count">{{ len $grp }}</span>
+          </summary>
+          <ul class="idx-list">
+            {{- range $grp }}
+              {{- $title := .Title | replaceRE "(?i)^(htb|hack\\.lu)\\s*-\\s*" "" }}
+              {{- $search := lower (printf "%s %s %s" .Title (delimit (default (slice) .Params.tags) " ") (delimit (default (slice) .Params.categories) " ")) }}
+              <li class="idx-row" data-search="{{ $search }}">
+                <a href="{{ .RelPermalink }}">
+                  <span class="idx-mark">❖</span>
+                  <span class="idx-name">{{ $title }}</span>
+                  <span class="idx-go">read →</span>
+                </a>
+              </li>
+            {{- end }}
+          </ul>
+        </details>
+        {{- end }}
+      {{- end }}
+    {{- end }}
   </section>
   {{- end }}
 {{- end }}
@@ -53,21 +91,21 @@
 <script>
 (function () {
   var input = document.getElementById("wuSearch");
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".wu-card"));
-  var groups = Array.prototype.slice.call(document.querySelectorAll("[data-group]"));
+  var rows = [].slice.call(document.querySelectorAll(".idx-row"));
+  var groups = [].slice.call(document.querySelectorAll(".idx-group"));
+  var plats = [].slice.call(document.querySelectorAll("[data-plat]"));
   var none = document.getElementById("wuNoResults");
+  if (!input) return;
+  function visibleRows(el){ return el.querySelectorAll('.idx-row:not([data-hidden])').length; }
   input.addEventListener("input", function () {
-    var q = input.value.trim().toLowerCase();
-    var any = false;
-    cards.forEach(function (c) {
-      var hit = !q || c.getAttribute("data-search").indexOf(q) !== -1;
-      c.style.display = hit ? "" : "none";
-      if (hit) any = true;
+    var q = input.value.trim().toLowerCase(); var any = false;
+    rows.forEach(function (r) {
+      var hit = !q || r.getAttribute("data-search").indexOf(q) !== -1;
+      if (hit) { r.removeAttribute("data-hidden"); r.style.display = ""; any = true; }
+      else { r.setAttribute("data-hidden", ""); r.style.display = "none"; }
     });
-    groups.forEach(function (g) {
-      var visible = g.querySelectorAll('.wu-card:not([style*="display: none"])').length;
-      g.style.display = visible ? "" : "none";
-    });
+    groups.forEach(function (g) { var v = visibleRows(g); g.style.display = v ? "" : "none"; if (q && v) g.open = true; });
+    plats.forEach(function (p) { p.style.display = visibleRows(p) ? "" : "none"; });
     none.hidden = any;
   });
 })();

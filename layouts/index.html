@@ -1,120 +1,38 @@
 {{- define "main" }}
-{{- $me := .Site.Params.author | default .Site.Title }}
+{{- $pages := where site.RegularPages "Section" "in" (slice "posts" "research") }}
+{{- $paginator := .Paginate (sort $pages "Date" "desc") }}
 
-<section class="hw-hero">
-  <div class="hw-hero-shade"></div>
+<div class="feed-head">
+  <span class="feed-prompt">hallllow@valhalla</span><span class="feed-colon">:</span><span class="feed-path">~/home</span>
+  <span class="feed-cur" aria-hidden="true"></span>
+</div>
 
-  <svg class="hw-seal" viewBox="0 0 120 120" aria-hidden="true">
-    <circle class="ring" cx="60" cy="60" r="56" stroke-width="1"></circle>
-    <circle class="ring" cx="60" cy="60" r="44" stroke-width="1"></circle>
-    <defs><path id="hwrc" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"></path></defs>
-    <text class="ring-txt"><textPath href="#hwrc" startOffset="0">ᚱᛟᛟᛏ · ᛏᛟ · ᚲᚱᛟᚹᚾ · ᚹᚺᛟᚨᛗᛁ · </textPath></text>
-    <path class="bind" d="M60 34 L60 86 M60 34 L48 48 M60 34 L72 48 M60 60 L46 70 M60 60 L74 70 M52 86 L68 86"></path>
-  </svg>
-
-  <div class="hw-wrap hw-hero-in">
-    <div class="hw-eyebrow">// offensive security <span class="rune">ᚾᛁᚦᚺᛟᚷᚷᚱ</span></div>
-    <h1 class="hw-title">Up the frozen peaks,<br><span class="blood">root</span> to <em>crown</em>.</h1>
-    <div class="hw-motto">ᚠᚱᛟᛗ · ᚺᛖᛚᚺᛖᛁᛗ · ᛏᛟ · ᚨᛋᚷᚨᚱᚦ</div>
-    <div class="hw-cap">from helheim to asgard — foothold to domain admin</div>
-    {{- with .Site.Params.intro1 }}<p class="hw-lede">{{ . | safeHTML }}</p>{{ else }}
-    <p class="hw-lede"><b>I climb Active Directory.</b> Write-ups from the boxes and CTFs I break, the CVEs I trip over, and notes from every rabbit hole — strictly offensive, from the roots up.</p>{{ end }}
-    {{- with .Site.Params.roles }}
-    <div class="hw-roles">
-      {{- range split . "·" }}<span class="chip">{{ . | trim " " }}</span>{{ end }}
-    </div>{{ end }}
-    <div class="hw-cta">
-      <a class="hw-btn hw-btn-solid" href="{{ "posts" | relLangURL }}">Read the sagas</a>
-      <a class="hw-btn hw-btn-ghost" href="{{ "whoami" | relLangURL }}"><span class="rune">ᚹ</span> whoami</a>
-    </div>
-  </div>
-</section>
-
-<div class="hw-main">
-  {{/* ---------- whoami saga card ---------- */}}
-  <section class="hw-band">
-    <div class="hw-wrap hw-saga-grid">
-      <div class="hw-portrait hw-reveal">
-        {{- $logo := resources.Get "images/logo.png" }}
-        <div class="frame"><img src="{{ with $logo }}{{ .RelPermalink }}{{ else }}{{ "images/logo.png" | relURL }}{{ end }}" alt="{{ $me }}"></div>
-        <svg class="runering" viewBox="0 0 238 238" aria-hidden="true">
-          <defs><path id="hwpr" d="M119,119 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"></path></defs>
-          <text><textPath href="#hwpr" startOffset="0">ᚺᚨᛚᛚᛚᛚᛟᚹ · ᚱᛖᛞ · ᛏᛖᚨᛗ · ᚨᚲᛏᛁᚹᛖ · ᛞᛁᚱᛖᚲᛏᛟᚱᚤ · ᛟᚠᚠᛖᚾᛊᛁᚹᛖ · </textPath></text>
-        </svg>
-      </div>
-      <div class="hw-saga-body hw-reveal">
-        <div class="hw-kenning">ᚹ whoami — the one who climbs</div>
-        <div class="hw-name">{{ $me | upper }}</div>
-        {{- with .Site.Params.intro2 }}<p class="hw-bio">{{ . | safeHTML }}</p>{{ else }}
-        <p class="hw-bio">I'm a <b>red teamer</b> and relentless <b>Active Directory</b> enthusiast. My nights go to breaking boxes, chaining CVEs and dragging low-priv footholds all the way up to Domain Admin — then writing down exactly how, so the next climber moves faster.</p>{{ end }}
-        <div class="hw-attrs">
-          <div class="hw-attr"><span class="g">ᛉ</span><div><div class="k">Class</div><div class="v">Red Teamer</div></div></div>
-          <div class="hw-attr"><span class="g">ᚨ</span><div><div class="k">Focus</div><div class="v">Active Directory</div></div></div>
-          <div class="hw-attr"><span class="g">ᛊ</span><div><div class="k">Allegiance</div><div class="v">Offensive</div></div></div>
-          <div class="hw-attr"><span class="g">ᚱ</span><div><div class="k">Rank</div><div class="v">Student, climbing</div></div></div>
+<div class="feed">
+  {{- range $paginator.Pages }}
+    {{- $cover := .Resources.GetMatch "featured.*" }}
+    {{- $cat := "" }}{{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
+    {{- $title := .Title | replaceRE "(?i)^(htb|hack\\.lu)\\s*-\\s*" "" }}
+    <article class="feed-card hw-reveal">
+      <a class="feed-body" href="{{ .RelPermalink }}">
+        <h2 class="feed-title">{{ $title }}</h2>
+        <p class="feed-ex">{{ .Summary | plainify | truncate 180 }}</p>
+        <div class="feed-meta">
+          <span class="fm date"><span class="fm-ic cal"></span>{{ .Date.Format "02/01/2006" }}</span>
+          {{- with $cat }}<span class="fm cat"><span class="fm-ic tag"></span>{{ . }}</span>{{ end }}
+          {{- with .Params.difficulty }}<span class="fm diff {{ lower . }}">{{ . }}</span>{{ end }}
         </div>
-      </div>
-    </div>
-  </section>
-
-  {{/* ---------- latest raids: built from real posts ---------- */}}
-  {{- $dmap := dict "easy" "easy" "medium" "med" "hard" "hard" "insane" "insane" }}
-  {{- $posts := where .Site.RegularPages "Section" "posts" }}
-  {{- if $posts }}
-  <section class="hw-band">
-    <div class="hw-wrap">
-      <div class="hw-sec-head hw-reveal">
-        <h2 class="hw-sec-title"><span class="mark">ᚱ</span> Latest raids</h2>
-        <a class="hw-seelink" href="{{ "posts" | relLangURL }}">all raids →</a>
-      </div>
-      <div class="hw-realm hw-reveal">◇ Midgard — boxes &amp; CTFs, freshly rooted</div>
-      <div class="hw-ops">
-        {{- range first 4 $posts }}
-        {{- $os := cond (eq (lower (.Params.os | default "")) "windows") "win" "nix" }}
-        {{- $dc := index $dmap (lower (.Params.difficulty | default "medium")) | default "med" }}
-        <a class="hw-op hw-reveal" href="{{ .Permalink }}">
-          <div class="op-top">
-            <span class="os {{ $os }}"><span class="dot"></span>{{ .Params.os | default "box" }}</span>
-            {{- with .Params.difficulty }}<span class="diff {{ $dc }}">{{ . }}</span>{{ end }}
-          </div>
-          <div class="op-body">
-            <div class="op-name">{{ .Title | replaceRE "(?i)^htb\\s*-\\s*" "" }}</div>
-            <p class="op-desc">{{ .Params.description | default .Summary | truncate 128 }}</p>
-          </div>
-          {{- with .Params.tags }}
-          <div class="tags">{{ range first 3 . }}<span class="tag">{{ . }}</span>{{ end }}</div>
-          {{- end }}
-          <div class="op-foot">
-            <span>{{ .Date.Format "2006" }}{{ with .Params.categories }} · {{ index . 0 }}{{ end }}</span>
-            <span class="read">read →</span>
-          </div>
-        </a>
-        {{- end }}
-      </div>
-    </div>
-  </section>
-  {{- end }}
-
-  {{/* ---------- arsenal: from data/arsenal.yaml ---------- */}}
-  {{- with .Site.Data.arsenal }}
-  <section class="hw-band">
-    <div class="hw-wrap">
-      <div class="hw-sec-head hw-reveal">
-        <h2 class="hw-sec-title"><span class="mark">ᛗ</span> Arsenal</h2>
-        {{- with site.Params.socialIcons }}{{ range . }}{{ if eq .name "github" }}<a class="hw-seelink" href="{{ .url }}">github →</a>{{ end }}{{ end }}{{ end }}
-      </div>
-      <div class="hw-realm hw-reveal">◇ Svartálfheim — tools forged in the dark</div>
-      <div class="hw-arsenal">
-        {{- range . }}
-        <a class="hw-relic hw-reveal" href="{{ .url | default "#" }}">
-          <div class="rh"><span class="g">{{ .rune }}</span> {{ .name }}</div>
-          <p>{{ .desc }}</p>
-          <div class="meta"><span class="lang">{{ .lang }}</span><span>{{ .tag }}</span></div>
-        </a>
-        {{- end }}
-      </div>
-    </div>
-  </section>
+      </a>
+      <a class="feed-thumb{{ if not $cover }} noimg{{ end }}" href="{{ .RelPermalink }}" aria-hidden="true" tabindex="-1"
+        {{- with $cover }} style="background-image:url('{{ (.Fill "520x300 Center").RelPermalink }}')"{{ end }}></a>
+    </article>
   {{- end }}
 </div>
+
+{{- if gt $paginator.TotalPages 1 }}
+<nav class="feed-nav">
+  {{- if $paginator.HasPrev }}<a class="fn-btn" href="{{ $paginator.Prev.URL }}">‹ newer</a>{{ else }}<span></span>{{ end }}
+  <span class="fn-count">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+  {{- if $paginator.HasNext }}<a class="fn-btn" href="{{ $paginator.Next.URL }}">older ›</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{- end }}
 {{- end }}
