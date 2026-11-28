@@ -31,7 +31,7 @@
     <div class="wu-grid">
       {{- range $p := $group }}
         {{- $tagline := delimit (first 3 (default (slice) $p.Params.tags)) " · " }}
-        {{- $search := lower (printf "%s %s %s" $p.Title (delimit $p.Params.tags " ") (delimit $p.Params.categories " ")) }}
+        {{- $search := lower (printf "%s %s %s" $p.Title (delimit (default (slice) $p.Params.tags) " ") (delimit (default (slice) $p.Params.categories) " ")) }}
         <a class="wu-card" href="{{ $p.RelPermalink }}" data-search="{{ $search }}">
           <div class="wu-card-body">
             <h3 class="wu-title">{{ $p.Title }}</h3>

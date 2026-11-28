@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Docker-Escape on hallllow</title>
+    <link>http://localhost:1313/tags/docker-escape/</link>
+    <description>Recent content in Docker-Escape on hallllow</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/docker-escape/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HTB - Reddish</title>
+      <link>http://localhost:1313/posts/reddish/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/reddish/</guid>
+      <description>HTB Reddish (Insane). A single port exposes Node-RED, which I turn into a reverse shell inside a Docker container. From there it is pivot after pivot: Node-RED container to an Apache web container (writable /var/www/html), then double-pivoting with ligolo into a third network where rsync runs as root. I abuse the rsync src module to drop a crontab reverse shell, land as root in that container, then mount /dev/sda2 to read the host filesystem and finish with a full shell on the host.</description>
+    </item>
+  </channel>
+</rss>

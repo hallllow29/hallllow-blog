@@ -29,7 +29,7 @@
         {{- $meta := slice }}
         {{- with $p.Params.os }}{{ $meta = $meta | append . }}{{ end }}
         {{- with $p.Params.difficulty }}{{ $meta = $meta | append . }}{{ end }}
-        {{- $search := lower (printf "%s %s %s" $p.Title (delimit $p.Params.tags " ") (delimit $p.Params.categories " ")) }}
+        {{- $search := lower (printf "%s %s %s" $p.Title (delimit (default (slice) $p.Params.tags) " ") (delimit (default (slice) $p.Params.categories) " ")) }}
         <a class="wu-card" href="{{ $p.RelPermalink }}" data-search="{{ $search }}">
           <div class="wu-card-body">
             <h3 class="wu-title">{{ $title }}</h3>

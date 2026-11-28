@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Ssh on hallllow</title>
+    <link>http://localhost:1313/tags/ssh/</link>
+    <description>Recent content in Ssh on hallllow</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 04 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/ssh/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HTB - Craft</title>
+      <link>http://localhost:1313/posts/craft/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/craft/</guid>
+      <description>HTB Craft (Medium). A Gogs repo leaks dinesh&amp;#39;s creds, the brewing API has an eval() injection in the abv parameter that lands a shell in a Docker container, the DB config leaks MySQL creds, the user table hands over gilfoyle, his repo holds an id_rsa for SSH (user.txt), and root falls by abusing a HashiCorp Vault SSH OTP role.</description>
+    </item>
+    <item>
+      <title>HTB - Postman</title>
+      <link>http://localhost:1313/posts/postman/</link>
+      <pubDate>Tue, 29 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/postman/</guid>
+      <description>HTB Postman (Easy). Redis unauth foothold by writing an SSH key into authorized_keys, id_rsa.bak cracked with john to reach Matt, and Webmin CVE-2019-15107 for root.</description>
+    </item>
+  </channel>
+</rss>

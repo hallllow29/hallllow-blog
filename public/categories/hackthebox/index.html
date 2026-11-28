@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="dark">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>HackTheBox | hallllow</title>
+<meta name="keywords" content="">
+<meta name="description" content="">
+<meta name="author" content="hallllow">
+<link rel="canonical" href="http://localhost:1313/categories/hackthebox/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.c8f30aa586be0b066fdefa5936bf762cd6decb42027ffce15ff126727c5e6f33.css" integrity="sha256-yPMKpYa&#43;CwZv3vpZNr92LNbey0ICf/zhX/EmcnxebzM=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/categories/hackthebox/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/categories/hackthebox/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="hallllow (Alt + H)">hallllow</a>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/whoami/" title="whoami">
+                    <span>whoami</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/" title="write-ups">
+                    <span>write-ups</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/research/" title="research">
+                    <span>research</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header"><nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/categories/">Categories</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+  <h1>
+    HackTheBox
+  </h1>
+</header>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">HTB - Reddish
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> TL;DR - One port, 1880, running Node-RED. I abuse its flow editor (inject -&gt; exec -&gt; debug) to get a reverse shell inside a Docker container. That container sits on two internal networks, so I set up a ligolo tunnel and find a second container (Apache) where /var/www/html is world-writable, drop a PHP shell and get RCE. That box touches a third network, so I double-pivot with a chained ligolo agent and find a host running rsync as root with the full filesystem exposed as the src module. I use it to plant a crontab reverse shell, land as root in that container, then mount /dev/sda2 to read the real host’s disk and grab both flags, before dropping one more crontab shell to own the host itself. A proper pivoting maze.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-27 00:00:00 +0000 UTC'>November 27, 2026</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
+  <a class="entry-link" aria-label="post link to HTB - Reddish" href="http://localhost:1313/posts/reddish/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">HTB - Manager
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> TL;DR - SMB allows guest access, so I RID-brute the users and spray their own names as passwords, which lands operator:operator. That account can talk to MSSQL, and from there I use xp_dirtree to list the web root and spot a leftover site backup. Downloading and unzipping it leaks raven:R4v3nBe5tD3veloP3r!123 in a hidden config, giving a WinRM shell (user.txt). For root it’s ADCS ESC7: raven has ManageCA on the CA, so I grant myself the officer right, enable the dangerous SubCA template, issue a certificate for the Administrator, and authenticate with it to get the DA hash.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-20 00:00:00 +0000 UTC'>November 20, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
+  <a class="entry-link" aria-label="post link to HTB - Manager" href="http://localhost:1313/posts/manager/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">HTB - Driver
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> TL;DR - A printer management panel on port 80 opens with admin:admin, and it has a firmware upload that really just drops files on an SMB share. So I upload a malicious SCF file whose icon points at my own SMB server. When tony browses that share, Explorer tries to load the icon and leaks his NetNTLMv2 hash, which I crack to liltony for a WinRM shell (user.txt). On the box, the console history shows a RICOH PCL6 UniversalDriver was installed, and that driver has a known local privesc (the Metasploit ricoh_driver_privesc module), which lands me NT AUTHORITY\SYSTEM and root.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-15 00:00:00 +0000 UTC'>November 15, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
+  <a class="entry-link" aria-label="post link to HTB - Driver" href="http://localhost:1313/posts/driver/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">HTB - Redelegate
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> TL;DR - Anonymous FTP drops a few .txt files and a KeePass vault. A training doc hints at a SeasonYear! password pattern, so I build a wordlist and crack the vault to Fall2024!. The stored creds get me sqlguest on MSSQL, and a password spray (with Fall2024! added in) lands Marie.Curie. She’s in the Helpdesk group, which can force-change passwords, so I reset helen.frost and get a WinRM shell (user.txt). helen is in the IT group with GenericAll over the FS01 machine, and she holds SeEnableDelegationPrivilege, which is exactly what lets me configure FS01 for constrained delegation with protocol transition. From there I S4U a ticket to the DC, DCSync the Administrator, and pass-the-hash for root.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-14 00:00:00 +0000 UTC'>November 14, 2026</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
+  <a class="entry-link" aria-label="post link to HTB - Redelegate" href="http://localhost:1313/posts/redelegate/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">HTB - Craft
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> TL;DR - A brewery site points at a Gogs instance and a REST API. A public commit on Gogs leaks dinesh’s creds, and digging through the API code I find an eval() on the abv parameter of the /brew endpoint. I abuse it with a little python script for a reverse shell, landing inside a Docker container. The DB config there leaks MySQL creds, the user table hands me gilfoyle, and his repo has an id_rsa that logs me into the actual host over SSH (user.txt). For root, gilfoyle manages HashiCorp Vault, and there’s an SSH OTP role called root_otp, so I just ask Vault for a one-time password and SSH straight in as root.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-04 00:00:00 +0000 UTC'>November 4, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
+  <a class="entry-link" aria-label="post link to HTB - Craft" href="http://localhost:1313/posts/craft/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">HTB - Voleur
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> TL;DR - An assumed-breach, Kerberos-only box starting with ryan.naylor:HollowOct31Nyt. A share holds a password-protected Access_Review.xlsx, cracked with John, which leaks cleartext creds for svc_ldap and svc_iis. BloodHound shows svc_ldap has WriteSPN over svc_winrm, so I add an SPN and kerberoast it, crack the hash, and get a WinRM shell (user.txt). svc_ldap is in restore_users, so I restore the deleted user todd.wolfe from the AD Recycle Bin, decrypt his DPAPI-protected credentials to get jeremy.combs, use a leaked SSH key to log in as svc_backup, and from there grab ntds.dit &#43; SYSTEM, dump the hashes, and pass-the-key as Administrator for root.txt.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-04 00:00:00 +0000 UTC'>November 4, 2026</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
+  <a class="entry-link" aria-label="post link to HTB - Voleur" href="http://localhost:1313/posts/voleur/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">HTB - Ghost
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> TL;DR - A long one. A boolean LDAP injection on the intranet lets me log in as kathryn.holland with */*, then brute-force the password of gitea_temp_principal. Inside Gitea the Ghost CMS repo has a path traversal that reads /proc/self/environ for the DEV_INTRANET_KEY, and the dev API behind that key has a command injection, which gives me a shell in a Linux container running as root. Its env leaks intranet_principal, a real domain account. From there it is all AD: kerberoast adfs_gmsa, grab a cached Kerberos ticket for florence.ramirez, coerce justin.bradley with a fake DNS record plus Responder and crack his hash (user.txt). justin can read the adfs_gmsa gMSA password, so I forge a Golden SAML to log into the ADFS-protected MSSQL console, pivot through a linked server to PRIMARY, impersonate sa for RCE, abuse SeImpersonate to get SYSTEM on corp.ghost.htb, and finally forge a cross-domain Golden Ticket to own ghost.htb and grab root.txt.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-03 00:00:00 +0000 UTC'>November 3, 2026</span>&nbsp;·&nbsp;<span>13 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
+  <a class="entry-link" aria-label="post link to HTB - Ghost" href="http://localhost:1313/posts/ghost/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">HTB - MetaTwo
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> TL;DR - A WordPress site vulnerable to CVE-2022-0739 (a BookingPress SQL injection) dumps the manager and admin hashes. Cracking manager gives partylikearockstar and a wp-admin login. From there, CVE-2021-29447 (a WordPress media XXE) lets me read files off the box, including wp-config.php, which has the DB and FTP creds inside. On the FTP share there’s a send_email.php with jnelson’s password in plaintext, and that same password works over SSH (user.txt). For root, a hidden .passpie keyring holds GPG keys, so I crack the passphrase with John, unlock passpie, and export the vault to get the root password (root.txt).
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-10-28 00:00:00 +0000 UTC'>October 28, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
+  <a class="entry-link" aria-label="post link to HTB - MetaTwo" href="http://localhost:1313/posts/metatwo/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">HTB - Authority
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> TL;DR — Port 8443 runs PWM, a self-service password portal, and SMB allows anonymous/guest access. That guest read on the Development share exposes Ansible automation whose PWM role holds ansible-vault encrypted secrets. Cracking the vault (ansible2john &#43; john) and decrypting it gives the PWM admin svc_pwm:pWm_@dm!N_!23. Inside PWM I point the LDAP profile at a rogue server (plain ldap://389) and Responder captures svc_ldap:lDaP_1n_th3_cle4r! in cleartext — a WinRM user (user.txt). Finally, ADCS (the CorpVPN / ESC1 template) plus an LDAP shell adding my user to Domain Admins lands Administrator and root.txt.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-10-27 00:00:00 +0000 UTC'>October 27, 2026</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
+  <a class="entry-link" aria-label="post link to HTB - Authority" href="http://localhost:1313/posts/authority/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">HTB - Delivery
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> TL;DR - A support site runs osTicket and a Mattermost chat server. Creating a ticket hands us a temporary @delivery.htb email, which we use to register and self-validate a Mattermost account, because the validation link lands back in our own ticket. Inside Mattermost, a team channel leaks SSH credentials (maildeliverer) for the foothold. Root comes from the Mattermost DB config, which holds MySQL creds, where the root user’s hash lives, cracked with a hashcat ruleset applied to a password hint found in the same chat.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-10-15 00:00:00 +0000 UTC'>October 15, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
+  <a class="entry-link" aria-label="post link to HTB - Delivery" href="http://localhost:1313/posts/delivery/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="next" href="http://localhost:1313/categories/hackthebox/page/2/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a><div class="hw-wall" aria-hidden="true"></div>
+<div class="hw-veil" aria-hidden="true"></div>
+<canvas id="hw-snow" aria-hidden="true"></canvas>
+<script>
+(function(){
+  try{
+    document.body.classList.add('hw-on');
+    
+  }catch(e){}
+
+   
+  var els=[].slice.call(document.querySelectorAll('.hw-reveal'));
+  if(els.length){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1});
+      els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e);});
+    } else { els.forEach(function(e){e.classList.add('in');}); }
+  }
+
+   
+  var c=document.getElementById('hw-snow'); if(!c) return;
+  var ctx=c.getContext('2d'), reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),fl=[];
+  function resize(){W=window.innerWidth;H=window.innerHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=reduce?0:Math.round(Math.min(170,W/10)); fl=[];
+    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.3+0.5,s:Math.random()*0.6+0.22,d:Math.random()*6.28,sw:Math.random()*0.8+0.2,a:Math.random()*0.45+0.3});}
+  var t0=performance.now();
+  function draw(now){var t=now-t0;ctx.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*0.9;f.x+=Math.sin(t*0.0006+f.d)*f.sw*0.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(233,240,246,'+f.a+')';ctx.fill();}
+    requestAnimationFrame(draw);}
+  window.addEventListener('resize',resize);resize();
+  if(!reduce)requestAnimationFrame(draw);
+})();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+</body>
+
+</html>

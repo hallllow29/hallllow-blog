@@ -6,14 +6,147 @@
     <description>Recent content on hallllow</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Sep 2026 12:46:41 +0100</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Hello</title>
-      <link>http://localhost:1313/posts/hello/</link>
-      <pubDate>Sun, 27 Sep 2026 12:46:41 +0100</pubDate>
-      <guid>http://localhost:1313/posts/hello/</guid>
-      <description></description>
+      <title>HTB - Reddish</title>
+      <link>http://localhost:1313/posts/reddish/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/reddish/</guid>
+      <description>HTB Reddish (Insane). A single port exposes Node-RED, which I turn into a reverse shell inside a Docker container. From there it is pivot after pivot: Node-RED container to an Apache web container (writable /var/www/html), then double-pivoting with ligolo into a third network where rsync runs as root. I abuse the rsync src module to drop a crontab reverse shell, land as root in that container, then mount /dev/sda2 to read the host filesystem and finish with a full shell on the host.</description>
+    </item>
+    <item>
+      <title>HTB - Manager</title>
+      <link>http://localhost:1313/posts/manager/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/manager/</guid>
+      <description>HTB Manager (Medium). SMB guest access plus a RID brute and a lazy password spray land operator:operator, who has MSSQL access. From the database I list the web root with xp_dirtree, find a leftover site backup, and pull raven&amp;#39;s creds from a hidden config file for a WinRM shell. Then ADCS ESC7: raven has ManageCA on the CA, so I grant myself the officer right, abuse the SubCA template to issue a certificate for the Administrator, and authenticate with it for domain admin.</description>
+    </item>
+    <item>
+      <title>HTB - Driver</title>
+      <link>http://localhost:1313/posts/driver/</link>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/driver/</guid>
+      <description>HTB Driver (Easy). A printer admin panel with admin:admin lets me drop an SCF file on a share. When tony browses it, Explorer reaches out to my SMB and leaks his NetNTLMv2 hash, which cracks to liltony for a WinRM shell. The console history reveals a Ricoh PCL6 printer driver, and the Metasploit ricoh_driver_privesc module turns that into SYSTEM.</description>
+    </item>
+    <item>
+      <title>HTB - Redelegate</title>
+      <link>http://localhost:1313/posts/redelegate/</link>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/redelegate/</guid>
+      <description>HTB Redelegate (Hard). Anonymous FTP leaks a KeePass vault, cracked with a SeasonYear! wordlist. The stored creds plus a password spray land Marie.Curie, who (via the Helpdesk group) can force-change passwords. That gives helen.frost and a WinRM shell, and helen (in the IT group) has GenericAll over FS01. With SeEnableDelegationPrivilege I configure FS01 for constrained delegation with protocol transition, S4U a ticket to the DC, and DCSync the Administrator for root.</description>
+    </item>
+    <item>
+      <title>HTB - Craft</title>
+      <link>http://localhost:1313/posts/craft/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/craft/</guid>
+      <description>HTB Craft (Medium). A Gogs repo leaks dinesh&amp;#39;s creds, the brewing API has an eval() injection in the abv parameter that lands a shell in a Docker container, the DB config leaks MySQL creds, the user table hands over gilfoyle, his repo holds an id_rsa for SSH (user.txt), and root falls by abusing a HashiCorp Vault SSH OTP role.</description>
+    </item>
+    <item>
+      <title>HTB - Voleur</title>
+      <link>http://localhost:1313/posts/voleur/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/voleur/</guid>
+      <description>HTB Voleur (Medium). An assumed-breach, Kerberos-only AD box: a password-protected Access_Review.xlsx on a share leaks svc_ldap and svc_iis, BloodHound shows svc_ldap has WriteSPN over svc_winrm so I kerberoast it for a WinRM shell, restore a deleted user from the AD Recycle Bin, decrypt his DPAPI credentials for jeremy.combs, SSH in as svc_backup with a leaked key, and dump NTDS.dit to pass-the-key as Administrator.</description>
+    </item>
+    <item>
+      <title>HTB - Ghost</title>
+      <link>http://localhost:1313/posts/ghost/</link>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/ghost/</guid>
+      <description>HTB Ghost (Insane). A long AD chain: a boolean LDAP injection on the intranet brute-forces gitea_temp_principal, Gitea leaks a Ghost CMS path traversal that reads env vars for an API key, the dev API has a command injection giving a shell in a Linux container, and its env leaks a domain account. From there kerberoasting, a cached Kerberos ticket, a DNS-coerced Responder capture, a Golden SAML via the adfs_gmsa account, a MSSQL linked server, SeImpersonate, and finally a cross-domain Golden Ticket to own the whole forest.</description>
+    </item>
+    <item>
+      <title>HTB - MetaTwo</title>
+      <link>http://localhost:1313/posts/metatwo/</link>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/metatwo/</guid>
+      <description>HTB MetaTwo (Easy). A WordPress box: a BookingPress SQL injection (CVE-2022-0739) dumps the manager hash, cracked to log into wp-admin. A WordPress media XXE (CVE-2021-29447) reads wp-config.php for the DB and FTP creds. The FTP share has a send_email.php with jnelson&amp;#39;s SSH password, and root comes from cracking a passpie GPG keyring to export the stored root password.</description>
+    </item>
+    <item>
+      <title>HTB - Authority</title>
+      <link>http://localhost:1313/posts/authority/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/authority/</guid>
+      <description>HTB Authority (Medium). An AD box via a PWM self-service password portal: anonymous/guest SMB access leaks Ansible automation, cracking an ansible-vault blob (ansible2john &#43; john) unlocks the PWM admin svc_pwm, a rogue LDAP profile &#43; Responder captures svc_ldap in cleartext for a WinRM shell, and an ADCS ESC1 template (plus an LDAP shell adding the user to Domain Admins) finishes the box as Administrator.</description>
+    </item>
+    <item>
+      <title>hack.lu - MA</title>
+      <link>http://localhost:1313/posts/ma/</link>
+      <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/ma/</guid>
+      <description>hack.lu CTF - MA. A single-forest, parent-child Active Directory compromise: svc_test (user=pass) and a Kerberoasted svc_granite_sync get a foothold, cross a Kerberos-only within-forest trust, read a gMSA managed password to reach Backup$ and an NTDS.dit export, then forge a Golden Ticket with Enterprise Admins SID History to own the whole forest.</description>
+    </item>
+    <item>
+      <title>hack.lu - Technical Debt</title>
+      <link>http://localhost:1313/posts/technical-debt/</link>
+      <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/technical-debt/</guid>
+      <description>hack.lu CTF - Technical Debt. From an unattend file in the WDS REMINST share to Domain Admin: svc_deploy creds, GPO abuse (pyGPOAbuse) for SYSTEM on the member server, then a chain of DNS hijack &#43; ADCS WebServer cert &#43; a rogue WSUS server (pyWSUS &#43; socat TLS &#43; Ligolo pivot) to push a SYSTEM &amp;#39;update&amp;#39; to the DC, finishing with DCSync.</description>
+    </item>
+    <item>
+      <title>HTB - Delivery</title>
+      <link>http://localhost:1313/posts/delivery/</link>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/delivery/</guid>
+      <description>HTB Delivery (Easy). Abuse an osTicket support system to self-validate a Mattermost account, read plaintext SSH creds from a team channel, then crack a Mattermost DB password hash with a hint-driven hashcat ruleset for root.</description>
+    </item>
+    <item>
+      <title>HTB - Remote</title>
+      <link>http://localhost:1313/posts/remote/</link>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/remote/</guid>
+      <description>HTB Remote (Easy). An open NFS share leaks an Umbraco site backup; cracking the admin hash from Umbraco.sdf gives CMS access, a version-specific RCE lands a shell, and SeImpersonatePrivilege via PrintSpoofer escalates to SYSTEM.</description>
+    </item>
+    <item>
+      <title>HTB - Active</title>
+      <link>http://localhost:1313/posts/active/</link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/active/</guid>
+      <description>HTB Active (Easy). Anonymous SMB access to a Replication share leaks a GPP-encrypted password for svc_tgs, decrypted to reach the Users share and user.txt, then Kerberoasting the SPN-enabled Administrator account cracks to full domain compromise.</description>
+    </item>
+    <item>
+      <title>HTB - Administrator</title>
+      <link>http://localhost:1313/posts/administrator/</link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/administrator/</guid>
+      <description>HTB Administrator (Medium). An assumed-breach AD box: chain ACLs from Olivia through Michael, Benjamin, Emily and Ethan using bloodyAD, crack a Password Safe vault for mid-chain creds, targeted-Kerberoast Ethan, and finish with DCSync for full domain compromise.</description>
+    </item>
+    <item>
+      <title>HTB - Soccer</title>
+      <link>http://localhost:1313/posts/soccer/</link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/soccer/</guid>
+      <description>HTB Soccer (Easy). Tiny File Manager default creds for a PHP web shell foothold, blind SQL injection over a WebSocket bridged to sqlmap for the player creds, and doas &#43; dstat external plugin for root.</description>
+    </item>
+    <item>
+      <title>HTB - Forest</title>
+      <link>http://localhost:1313/posts/forest/</link>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/forest/</guid>
+      <description>HTB Forest (Easy). A read-only domain controller leaks its user list over an SMB null session. One account, svc-alfresco, has Kerberos pre-auth disabled, so we AS-REP roast it, crack the hash, and log in over WinRM. BloodHound then reveals an ACL path to Domain Admin: GenericAll on Exchange Windows Permissions grants WriteDACL over the domain, which we turn into DCSync rights and dump the Administrator hash.</description>
+    </item>
+    <item>
+      <title>HTB - Media</title>
+      <link>http://localhost:1313/posts/media/</link>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/media/</guid>
+      <description>HTB Media (Medium). A video-upload feature lets us smuggle an .asx playlist pointing at a UNC path, coercing the server into leaking enox&amp;#39;s NetNTLM hash over SMB. We crack it, reuse it over SSH, then abuse the upload handler&amp;#39;s predictable paths with a symlink to drop a webshell in the XAMPP webroot, and finish with FullPowers to reach nt authority\system.</description>
+    </item>
+    <item>
+      <title>HTB - TombWatcher</title>
+      <link>http://localhost:1313/posts/tombwatcher/</link>
+      <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/tombwatcher/</guid>
+      <description>HTB TombWatcher (Medium). Assumed-breach AD box: an ACL chain through BloodHound (targeted Kerberoasting, ReadGMSAPassword, ForceChangePassword, WriteOwner) leads to a WinRM shell as john, then restoring a deleted cert_admin account from the AD Recycle Bin and abusing ESC15 (CVE-2024-49019) for Administrator.</description>
+    </item>
+    <item>
+      <title>HTB - Postman</title>
+      <link>http://localhost:1313/posts/postman/</link>
+      <pubDate>Tue, 29 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/postman/</guid>
+      <description>HTB Postman (Easy). Redis unauth foothold by writing an SSH key into authorized_keys, id_rsa.bak cracked with john to reach Matt, and Webmin CVE-2019-15107 for root.</description>
     </item>
     <item>
       <title>CVE-2026-14236 — Contact Form 7 PayPal &amp; Stripe Add-on Open Redirect</title>

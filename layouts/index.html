@@ -1,11 +1,6 @@
 {{- define "main" }}
 {{- $me := .Site.Params.author | default .Site.Title }}
 
-{{/* ---- page-wide Norse wallpaper + snow (home only) ---- */}}
-<div class="hw-wall"></div>
-<div class="hw-veil"></div>
-<canvas id="hw-snow"></canvas>
-
 <section class="hw-hero">
   <div class="hw-hero-shade"></div>
 
@@ -122,32 +117,4 @@
   </section>
   {{- end }}
 </div>
-
-<script>
-(function(){
-  try{ document.body.classList.add('hw-on'); }catch(e){}
-
-  /* reveal on scroll */
-  var els=[].slice.call(document.querySelectorAll('.hw-reveal'));
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12});
-    els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e);});
-  } else { els.forEach(function(e){e.classList.add('in');}); }
-
-  /* page-wide snow */
-  var c=document.getElementById('hw-snow'); if(!c) return;
-  var ctx=c.getContext('2d'), reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),fl=[];
-  function resize(){W=window.innerWidth;H=window.innerHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
-    var n=reduce?0:Math.round(Math.min(190,W/9)); fl=[];
-    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+0.6,s:Math.random()*0.7+0.25,d:Math.random()*6.28,sw:Math.random()*0.8+0.2,a:Math.random()*0.5+0.35});}
-  var t0=performance.now();
-  function draw(now){var t=now-t0;ctx.clearRect(0,0,W,H);
-    for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*0.9;f.x+=Math.sin(t*0.0006+f.d)*f.sw*0.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
-      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(233,240,246,'+f.a+')';ctx.fill();}
-    requestAnimationFrame(draw);}
-  window.addEventListener('resize',resize);resize();
-  if(!reduce)requestAnimationFrame(draw);
-})();
-</script>
 {{- end }}

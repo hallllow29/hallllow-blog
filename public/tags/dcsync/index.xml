@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Dcsync on hallllow</title>
+    <link>http://localhost:1313/tags/dcsync/</link>
+    <description>Recent content in Dcsync on hallllow</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 14 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/dcsync/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HTB - Redelegate</title>
+      <link>http://localhost:1313/posts/redelegate/</link>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/redelegate/</guid>
+      <description>HTB Redelegate (Hard). Anonymous FTP leaks a KeePass vault, cracked with a SeasonYear! wordlist. The stored creds plus a password spray land Marie.Curie, who (via the Helpdesk group) can force-change passwords. That gives helen.frost and a WinRM shell, and helen (in the IT group) has GenericAll over FS01. With SeEnableDelegationPrivilege I configure FS01 for constrained delegation with protocol transition, S4U a ticket to the DC, and DCSync the Administrator for root.</description>
+    </item>
+    <item>
+      <title>HTB - Ghost</title>
+      <link>http://localhost:1313/posts/ghost/</link>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/ghost/</guid>
+      <description>HTB Ghost (Insane). A long AD chain: a boolean LDAP injection on the intranet brute-forces gitea_temp_principal, Gitea leaks a Ghost CMS path traversal that reads env vars for an API key, the dev API has a command injection giving a shell in a Linux container, and its env leaks a domain account. From there kerberoasting, a cached Kerberos ticket, a DNS-coerced Responder capture, a Golden SAML via the adfs_gmsa account, a MSSQL linked server, SeImpersonate, and finally a cross-domain Golden Ticket to own the whole forest.</description>
+    </item>
+    <item>
+      <title>HTB - Administrator</title>
+      <link>http://localhost:1313/posts/administrator/</link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/administrator/</guid>
+      <description>HTB Administrator (Medium). An assumed-breach AD box: chain ACLs from Olivia through Michael, Benjamin, Emily and Ethan using bloodyAD, crack a Password Safe vault for mid-chain creds, targeted-Kerberoast Ethan, and finish with DCSync for full domain compromise.</description>
+    </item>
+    <item>
+      <title>HTB - Forest</title>
+      <link>http://localhost:1313/posts/forest/</link>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/forest/</guid>
+      <description>HTB Forest (Easy). A read-only domain controller leaks its user list over an SMB null session. One account, svc-alfresco, has Kerberos pre-auth disabled, so we AS-REP roast it, crack the hash, and log in over WinRM. BloodHound then reveals an ACL path to Domain Admin: GenericAll on Exchange Windows Permissions grants WriteDACL over the domain, which we turn into DCSync rights and dump the Administrator hash.</description>
+    </item>
+  </channel>
+</rss>

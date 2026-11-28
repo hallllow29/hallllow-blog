@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Password-Spraying on hallllow</title>
+    <link>http://localhost:1313/tags/password-spraying/</link>
+    <description>Recent content in Password-Spraying on hallllow</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 20 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/password-spraying/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HTB - Manager</title>
+      <link>http://localhost:1313/posts/manager/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/manager/</guid>
+      <description>HTB Manager (Medium). SMB guest access plus a RID brute and a lazy password spray land operator:operator, who has MSSQL access. From the database I list the web root with xp_dirtree, find a leftover site backup, and pull raven&amp;#39;s creds from a hidden config file for a WinRM shell. Then ADCS ESC7: raven has ManageCA on the CA, so I grant myself the officer right, abuse the SubCA template to issue a certificate for the Administrator, and authenticate with it for domain admin.</description>
+    </item>
+    <item>
+      <title>HTB - Redelegate</title>
+      <link>http://localhost:1313/posts/redelegate/</link>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/redelegate/</guid>
+      <description>HTB Redelegate (Hard). Anonymous FTP leaks a KeePass vault, cracked with a SeasonYear! wordlist. The stored creds plus a password spray land Marie.Curie, who (via the Helpdesk group) can force-change passwords. That gives helen.frost and a WinRM shell, and helen (in the IT group) has GenericAll over FS01. With SeEnableDelegationPrivilege I configure FS01 for constrained delegation with protocol transition, S4U a ticket to the DC, and DCSync the Administrator for root.</description>
+    </item>
+  </channel>
+</rss>

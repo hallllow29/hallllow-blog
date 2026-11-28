@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Gtfobins on hallllow</title>
+    <link>http://localhost:1313/tags/gtfobins/</link>
+    <description>Recent content in Gtfobins on hallllow</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 13 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/gtfobins/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HTB - Soccer</title>
+      <link>http://localhost:1313/posts/soccer/</link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/soccer/</guid>
+      <description>HTB Soccer (Easy). Tiny File Manager default creds for a PHP web shell foothold, blind SQL injection over a WebSocket bridged to sqlmap for the player creds, and doas &#43; dstat external plugin for root.</description>
+    </item>
+  </channel>
+</rss>

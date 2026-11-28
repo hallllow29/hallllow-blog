@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="dark">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>HTB - Active | hallllow</title>
+<meta name="keywords" content="active-directory, gpp-password, kerberoasting">
+<meta name="description" content="HTB Active (Easy). Anonymous SMB access to a Replication share leaks a GPP-encrypted password for svc_tgs, decrypted to reach the Users share and user.txt, then Kerberoasting the SPN-enabled Administrator account cracks to full domain compromise.">
+<meta name="author" content="hallllow">
+<link rel="canonical" href="http://localhost:1313/posts/active/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.c8f30aa586be0b066fdefa5936bf762cd6decb42027ffce15ff126727c5e6f33.css" integrity="sha256-yPMKpYa&#43;CwZv3vpZNr92LNbey0ICf/zhX/EmcnxebzM=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/active/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="hallllow (Alt + H)">hallllow</a>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/whoami/" title="whoami">
+                    <span>whoami</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/" title="write-ups">
+                    <span>write-ups</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/research/" title="research">
+                    <span>research</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/posts/">write-ups</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+    <h1 class="post-title entry-hint-parent">
+      HTB - Active
+    </h1>
+    <div class="post-description">
+      HTB Active (Easy). Anonymous SMB access to a Replication share leaks a GPP-encrypted password for svc_tgs, decrypted to reach the Users share and user.txt, then Kerberoasting the SPN-enabled Administrator account cracks to full domain compromise.
+    </div>
+    <div class="post-meta">
+
+<span title='2026-10-13 00:00:00 +0000 UTC'>October 13, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>hallllow</span>
+
+</div>
+  </header> 
+  <div class="post-content md-content"><p style="text-align:center">
+  <img src="featured.png" alt="Active box" width="250">
+</p>
+<p>
+  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
+  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
+  <img src="https://img.shields.io/badge/Difficulty-Easy-brightgreen?style=flat" alt="Difficulty">
+</p>
+<blockquote>
+<p><strong>TL;DR</strong> - A Domain Controller exposing a <code>Replication</code> share over anonymous SMB leaks a <code>Groups.xml</code> containing a GPP-encrypted password. Microsoft published the AES key for GPP, so it decrypts offline to the <code>svc_tgs</code> credentials, which open the <code>Users</code> share and <code>user.txt</code>. The <code>Administrator</code> account has an SPN registered, so a Kerberoast against it yields a TGS hash that cracks with rockyou, giving full domain compromise.</p></blockquote>
+<hr>
+<h2 id="recon">Recon<a hidden class="anchor" aria-hidden="true" href="#recon">#</a></h2>
+<p>Starting with a full nmap scan on the host and saving the results to a file:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -sV -sC -p- -oA nmap/active 10.129.72.177
+</span></span></code></pre></div><p><img loading="lazy" src="/posts/active/Images/Active-nmap.png"></p>
+<p>The output confirmed this is a Domain Controller. I grabbed the domain <code>active.htb</code> and added it to <code>/etc/hosts</code>, then started with the service that usually pays off fastest on AD boxes, SMB on port 445. Listing shares anonymously:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>smbclient -N -L //10.129.72.177
+</span></span></code></pre></div><p><img loading="lazy" src="/posts/active/Images/Active-shares.png"></p>
+<p>Besides the default shares, there was a suspicious <code>Users</code> share, so I tried to access it.</p>
+<p><img loading="lazy" src="/posts/active/Images/Active-noaccess-smb.png"></p>
+<p>Access denied on <code>Users</code>. But there was another non-default share, <code>Replication</code>, which I could access.</p>
+<p><img loading="lazy" src="/posts/active/Images/Active-replicationshare.png"></p>
+<hr>
+<h2 id="foothold---gpp-password-in-replication">Foothold - GPP password in Replication<a hidden class="anchor" aria-hidden="true" href="#foothold---gpp-password-in-replication">#</a></h2>
+<p><code>Replication</code> on a DC usually mirrors <code>SYSVOL</code>, which holds Group Policy. The classic find there is <code>Groups.xml</code> from Group Policy Preferences (GPP): it can store a password &ldquo;encrypted&rdquo; with an AES key Microsoft accidentally published in 2012, so any such file is effectively plaintext credentials.</p>
+<p>Inside the share I enabled recursion with <code>recurse ON</code> and listed everything. I know dumping the whole share and inspecting locally is cleaner, but for this it was fine. One file stood out, <code>Groups.xml</code>.</p>
+<p><img loading="lazy" src="/posts/active/Images/Active-groupsxml.png"></p>
+<p>I downloaded it to inspect locally. It contained a username and an encrypted password.</p>
+<p><img loading="lazy" src="/posts/active/Images/Active-encpassword.png"></p>
+<p>The account was <code>SVC_TGS</code>, likely the service account that issues tickets in the domain. The encrypted value is a GPP password, decryptable offline with <code>gpp-decrypt</code>.</p>
+<p><img loading="lazy" src="/posts/active/Images/Active-crack.png"></p>
+<p>That gave <code>svc_tgs:GPPstillStandingStrong2k18</code>. I validated the credentials with netexec.</p>
+<p><img loading="lazy" src="/posts/active/Images/Active-nxc.png"></p>
+<p>Valid. With working credentials, the <code>Users</code> share was now accessible.</p>
+<p><img loading="lazy" src="/posts/active/Images/Active-share-access.png"></p>
+<p>I retrieved the first flag from <code>Users\SVC_TGS\Desktop\</code>.</p>
+<h3 id="usertxt">user.txt<a hidden class="anchor" aria-hidden="true" href="#usertxt">#</a></h3>
+<p><img loading="lazy" src="/posts/active/Images/Active-userflag.png"></p>
+<hr>
+<h2 id="privilege-escalation---kerberoasting-the-administrator">Privilege Escalation - Kerberoasting the Administrator<a hidden class="anchor" aria-hidden="true" href="#privilege-escalation---kerberoasting-the-administrator">#</a></h2>
+<p>With <code>svc_tgs</code>, I enumerated Service Principal Names (SPNs) to find Kerberoastable accounts.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>GetUserSPNs.py active.htb/svc_tgs:GPPstillStandingStrong2k18 -dc-ip 10.129.72.177 -request -outputfile hashes.kerberoast
+</span></span></code></pre></div><p><img loading="lazy" src="/posts/active/Images/Active-kerberoasting.png"></p>
+<p>Any authenticated domain user can request a service ticket (TGS) for any account that has an SPN. That ticket is encrypted with the service account&rsquo;s password hash, so it can be cracked offline. Here the <code>Administrator</code> account itself has an SPN registered, so its TGS is Kerberoastable, crack it and you own the domain.</p>
+<p>The request returned a TGS hash for <code>Administrator</code>.</p>
+<p><img loading="lazy" src="/posts/active/Images/Active-adminhashes.png"></p>
+<p>Cracking it with hashcat:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hashcat -m <span style="color:#ae81ff">13100</span> -a <span style="color:#ae81ff">0</span> hashes.kerberoast /usr/share/wordlists/rockyou.txt
+</span></span></code></pre></div><p><img loading="lazy" src="/posts/active/Images/Active-crackhashes.png"></p>
+<p>That yielded <code>Administrator:Ticketmaster1968</code>. With domain admin credentials, I read <code>root.txt</code> from the Administrator&rsquo;s desktop over the <code>Users</code> share.</p>
+<h3 id="roottxt">root.txt<a hidden class="anchor" aria-hidden="true" href="#roottxt">#</a></h3>
+<p><img loading="lazy" src="/posts/active/Images/Active-rootxt.png"></p>
+<hr>
+<h2 id="conclusion">Conclusion<a hidden class="anchor" aria-hidden="true" href="#conclusion">#</a></h2>
+<p>Active is the canonical &ldquo;intro to AD&rdquo; box, and it&rsquo;s a great one because every step mirrors a real-world misconfiguration. The GPP password is a genuine historical blunder (MS14-025): plenty of environments still have <code>Groups.xml</code> sitting in SYSVOL with a decryptable password, because the key is public. The root step is textbook Kerberoasting, made trivial here because the Administrator account carries an SPN.</p>
+<p>The takeaway: on any AD foothold, two cheap wins to always check are anonymous or authenticated SMB shares for a GPP <code>Groups.xml</code>, and <code>GetUserSPNs.py</code> for Kerberoastable accounts. Both turn a low-priv position into credentials without touching an exploit.</p>
+<hr>
+<h2 id="kill-chain-summary">Kill chain summary<a hidden class="anchor" aria-hidden="true" href="#kill-chain-summary">#</a></h2>
+<table>
+  <thead>
+      <tr>
+          <th>Phase</th>
+          <th>Vector</th>
+          <th>Result</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Recon</td>
+          <td>nmap + anonymous SMB enumeration</td>
+          <td>DC <code>active.htb</code>, <code>Replication</code> readable</td>
+      </tr>
+      <tr>
+          <td>Foothold</td>
+          <td>GPP password in <code>Groups.xml</code> → <code>gpp-decrypt</code></td>
+          <td><code>svc_tgs:GPPstillStandingStrong2k18</code></td>
+      </tr>
+      <tr>
+          <td>User</td>
+          <td><code>svc_tgs</code> access to <code>Users</code> share</td>
+          <td>user.txt</td>
+      </tr>
+      <tr>
+          <td>Root</td>
+          <td>Kerberoast SPN-enabled <code>Administrator</code> → hashcat</td>
+          <td><code>Administrator:Ticketmaster1968</code> - root.txt</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="references">References<a hidden class="anchor" aria-hidden="true" href="#references">#</a></h2>
+<ul>
+<li>GPP password decryption (MS14-025) - <a href="https://adsecurity.org/?p=2288">https://adsecurity.org/?p=2288</a></li>
+<li>Kerberoasting - <a href="https://www.thehacker.recipes/ad/movement/kerberos/kerberoast">https://www.thehacker.recipes/ad/movement/kerberos/kerberoast</a></li>
+<li>Impacket (<code>GetUserSPNs.py</code>) - <a href="https://github.com/fortra/impacket">https://github.com/fortra/impacket</a></li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/active-directory/">Active-Directory</a></li>
+      <li><a href="http://localhost:1313/tags/gpp-password/">Gpp-Password</a></li>
+      <li><a href="http://localhost:1313/tags/kerberoasting/">Kerberoasting</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="http://localhost:1313/posts/remote/">
+    <span class="title">« Prev</span>
+    <span>HTB - Remote</span>
+  </a>
+  <a class="next" href="http://localhost:1313/posts/administrator/">
+    <span class="title">Next »</span>
+    <span>HTB - Administrator</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a><div class="hw-wall" aria-hidden="true"></div>
+<div class="hw-veil" aria-hidden="true"></div>
+<canvas id="hw-snow" aria-hidden="true"></canvas>
+<script>
+(function(){
+  try{
+    document.body.classList.add('hw-on');
+    
+  }catch(e){}
+
+   
+  var els=[].slice.call(document.querySelectorAll('.hw-reveal'));
+  if(els.length){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1});
+      els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e);});
+    } else { els.forEach(function(e){e.classList.add('in');}); }
+  }
+
+   
+  var c=document.getElementById('hw-snow'); if(!c) return;
+  var ctx=c.getContext('2d'), reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),fl=[];
+  function resize(){W=window.innerWidth;H=window.innerHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=reduce?0:Math.round(Math.min(170,W/10)); fl=[];
+    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.3+0.5,s:Math.random()*0.6+0.22,d:Math.random()*6.28,sw:Math.random()*0.8+0.2,a:Math.random()*0.45+0.3});}
+  var t0=performance.now();
+  function draw(now){var t=now-t0;ctx.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*0.9;f.x+=Math.sin(t*0.0006+f.d)*f.sw*0.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(233,240,246,'+f.a+')';ctx.fill();}
+    requestAnimationFrame(draw);}
+  window.addEventListener('resize',resize);resize();
+  if(!reduce)requestAnimationFrame(draw);
+})();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

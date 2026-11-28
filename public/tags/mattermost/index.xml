@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Mattermost on hallllow</title>
+    <link>http://localhost:1313/tags/mattermost/</link>
+    <description>Recent content in Mattermost on hallllow</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 15 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/mattermost/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HTB - Delivery</title>
+      <link>http://localhost:1313/posts/delivery/</link>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/delivery/</guid>
+      <description>HTB Delivery (Easy). Abuse an osTicket support system to self-validate a Mattermost account, read plaintext SSH creds from a team channel, then crack a Mattermost DB password hash with a hint-driven hashcat ruleset for root.</description>
+    </item>
+  </channel>
+</rss>

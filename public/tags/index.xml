@@ -6,13 +6,482 @@
     <description>Recent content in Tags on hallllow</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 27 Jul 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Cve</title>
-      <link>http://localhost:1313/tags/cve/</link>
-      <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tags/cve/</guid>
+      <title>Crontab</title>
+      <link>http://localhost:1313/tags/crontab/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/crontab/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Docker</title>
+      <link>http://localhost:1313/tags/docker/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/docker/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Docker-Escape</title>
+      <link>http://localhost:1313/tags/docker-escape/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/docker-escape/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ligolo</title>
+      <link>http://localhost:1313/tags/ligolo/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ligolo/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Node-Red</title>
+      <link>http://localhost:1313/tags/node-red/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/node-red/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Pivoting</title>
+      <link>http://localhost:1313/tags/pivoting/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/pivoting/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Redis</title>
+      <link>http://localhost:1313/tags/redis/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/redis/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Rsync</title>
+      <link>http://localhost:1313/tags/rsync/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/rsync/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Acl-Abuse</title>
+      <link>http://localhost:1313/tags/acl-abuse/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/acl-abuse/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Active-Directory</title>
+      <link>http://localhost:1313/tags/active-directory/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/active-directory/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Adcs</title>
+      <link>http://localhost:1313/tags/adcs/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/adcs/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Esc7</title>
+      <link>http://localhost:1313/tags/esc7/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/esc7/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Mssql</title>
+      <link>http://localhost:1313/tags/mssql/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/mssql/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Password-Spraying</title>
+      <link>http://localhost:1313/tags/password-spraying/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/password-spraying/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Metasploit</title>
+      <link>http://localhost:1313/tags/metasploit/</link>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/metasploit/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Netntlm</title>
+      <link>http://localhost:1313/tags/netntlm/</link>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/netntlm/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Responder</title>
+      <link>http://localhost:1313/tags/responder/</link>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/responder/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ricoh-Driver</title>
+      <link>http://localhost:1313/tags/ricoh-driver/</link>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ricoh-driver/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Scf</title>
+      <link>http://localhost:1313/tags/scf/</link>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/scf/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Smb</title>
+      <link>http://localhost:1313/tags/smb/</link>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/smb/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Constrained-Delegation</title>
+      <link>http://localhost:1313/tags/constrained-delegation/</link>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/constrained-delegation/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Dcsync</title>
+      <link>http://localhost:1313/tags/dcsync/</link>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/dcsync/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Keepass</title>
+      <link>http://localhost:1313/tags/keepass/</link>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/keepass/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ad-Recycle-Bin</title>
+      <link>http://localhost:1313/tags/ad-recycle-bin/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ad-recycle-bin/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Api</title>
+      <link>http://localhost:1313/tags/api/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/api/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Dpapi</title>
+      <link>http://localhost:1313/tags/dpapi/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/dpapi/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Eval-Injection</title>
+      <link>http://localhost:1313/tags/eval-injection/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/eval-injection/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Gogs</title>
+      <link>http://localhost:1313/tags/gogs/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/gogs/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Hashicorp-Vault</title>
+      <link>http://localhost:1313/tags/hashicorp-vault/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/hashicorp-vault/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Kerberoasting</title>
+      <link>http://localhost:1313/tags/kerberoasting/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/kerberoasting/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Mysql</title>
+      <link>http://localhost:1313/tags/mysql/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/mysql/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ntds</title>
+      <link>http://localhost:1313/tags/ntds/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ntds/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ssh</title>
+      <link>http://localhost:1313/tags/ssh/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ssh/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Writespn</title>
+      <link>http://localhost:1313/tags/writespn/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/writespn/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Adfs</title>
+      <link>http://localhost:1313/tags/adfs/</link>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/adfs/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Command-Injection</title>
+      <link>http://localhost:1313/tags/command-injection/</link>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/command-injection/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Golden-Saml</title>
+      <link>http://localhost:1313/tags/golden-saml/</link>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/golden-saml/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Golden-Ticket</title>
+      <link>http://localhost:1313/tags/golden-ticket/</link>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/golden-ticket/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ldap-Injection</title>
+      <link>http://localhost:1313/tags/ldap-injection/</link>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ldap-injection/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ftp</title>
+      <link>http://localhost:1313/tags/ftp/</link>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ftp/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Passpie</title>
+      <link>http://localhost:1313/tags/passpie/</link>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/passpie/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Password-Cracking</title>
+      <link>http://localhost:1313/tags/password-cracking/</link>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/password-cracking/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Sqli</title>
+      <link>http://localhost:1313/tags/sqli/</link>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/sqli/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Wordpress</title>
+      <link>http://localhost:1313/tags/wordpress/</link>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/wordpress/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Xxe</title>
+      <link>http://localhost:1313/tags/xxe/</link>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/xxe/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ansible-Vault</title>
+      <link>http://localhost:1313/tags/ansible-vault/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ansible-vault/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Esc1</title>
+      <link>http://localhost:1313/tags/esc1/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/esc1/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ldap</title>
+      <link>http://localhost:1313/tags/ldap/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ldap/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Dns-Hijack</title>
+      <link>http://localhost:1313/tags/dns-hijack/</link>
+      <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/dns-hijack/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Gmsa</title>
+      <link>http://localhost:1313/tags/gmsa/</link>
+      <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/gmsa/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Gpo-Abuse</title>
+      <link>http://localhost:1313/tags/gpo-abuse/</link>
+      <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/gpo-abuse/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Sid-History</title>
+      <link>http://localhost:1313/tags/sid-history/</link>
+      <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/sid-history/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Wsus</title>
+      <link>http://localhost:1313/tags/wsus/</link>
+      <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/wsus/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Hashcat-Rules</title>
+      <link>http://localhost:1313/tags/hashcat-rules/</link>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/hashcat-rules/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Mattermost</title>
+      <link>http://localhost:1313/tags/mattermost/</link>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/mattermost/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Nfs</title>
+      <link>http://localhost:1313/tags/nfs/</link>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/nfs/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Osticket</title>
+      <link>http://localhost:1313/tags/osticket/</link>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/osticket/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Printspoofer</title>
+      <link>http://localhost:1313/tags/printspoofer/</link>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/printspoofer/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Umbraco</title>
+      <link>http://localhost:1313/tags/umbraco/</link>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/umbraco/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Bloodhound</title>
+      <link>http://localhost:1313/tags/bloodhound/</link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/bloodhound/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>File-Upload</title>
+      <link>http://localhost:1313/tags/file-upload/</link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/file-upload/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Gpp-Password</title>
+      <link>http://localhost:1313/tags/gpp-password/</link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/gpp-password/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Gtfobins</title>
+      <link>http://localhost:1313/tags/gtfobins/</link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/gtfobins/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Websocket-Sqli</title>
+      <link>http://localhost:1313/tags/websocket-sqli/</link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/websocket-sqli/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Asrep-Roasting</title>
+      <link>http://localhost:1313/tags/asrep-roasting/</link>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/asrep-roasting/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Llmnr-Poisoning</title>
+      <link>http://localhost:1313/tags/llmnr-poisoning/</link>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/llmnr-poisoning/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Symlink</title>
+      <link>http://localhost:1313/tags/symlink/</link>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/symlink/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Webmin</title>
+      <link>http://localhost:1313/tags/webmin/</link>
+      <pubDate>Tue, 29 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/webmin/</guid>
       <description></description>
     </item>
     <item>
@@ -20,20 +489,6 @@
       <link>http://localhost:1313/tags/open-redirect/</link>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/tags/open-redirect/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Research</title>
-      <link>http://localhost:1313/tags/research/</link>
-      <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tags/research/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Wordpress</title>
-      <link>http://localhost:1313/tags/wordpress/</link>
-      <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tags/wordpress/</guid>
       <description></description>
     </item>
   </channel>

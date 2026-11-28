@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="dark">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>hack.lu - MA | hallllow</title>
+<meta name="keywords" content="active-directory, kerberoasting, gmsa, golden-ticket, sid-history">
+<meta name="description" content="hack.lu CTF - MA. A single-forest, parent-child Active Directory compromise: svc_test (user=pass) and a Kerberoasted svc_granite_sync get a foothold, cross a Kerberos-only within-forest trust, read a gMSA managed password to reach Backup$ and an NTDS.dit export, then forge a Golden Ticket with Enterprise Admins SID History to own the whole forest.">
+<meta name="author" content="hallllow">
+<link rel="canonical" href="http://localhost:1313/posts/ma/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.c8f30aa586be0b066fdefa5936bf762cd6decb42027ffce15ff126727c5e6f33.css" integrity="sha256-yPMKpYa&#43;CwZv3vpZNr92LNbey0ICf/zhX/EmcnxebzM=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/ma/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="hallllow (Alt + H)">hallllow</a>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/whoami/" title="whoami">
+                    <span>whoami</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/" title="write-ups">
+                    <span>write-ups</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/research/" title="research">
+                    <span>research</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/posts/">write-ups</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+    <h1 class="post-title entry-hint-parent">
+      hack.lu - MA
+    </h1>
+    <div class="post-description">
+      hack.lu CTF - MA. A single-forest, parent-child Active Directory compromise: svc_test (user=pass) and a Kerberoasted svc_granite_sync get a foothold, cross a Kerberos-only within-forest trust, read a gMSA managed password to reach Backup$ and an NTDS.dit export, then forge a Golden Ticket with Enterprise Admins SID History to own the whole forest.
+    </div>
+    <div class="post-meta">
+
+<span title='2026-10-24 00:00:00 +0000 UTC'>October 24, 2026</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>hallllow</span>
+
+</div>
+  </header> 
+  <div class="post-content md-content"><p>
+  <img src="https://img.shields.io/badge/Event-hack.lu%20CTF-6f42c1?style=flat" alt="Event">
+  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
+  <img src="https://img.shields.io/badge/Category-Active%20Directory-blue?style=flat" alt="Category">
+</p>
+<blockquote>
+<p><strong>TL;DR</strong> - A single forest with two domains in a parent-child trust (<code>old.velocity.hacklu</code> migrated into <code>velocity.hacklu</code>). A leftover <code>svc_test</code> (password = username) and a Kerberoasted <code>svc_granite_sync:Granite00</code> give a foothold on the old DC. The parent has NTLM disabled, so I cross the within-forest trust with a Kerberos TGT, read the <code>svc_backup_gmsa</code> managed password, and use it to reach the <code>Backup$</code> share holding an <code>NTDS.dit</code> export. <code>secretsdump</code> yields the old <code>krbtgt</code>, and a Golden Ticket forged with the AES key plus the parent&rsquo;s Enterprise Admins SID in SID History (no SID filtering within a forest) escalates from Domain Admin on the child to Enterprise Admin across the entire forest.</p></blockquote>
+<h2 id="environment">Environment<a hidden class="anchor" aria-hidden="true" href="#environment">#</a></h2>
+<table>
+  <thead>
+      <tr>
+          <th>IP</th>
+          <th>Host</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>10.244.0.10</code></td>
+          <td><strong>DC-NEW</strong>: <code>velocity.hacklu</code> (parent)</td>
+      </tr>
+      <tr>
+          <td><code>10.244.0.20</code></td>
+          <td><strong>DC-OLD</strong>: <code>old.velocity.hacklu</code> (child)</td>
+      </tr>
+  </tbody>
+</table>
+<p>This is a <strong>single forest with two domains</strong> in a <strong>parent-child</strong> relationship. The old company (<code>old.velocity.hacklu</code>) was migrated into the parent domain (<code>velocity.hacklu</code>), and a bidirectional, within-forest trust connects them.</p>
+<hr>
+<h2 id="1-initial-enumeration">1. Initial Enumeration<a hidden class="anchor" aria-hidden="true" href="#1-initial-enumeration">#</a></h2>
+<p>I started with an enumeration of the IPs present on the network and found two of them: <code>10.244.0.10</code> and <code>10.244.0.20</code>. After that I ran an nmap scan against both. Here are the results for <code>10.244.0.20</code>:</p>
+<p><img loading="lazy" src="/posts/ma/Images/MA-nmap-20.png"></p>
+<p>And for <code>10.244.0.10</code>:</p>
+<p><img loading="lazy" src="/posts/ma/Images/MA-nmap10.png"></p>
+<p>From this basic recon it looked like a migration from one place to another, as the names imply with <code>new</code> and <code>old</code>. So I started on the <code>old</code> target.</p>
+<p>I began by enumerating users on the old DC to get the lay of the land, number of users, account names, and descriptions.</p>
+<p><img alt="users on DC-OLD" loading="lazy" src="/posts/ma/Images/MA-2.png"></p>
+<p>The <code>svc_test</code> account looked like a temporary/leftover account. These are often set up lazily, so my first guess was that the password equals the username, a classic.</p>
+<p><img alt="svc_test same password as username" loading="lazy" src="/posts/ma/Images/MA-svc_test.png"></p>
+<p>And yes, same password as the username, easy win. I tried listing the shares with it but there was nothing useful, only the defaults. So I moved on to BloodHound to map the users and get a broader overview of the infrastructure.</p>
+<p><img alt="BloodHound overview" loading="lazy" src="/posts/ma/Images/MA-bloodhound.png"></p>
+<hr>
+<h2 id="2-kerberoasting--first-solid-credentials">2. Kerberoasting → First Solid Credentials<a hidden class="anchor" aria-hidden="true" href="#2-kerberoasting--first-solid-credentials">#</a></h2>
+<p>BloodHound didn&rsquo;t surface anything actionable from the accounts I controlled. So I ran a <strong>Kerberoasting</strong> attack against all the users and pulled a hash for <code>svc_granite_sync</code>.</p>
+<p><img alt="kerberoasting" loading="lazy" src="/posts/ma/Images/MA-kerberoasting.png"></p>
+<p>I saved it and cracked it offline.</p>
+<p><img alt="cracking the hash" loading="lazy" src="/posts/ma/Images/MA-passwordcrack.png"></p>
+<p>First real credentials: <code>svc_granite_sync:Granite00</code>. I like to be sure, so I validated them.</p>
+<p><img alt="valid credentials" loading="lazy" src="/posts/ma/Images/MA-valid.png"></p>
+<hr>
+<h2 id="3-crossing-the-trust-ntlm-disabled-on-the-parent">3. Crossing the Trust (NTLM disabled on the parent)<a hidden class="anchor" aria-hidden="true" href="#3-crossing-the-trust-ntlm-disabled-on-the-parent">#</a></h2>
+<p>Since <code>svc_granite_sync</code> is a backup/sync account, from what I could tell, used to help migrate from one domain to the other, I tried using the credentials against the <strong>other DC</strong> (the parent, <code>.10</code>).</p>
+<p><img alt="auth attempt on DC-NEW" loading="lazy" src="/posts/ma/Images/MA-dcnew.png"></p>
+<p>No success, <strong>but look closely at the error</strong>. It&rsquo;s not a &ldquo;wrong credentials&rdquo; error, it&rsquo;s <code>STATUS_NOT_SUPPORTED</code>. That means the credentials could well be valid; the parent DC simply has <strong>NTLM disabled</strong> and only accepts <strong>Kerberos</strong> authentication. So I requested a TGT to authenticate instead.</p>
+<p><img alt="it works with Kerberos" loading="lazy" src="/posts/ma/Images/MA-workds.png"></p>
+<p>It worked. What we did here: we requested a <strong>TGT in <code>old.velocity.hacklu</code></strong> with the credentials we had, and used that <strong>TGT against <code>velocity.hacklu</code></strong>, because the parent side won&rsquo;t accept raw credentials (NTLM) but will accept Kerberos tickets. This works because it&rsquo;s a <strong>single forest with two domains in a parent-child trust</strong>, the child&rsquo;s TGT is accepted by the parent via a referral across the trust.</p>
+<p>To be sure about the exact relationship (and not just guess from the names), I queried the <code>trustedDomain</code> object from the old DC:</p>
+<p><img loading="lazy" src="/posts/ma/Images/MA-trust.png"></p>
+<p>A few values worth noting here: <strong><code>trustDirection = 3</code></strong> means the trust is <strong>bidirectional</strong>, <code>trustPartner</code> points at <code>velocity.hacklu</code>, and <strong><code>trustAttributes = 32</code></strong> (<code>0x20</code> = <code>WITHIN_FOREST</code>) confirms both domains live in the <strong>same forest</strong> rather than being two separate forests. Good to have this nailed down now, it comes back into play once I have something worth replaying across the trust.</p>
+<hr>
+<h2 id="4-enumerating-the-parent--finding-the-gmsa">4. Enumerating the Parent → Finding the gMSA<a hidden class="anchor" aria-hidden="true" href="#4-enumerating-the-parent--finding-the-gmsa">#</a></h2>
+<p>With authenticated access to the parent, I started enumerating. First, the shares.</p>
+<p><img alt="parent shares" loading="lazy" src="/posts/ma/Images/MA-sharesparent.png"></p>
+<p>Interesting, there&rsquo;s a <strong><code>Backup$</code></strong> share, but we don&rsquo;t have permission to read it yet. I couldn&rsquo;t get BloodHound to run cleanly against the parent, so I took a step back and enumerated <strong>all</strong> the accounts manually, and found this one.</p>
+<p><img alt="svc_backup_gmsa" loading="lazy" src="/posts/ma/Images/MA-svc_back_gms.png"></p>
+<p><code>svc_backup_gmsa</code>, almost certainly the account tied to that <code>Backup$</code> share we couldn&rsquo;t reach. A <strong>gMSA (Group Managed Service Account)</strong> is an account whose password is <strong>managed and generated by Active Directory itself</strong>. The catch is that any principal listed in its <code>msDS-GroupMSAMembership</code> / <code>PrincipalsAllowedToRetrieveManagedPassword</code> attribute can read that managed password (NT hash) straight out of the directory. So the question became: can the identity I already have actually read it? Only one way to find out, I just tried to dump it.</p>
+<p>With <code>svc_granite_sync</code>, I ran <code>nxc ldap 10.244.0.10 --use-kcache -k --gmsa</code> and it handed me the NTLM hash and the AES keys.</p>
+<p><img alt="gMSA hash" loading="lazy" src="/posts/ma/Images/MA-hashes-gmsa.png"></p>
+<p>Now we have the <strong>NT hash</strong> of the gMSA.</p>
+<hr>
+<h2 id="5-gmsa--backup--ntdsdit">5. gMSA → Backup$ → NTDS.dit<a hidden class="anchor" aria-hidden="true" href="#5-gmsa--backup--ntdsdit">#</a></h2>
+<p>With the gMSA&rsquo;s NT hash, I requested a TGT <strong>as the gMSA</strong>.</p>
+<p><img alt="gMSA TGT" loading="lazy" src="/posts/ma/Images/MA-gmsatuh.png"></p>
+<p>Boom, we&rsquo;re in. We now have access to the <code>Backup$</code> share.</p>
+<p><img alt="listing Backup$" loading="lazy" src="/posts/ma/Images/MA-listhsarebackup.png"></p>
+<p>Listing the share reveals a lot of interesting files, most importantly <strong><code>NTDS.dit</code></strong>, almost certainly a backup/export of the OLD domain&rsquo;s AD. I downloaded <code>NTDS.dit</code> (and <code>SYSTEM</code>) with netexec&rsquo;s <code>spider_plus</code>, then ran <code>impacket-secretsdump</code> against them locally.</p>
+<p><img alt="secretsdump" loading="lazy" src="/posts/ma/Images/MA-impacket-secrets.png"></p>
+<p>And there they are, the password hashes for every user, from both the old domain (<code>old.velocity.hacklu</code>) <strong>and</strong> the new one (<code>velocity.hacklu</code>), including the <strong><code>krbtgt</code></strong> of the old domain.</p>
+<hr>
+<h2 id="6-golden-ticket--sid-history--jumping-to-the-forest">6. Golden Ticket + SID History → Jumping to the Forest<a hidden class="anchor" aria-hidden="true" href="#6-golden-ticket--sid-history--jumping-to-the-forest">#</a></h2>
+<p>Once you have the <code>krbtgt</code> hash, the next step is almost always a <strong>Golden Ticket</strong>. But there&rsquo;s a bit more to it than just logging into the old domain, which I already own from the dump anyway. This is where the trust from earlier pays off: because it&rsquo;s <strong>within-forest</strong> (<code>trustAttributes = 32</code>), there&rsquo;s <strong>no SID filtering</strong> between the two domains. SID filtering is what normally strips foreign SIDs out of a ticket when it crosses a trust boundary, and it only kicks in across <em>separate</em> forests. So I can forge a ticket in the child, stuff the parent&rsquo;s <strong>Enterprise Admins</strong> SID into it via <strong>SID History</strong>, replay it across the trust, and the parent will honor it. That&rsquo;s the plan.</p>
+<p>First I did a lookup on the SID and filtered for the Domain SID:</p>
+<p><img loading="lazy" src="/posts/ma/Images/MA-domain-sid.png"></p>
+<p>Then I filtered the dump just for <code>krbtgt</code> to grab the keys I needed:</p>
+<p><img loading="lazy" src="/posts/ma/Images/MA-krgtgaes.png"></p>
+<p>Small but important detail: I forge the ticket with the <strong>AES256 key</strong>, not the NT hash. On these modern Server 2022 DCs, forging with the NT hash produces an RC4 ticket that gets rejected with a misleading <code>KDC_ERR_TGT_REVOKED</code>, the error looks like the ticket was revoked, but the real issue is on the encryption/PAC-validation side. Switching to <code>-aesKey</code> fixed it. I actually found this the hard way, since I tried the NT hash first.</p>
+<p>So I forged the Golden Ticket for the OLD domain first, specifying the domain SID, the OLD krbtgt AES key, the <code>-extra-sid</code> of the parent&rsquo;s Enterprise Admins (<code>&lt;parent-SID&gt;-519</code>), and the target user <code>Administrator</code>:</p>
+<p><img loading="lazy" src="/posts/ma/Images/MA-3.png"></p>
+<p>Then I validated that the ticket actually works against the old DC:</p>
+<p><img loading="lazy" src="/posts/ma/Images/MA-oldvalida.png"></p>
+<p><code>Pwn3d!</code> on DC-OLD, the ticket is good. Now to use it across the trust, the parent is a different realm and Kerberos-only, so I set up <code>/etc/krb5.conf</code> to know <strong>both realms</strong>. This lets Impacket/netexec resolve the inter-realm referral on its own:</p>
+<p><img loading="lazy" src="/posts/ma/Images/MA-etc-krb5.png"></p>
+<p>Then I dropped into a shell on the old DC, and sitting on the Administrator&rsquo;s desktop was the first half of the flag:</p>
+<p><img loading="lazy" src="/posts/ma/Images/MA-flag1.png"></p>
+<p>Which obviously made me think the other half had to be on the new DC.</p>
+<p>So first I confirmed the ticket was valid against the parent with nxc:</p>
+<p><img loading="lazy" src="/posts/ma/Images/MA-valid-neew-dc.png"></p>
+<p><code>Pwn3d!</code> on DC-NEW, Enterprise Admin across the whole forest. Then I got a shell on the box and grabbed the rest of the flag:</p>
+<p><img loading="lazy" src="/posts/ma/Images/MA-flag2.png"></p>
+<p>Putting the two halves together gives the full flag:</p>
+<pre tabindex="0"><code>flag{m0v3_f4st_br34k_th3_f0r3st_89a71f9g}
+</code></pre><hr>
+<h2 id="attack-chain-summary">Attack Chain Summary<a hidden class="anchor" aria-hidden="true" href="#attack-chain-summary">#</a></h2>
+<pre tabindex="0"><code>svc_test (user = pass)  +  svc_granite_sync (kerberoast → crack)
+        │
+        ▼  within-forest trust (trustAttributes=32), parent is Kerberos-only
+   TGT in OLD  ──referral──▶  authenticated on the parent
+        │
+        ▼  read gMSA managed password
+   svc_backup_gmsa$ NT hash  ──▶  TGT as gMSA  ──▶  Backup$ access
+        │
+        ▼
+   NTDS.dit + SYSTEM (OLD AD export)  ──secretsdump──▶  OLD krbtgt
+        │
+        ▼  Golden Ticket (AES) + extra-sid &lt;parent&gt;-519 (Enterprise Admins)
+   DA on OLD  ──inter-realm──▶  Enterprise Admin on the whole forest
+</code></pre>
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/active-directory/">Active-Directory</a></li>
+      <li><a href="http://localhost:1313/tags/kerberoasting/">Kerberoasting</a></li>
+      <li><a href="http://localhost:1313/tags/gmsa/">Gmsa</a></li>
+      <li><a href="http://localhost:1313/tags/golden-ticket/">Golden-Ticket</a></li>
+      <li><a href="http://localhost:1313/tags/sid-history/">Sid-History</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="http://localhost:1313/posts/authority/">
+    <span class="title">« Prev</span>
+    <span>HTB - Authority</span>
+  </a>
+  <a class="next" href="http://localhost:1313/posts/technical-debt/">
+    <span class="title">Next »</span>
+    <span>hack.lu - Technical Debt</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a><div class="hw-wall" aria-hidden="true"></div>
+<div class="hw-veil" aria-hidden="true"></div>
+<canvas id="hw-snow" aria-hidden="true"></canvas>
+<script>
+(function(){
+  try{
+    document.body.classList.add('hw-on');
+    
+  }catch(e){}
+
+   
+  var els=[].slice.call(document.querySelectorAll('.hw-reveal'));
+  if(els.length){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1});
+      els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e);});
+    } else { els.forEach(function(e){e.classList.add('in');}); }
+  }
+
+   
+  var c=document.getElementById('hw-snow'); if(!c) return;
+  var ctx=c.getContext('2d'), reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),fl=[];
+  function resize(){W=window.innerWidth;H=window.innerHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=reduce?0:Math.round(Math.min(170,W/10)); fl=[];
+    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.3+0.5,s:Math.random()*0.6+0.22,d:Math.random()*6.28,sw:Math.random()*0.8+0.2,a:Math.random()*0.45+0.3});}
+  var t0=performance.now();
+  function draw(now){var t=now-t0;ctx.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*0.9;f.x+=Math.sin(t*0.0006+f.d)*f.sw*0.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(233,240,246,'+f.a+')';ctx.fill();}
+    requestAnimationFrame(draw);}
+  window.addEventListener('resize',resize);resize();
+  if(!reduce)requestAnimationFrame(draw);
+})();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

@@ -1,20 +1,15 @@
 # Tools / projects shown in the "Arsenal" section on the home page.
-# Edit these to your real projects — name, rune glyph, description, language, tag, and url.
-- name: Gungnir
-  rune: "ᚷ"
-  desc: "A Kerberoasting + ticket-handling helper that never misses its mark — point it at a domain, get the hashes back."
+# Edit these to your real projects — name, rune glyph, description, language, tag, url.
+- name: hackbot
+  rune: "ᚺ"
+  desc: "A hacking assistant I built — my first tool in the armoury, sitting on GitHub. More to come."
   lang: Python
   tag: offensive
-  url: "#"
-- name: Bifröst
-  rune: "ᛒ"
-  desc: "A tidy SOCKS + port-forward wrapper for crossing network boundaries mid-pivot, without the usual fuss."
-  lang: Go
-  tag: tunneling
-  url: "#"
-- name: Huginn
-  rune: "ᚺ"
-  desc: "Lightweight recon daemon — enumerates a domain and reports back what it saw, like Odin's raven."
-  lang: Python
-  tag: recon
-  url: "#"
+  url: "https://github.com/hallllow29/hackbot"
+# --- more to come ---
+# - name: your-next-tool
+#   rune: "ᚷ"
+#   desc: "What it does, in a line."
+#   lang: Go
+#   tag: tunneling
+#   url: "https://github.com/hallllow29/your-next-tool"

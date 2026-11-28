@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="dark">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>hack.lu - Technical Debt | hallllow</title>
+<meta name="keywords" content="active-directory, gpo-abuse, adcs, wsus, dns-hijack">
+<meta name="description" content="hack.lu CTF - Technical Debt. From an unattend file in the WDS REMINST share to Domain Admin: svc_deploy creds, GPO abuse (pyGPOAbuse) for SYSTEM on the member server, then a chain of DNS hijack &#43; ADCS WebServer cert &#43; a rogue WSUS server (pyWSUS &#43; socat TLS &#43; Ligolo pivot) to push a SYSTEM &#39;update&#39; to the DC, finishing with DCSync.">
+<meta name="author" content="hallllow">
+<link rel="canonical" href="http://localhost:1313/posts/technical-debt/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.c8f30aa586be0b066fdefa5936bf762cd6decb42027ffce15ff126727c5e6f33.css" integrity="sha256-yPMKpYa&#43;CwZv3vpZNr92LNbey0ICf/zhX/EmcnxebzM=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/technical-debt/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="hallllow (Alt + H)">hallllow</a>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/whoami/" title="whoami">
+                    <span>whoami</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/" title="write-ups">
+                    <span>write-ups</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/research/" title="research">
+                    <span>research</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/posts/">write-ups</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+    <h1 class="post-title entry-hint-parent">
+      hack.lu - Technical Debt
+    </h1>
+    <div class="post-description">
+      hack.lu CTF - Technical Debt. From an unattend file in the WDS REMINST share to Domain Admin: svc_deploy creds, GPO abuse (pyGPOAbuse) for SYSTEM on the member server, then a chain of DNS hijack &#43; ADCS WebServer cert &#43; a rogue WSUS server (pyWSUS &#43; socat TLS &#43; Ligolo pivot) to push a SYSTEM &#39;update&#39; to the DC, finishing with DCSync.
+    </div>
+    <div class="post-meta">
+
+<span title='2026-10-24 00:00:00 +0000 UTC'>October 24, 2026</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>hallllow</span>
+
+</div>
+  </header> 
+  <div class="post-content md-content"><p>
+  <img src="https://img.shields.io/badge/Event-hack.lu%20CTF-6f42c1?style=flat" alt="Event">
+  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
+  <img src="https://img.shields.io/badge/Category-Active%20Directory-blue?style=flat" alt="Category">
+</p>
+<blockquote>
+<p><strong>TL;DR</strong> - Null-auth SMB on the member server exposes the WDS <code>REMINST</code> share, whose unattend XML leaks <code>svc_deploy:D3pl0y!_AgileCorp</code> (base64 with the classic trailing <code>Password</code> quirk). BloodHound shows <code>svc_deploy</code> has <code>GenericWrite</code> over the <code>SRV-BASELINE</code> GPO, so <code>pyGPOAbuse</code> drops an immediate scheduled task that gives SYSTEM / local admin on SRV. Looting SRV yields the <code>SRV$</code> machine hash and an email revealing the DC pulls WSUS updates over HTTPS. I hijack the WSUS DNS record (insecure dynamic update) to point at SRV, mint a legitimate ADCS <code>WebServer</code> cert for the WSUS name, and stand up a rogue WSUS (pyWSUS + socat TLS + a Ligolo pivot) that serves a Microsoft-signed PsExec as a SYSTEM &lsquo;update&rsquo; - landing local admin on the DC, then DCSync for full domain compromise.&quot;</p></blockquote>
+<h2 id="environment">Environment<a hidden class="anchor" aria-hidden="true" href="#environment">#</a></h2>
+<table>
+  <thead>
+      <tr>
+          <th>IP</th>
+          <th>Host</th>
+          <th>Role</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>10.244.0.10</code></td>
+          <td><strong>DC</strong> - <code>agile-corp.hacklu</code></td>
+          <td>Domain Controller</td>
+      </tr>
+      <tr>
+          <td><code>10.244.0.20</code></td>
+          <td><strong>SRV</strong></td>
+          <td>Member server (SMB)</td>
+      </tr>
+      <tr>
+          <td><code>172.16.10.10</code></td>
+          <td><code>wsus.agile-corp.hacklu</code></td>
+          <td>WSUS server (isolated network)</td>
+      </tr>
+  </tbody>
+</table>
+<hr>
+<h2 id="1-initial-enumeration">1. Initial Enumeration<a hidden class="anchor" aria-hidden="true" href="#1-initial-enumeration">#</a></h2>
+<p>An nmap scan showed two live hosts on the network, <code>10.244.0.10</code> and <code>10.244.0.20</code>. The <code>.10</code> is the DC and the <code>.20</code> is a server serving SMB.</p>
+<p>Scan of <code>.10</code>:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-scan10.png"></p>
+<p>Scan of <code>.20</code>:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-scan20.png"></p>
+<p>I started with SMB on both using null authentication, and the DC&rsquo;s SMB allowed null auth:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-smbnullnosdois.png"></p>
+<p>That looked like the likely entry point. I tried to list shares, it failed on the DC, but worked on the other, isolated machine:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-listshares20.png"></p>
+<p>There&rsquo;s a non-default share, <strong><code>REMINST</code></strong> (the WDS / RemoteInstall share). WDS stores deployment images and, crucially, their answer files there, a classic spot for leftover credentials. I browsed in and pulled the XML sitting inside:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-sharedonwlaodxml.png"></p>
+<hr>
+<h2 id="2-credentials-from-the-unattend-file">2. Credentials from the Unattend File<a hidden class="anchor" aria-hidden="true" href="#2-credentials-from-the-unattend-file">#</a></h2>
+<p>Opening the file, I spotted a user, <code>svc_deploy</code> with its password encoded in base64:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-xml-ficheiro.png"></p>
+<p>Dropping the base64 blob into CyberChef:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-passwordcyberfchef.png"></p>
+<p>The decoded password is <code>svc_deploy:D3pl0y!_AgileCorp</code>. Note the trailing <code>Password</code> in the decoded output, that&rsquo;s a known quirk of the unattend format: when the password is stored with <code>PlainText=false</code>, Windows appends the literal string <code>Password</code> to it before base64-encoding. So you strip that suffix and keep <code>D3pl0y!_AgileCorp</code>. (<code>PlainText=false</code> is not encryption, it&rsquo;s just reversible base64, which is exactly why answer files should never sit on a readable share.)</p>
+<p>Confirming the credentials are valid:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-nxcsmbbothdomains.png"></p>
+<p>The user is valid, with that password, on both machines.</p>
+<hr>
+<h2 id="3-gpo-abuse--system-on-srv">3. GPO Abuse → SYSTEM on SRV<a hidden class="anchor" aria-hidden="true" href="#3-gpo-abuse--system-on-srv">#</a></h2>
+<p>With a valid user, I ran BloodHound against the DC and looked at <code>svc_deploy</code>&rsquo;s outbound control:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-outboundrulsvc_deploy.png"></p>
+<p><code>svc_deploy</code> has <strong>GenericWrite</strong> (plus WriteOwner and WriteDacl) over the GPO <strong><code>SRV-BASELINE</code></strong>. Any one of those is enough to control the GPO. And a GPO only matters for what it&rsquo;s linked to, this one is linked to the OU holding the SRV computer:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-gpo-srv.png"></p>
+<p>So anything I put in that GPO runs on the SRV. The abuse: with write access to the GPO, I inject an immediate scheduled task into its <code>ScheduledTasks.xml</code>. That task runs in the <strong>SYSTEM</strong> context of whatever machine applies the GPO, on the next policy refresh. I used <a href="https://github.com/Hackndo/pyGPOAbuse"><code>pyGPOAbuse</code></a> (the Python port of SharpGPOAbuse) for this:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-gpoabuse.png"></p>
+<p>The payload runs <code>net localgroup administrators svc_deploy /add</code>, dropping <code>svc_deploy</code> into the local administrators group. After the refresh, I confirmed with nxc:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-pwnds.png"></p>
+<p><code>(Pwn3d!)</code> on the <code>.20</code> local admin on the SRV.</p>
+<hr>
+<h2 id="4-looting-the-srv">4. Looting the SRV<a hidden class="anchor" aria-hidden="true" href="#4-looting-the-srv">#</a></h2>
+<p>As local admin I dumped the SAM and LSA secrets:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-dumpsamlsa.png"></p>
+<p>I was hoping for cached domain credentials of a Domain Admin to jump straight to the DC, but there were none. The gold here is the <strong><code>SRV$</code></strong> machine account hash, a domain principal I now control.</p>
+<p>The challenge description hinted there&rsquo;s always something useful on the Administrators&rsquo; desktop, and since I&rsquo;m now in that group, I went looking. There was a <code>.eml</code> file (an email):</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-emlfile.png"></p>
+<p>The email tells us the DC pulls updates from WSUS every few minutes, and that the migration to HTTPS is &ldquo;finally&rdquo; done. That caught my attention, what if we could control that WSUS endpoint? Instead of fetching updates from the configured server, the DC would come to us.</p>
+<blockquote>
+<p>WSUS is a well-known lateral-movement / privesc vector: if you can make a target talk to a WSUS server you control, you can serve it a malicious &ldquo;update&rdquo; that runs as SYSTEM. See GoSecure&rsquo;s original research (<a href="https://gosecure.ai/blog/2020/09/03/wsus-attacks-part-1-introducing-pywsus/">pywsus</a>) and the <a href="https://handbook.syslifters.com/pentesting-manual/active-directory/privilege-escalation/wsus">syslifters WSUS handbook</a>.</p></blockquote>
+<hr>
+<h2 id="5-locating-the-wsus-server">5. Locating the WSUS Server<a hidden class="anchor" aria-hidden="true" href="#5-locating-the-wsus-server">#</a></h2>
+<p>A <code>dig</code> to find where <code>wsus.agile-corp.hacklu</code> lives:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-dig.png"></p>
+<p>It doesn&rsquo;t live on our network, it&rsquo;s out on <code>172.16.10.10</code>, a separate subnet that neither we nor the SRV can reach directly. So &ldquo;just point WUServer at ourselves&rdquo; isn&rsquo;t quite that simple; we have to make the DC come to a box we <em>do</em> control.</p>
+<hr>
+<h2 id="6-dns-hijack">6. DNS Hijack<a hidden class="anchor" aria-hidden="true" href="#6-dns-hijack">#</a></h2>
+<p>The DC resolves <code>wsus.agile-corp.hacklu</code> through its own AD-integrated DNS. If I change that record to point at the SRV (<code>10.244.0.20</code>), a box the DC can reach and I own, the DC&rsquo;s update scan comes to me.</p>
+<p>Modifying the record over LDAP with <code>svc_deploy</code> failed (<code>insufficientAccessRights</code>) — I don&rsquo;t own that record. But the zone accepts <strong>insecure dynamic updates</strong>, which is a separate code path that ignores the LDAP ACL, so <code>nsupdate</code> overwrites it anyway:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-nsupdateanconfirmdig.png"></p>
+<p><code>wsus.agile-corp.hacklu</code> now resolves to the <strong>SRV</strong>.</p>
+<hr>
+<h2 id="7-adcs--legitimate-certificate-for-the-wsus-name">7. ADCS — Legitimate Certificate for the WSUS Name<a hidden class="anchor" aria-hidden="true" href="#7-adcs--legitimate-certificate-for-the-wsus-name">#</a></h2>
+<p>The email said the endpoint is <strong>HTTPS (:8531)</strong>, and if you were paying attention, that endpoint was actually already there in the very first XML we pulled off the SMB share (the <code>WUServer</code> reg key pointed at <code>https://wsus.agile-corp.hacklu:8531</code> all along). A rogue WSUS needs a certificate the DC will trust, or the TLS handshake fails and the DC never talks to us.</p>
+<p><code>certipy find</code> showed an ADCS CA (<code>agile-corp-Root-CA</code>) and the <code>WebServer</code> template with <strong>Enrollee Supplies Subject</strong> + <strong>Server Authentication</strong>, enrollable by Domain Computers:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-certipyvuln.png"></p>
+<p>Because the template lets the enrollee supply the subject, I requested a cert with the subject and DNS SAN set to <code>wsus.agile-corp.hacklu</code>, authenticating as <code>SRV$</code> (a Domain Computer). It&rsquo;s signed by the domain&rsquo;s own Root CA, so the DC trusts it out of the box:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-reqcert.png"></p>
+<p>This part was a bit tricky. To request the cert over RPC I first had to tunnel into the SRV with <a href="https://github.com/nicocha30/ligolo-ng">Ligolo-ng</a>. Why? From my attacking host I could only reach the DC on LDAP and SMB, the RPC path the enrollment needs wasn&rsquo;t reachable directly. The SRV, being on the same network as the DC, can reach it on every port, so I pivot the RPC request through it.</p>
+<p>The same tunnel carries the rest of the attack: the DC connects to the SRV on <code>8531</code>, and Ligolo listeners on the SRV forward that back to my box where the rogue WSUS lives.</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-ligolo-listeners.png"></p>
+<blockquote>
+<p>Side note: <code>certipy find</code> also flagged this template as <strong>ESC15 / EKUwu (CVE-2024-49019)</strong>  you can inject a Client Authentication application policy and impersonate a DA. I did try that route first, but PKINIT and Schannel both rejected the cert (the CA looked patched against it), so I fell back to the WSUS path. Writeups on ESC15 if you want to dig in: <a href="https://docs.specterops.io/ghostpack-docs/Certify.wik-mdx/esc15-ekuwu-application-policy-injection">SpecterOps</a> and <a href="https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc">TrustedSec</a>.</p></blockquote>
+<hr>
+<h2 id="8-rogue-wsus">8. Rogue WSUS<a hidden class="anchor" aria-hidden="true" href="#8-rogue-wsus">#</a></h2>
+<p>The rogue WSUS (<a href="https://github.com/GoSecure/pywsus">pyWSUS</a>) runs on my box and serves plain HTTP on <code>8530</code>. Since the DC speaks HTTPS, I put <code>socat</code> in front to terminate TLS on <code>8531</code> with the legit cert from the previous step, forwarding to pyWSUS:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>socat OPENSSL-LISTEN:8531,cert<span style="color:#f92672">=</span>wsus_cert.pem,key<span style="color:#f92672">=</span>wsus_key.pem,verify<span style="color:#f92672">=</span>0,reuseaddr,fork TCP:127.0.0.1:8530
+</span></span></code></pre></div><p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-socat-1.png"></p>
+<p>And pyWSUS itself, serving a Microsoft-signed <code>PsExec64.exe</code> as the &ldquo;update&rdquo; (WSUS only accepts MS-signed binaries), with the command that adds <code>svc_deploy</code> to the DC&rsquo;s local administrators:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-pywsus.png"></p>
+<p>So the full chain the DC walks is:</p>
+<pre tabindex="0"><code>DC → wsus.agile-corp.hacklu:8531 (= SRV, via DNS hijack)
+   → Ligolo listener → my host → socat (TLS, legit cert) → pyWSUS
+</code></pre><p>Then I waited… and nothing came in. I was about to give up and try another route, but then it clicked the firewall on the SRV was probably dropping the inbound connection on 8531 (my earlier curl test had gone over loopback, which never touches the firewall). So I opened the ports:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-firewall.png"></p>
+<p>And a couple of seconds later, things started landing in my terminal the DC was finally talking to my rogue WSUS:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-pywsus-getting.png"></p>
+<p>That&rsquo;s the signal. Let&rsquo;s check if our user is admin on the DC now:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-pwndcnxsc.png"></p>
+<p><code>(Pwn3d!)</code> on the DC local admin on a Domain Controller is effectively Domain Admin.</p>
+<blockquote>
+<p>One more gotcha worth noting (cost me a few cycles): through the tunnel, pyWSUS built its download URL from <code>self.client_address</code>, which it saw as <code>127.0.0.1</code>, so the DC was told to fetch the update from itself and the install died with <code>0x80240438</code>. Patching that URL to <code>https://wsus.agile-corp.hacklu:8531/...</code> fixed it.</p></blockquote>
+<hr>
+<h2 id="9-domain-compromise">9. Domain Compromise<a hidden class="anchor" aria-hidden="true" href="#9-domain-compromise">#</a></h2>
+<p>Now that we&rsquo;re admin on the DC we can do whatever we want, dump the whole domain. DCSync:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-hashduimpdc.png"></p>
+<p>I tried to pop an interactive shell (<code>impacket-wmiexec</code>, <code>psexec</code>, even pass-the-hash with the Administrator hash from the dump) but none of them wanted to cooperate, the box kept hanging on the DCOM/service handshake (SMB signing enforced on the DC doesn&rsquo;t help). Didn&rsquo;t matter much though, all I actually needed was the flag, and since I&rsquo;m admin I can just read it with nxc&rsquo;s command execution:</p>
+<p><img loading="lazy" src="/posts/technical-debt/Images/TechnicalDebt-flag.png"></p>
+<p>And bam, the flag:</p>
+<pre tabindex="0"><code>flag{wds_wsu5_3nd_0f_l1f3_but_n0t_3nd_0f_us3_981zkja3}
+</code></pre><blockquote>
+<p>(If you <em>do</em> want a stable shell on a signing-enforced DC, <code>impacket-atexec</code> or <code>nxc ... -x</code> tend to behave better than wmiexec/psexec, they go through the task scheduler / service control rather than DCOM.)</p></blockquote>
+<hr>
+<h2 id="attack-chain-summary">Attack Chain Summary<a hidden class="anchor" aria-hidden="true" href="#attack-chain-summary">#</a></h2>
+<pre tabindex="0"><code>ImageUnattend.xml in REMINST (WDS)  →  svc_deploy (base64 UTF-16 + &#34;Password&#34; suffix)
+        │
+        ▼  BloodHound: GenericWrite/WriteOwner/WriteDacl on GPO SRV-BASELINE
+   pyGPOAbuse → scheduled task as SYSTEM  →  local admin on SRV
+        │
+        ▼  SAM/LSA dump → SRV$ hash ; email reveals WSUS + DC FastScan
+   insecure DNS dynamic update: wsus.agile-corp.hacklu → SRV
+        │
+        ▼  ADCS (WebServer template, ESS): legit cert for wsus.agile-corp.hacklu
+   rogue WSUS (pyWSUS) + socat TLS + Ligolo pivot  (+ open SRV firewall)
+        │
+        ▼  DC scan installs the &#34;update&#34; as SYSTEM
+   local admin on DC  →  DCSync  →  Domain Admin
+</code></pre><hr>
+<h2 id="references">References<a hidden class="anchor" aria-hidden="true" href="#references">#</a></h2>
+<ul>
+<li>pyWSUS - GoSecure: <a href="https://github.com/GoSecure/pywsus">https://github.com/GoSecure/pywsus</a> · research: <a href="https://gosecure.ai/blog/2020/09/03/wsus-attacks-part-1-introducing-pywsus/">https://gosecure.ai/blog/2020/09/03/wsus-attacks-part-1-introducing-pywsus/</a></li>
+<li>WSUS attack handbook - Syslifters: <a href="https://handbook.syslifters.com/pentesting-manual/active-directory/privilege-escalation/wsus">https://handbook.syslifters.com/pentesting-manual/active-directory/privilege-escalation/wsus</a></li>
+<li>pyGPOAbuse: <a href="https://github.com/Hackndo/pyGPOAbuse">https://github.com/Hackndo/pyGPOAbuse</a></li>
+<li>Ligolo-ng: <a href="https://github.com/nicocha30/ligolo-ng">https://github.com/nicocha30/ligolo-ng</a></li>
+<li>Certipy: <a href="https://github.com/ly4k/Certipy">https://github.com/ly4k/Certipy</a></li>
+<li>ESC15 / EKUwu (CVE-2024-49019) - SpecterOps: <a href="https://docs.specterops.io/ghostpack-docs/Certify.wik-mdx/esc15-ekuwu-application-policy-injection">https://docs.specterops.io/ghostpack-docs/Certify.wik-mdx/esc15-ekuwu-application-policy-injection</a> · TrustedSec: <a href="https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc">https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc</a></li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/active-directory/">Active-Directory</a></li>
+      <li><a href="http://localhost:1313/tags/gpo-abuse/">Gpo-Abuse</a></li>
+      <li><a href="http://localhost:1313/tags/adcs/">Adcs</a></li>
+      <li><a href="http://localhost:1313/tags/wsus/">Wsus</a></li>
+      <li><a href="http://localhost:1313/tags/dns-hijack/">Dns-Hijack</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="http://localhost:1313/posts/ma/">
+    <span class="title">« Prev</span>
+    <span>hack.lu - MA</span>
+  </a>
+  <a class="next" href="http://localhost:1313/posts/delivery/">
+    <span class="title">Next »</span>
+    <span>HTB - Delivery</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a><div class="hw-wall" aria-hidden="true"></div>
+<div class="hw-veil" aria-hidden="true"></div>
+<canvas id="hw-snow" aria-hidden="true"></canvas>
+<script>
+(function(){
+  try{
+    document.body.classList.add('hw-on');
+    
+  }catch(e){}
+
+   
+  var els=[].slice.call(document.querySelectorAll('.hw-reveal'));
+  if(els.length){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1});
+      els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e);});
+    } else { els.forEach(function(e){e.classList.add('in');}); }
+  }
+
+   
+  var c=document.getElementById('hw-snow'); if(!c) return;
+  var ctx=c.getContext('2d'), reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),fl=[];
+  function resize(){W=window.innerWidth;H=window.innerHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=reduce?0:Math.round(Math.min(170,W/10)); fl=[];
+    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.3+0.5,s:Math.random()*0.6+0.22,d:Math.random()*6.28,sw:Math.random()*0.8+0.2,a:Math.random()*0.45+0.3});}
+  var t0=performance.now();
+  function draw(now){var t=now-t0;ctx.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*0.9;f.x+=Math.sin(t*0.0006+f.d)*f.sw*0.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(233,240,246,'+f.a+')';ctx.fill();}
+    requestAnimationFrame(draw);}
+  window.addEventListener('resize',resize);resize();
+  if(!reduce)requestAnimationFrame(draw);
+})();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

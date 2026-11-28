@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="dark">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>HTB - Authority | hallllow</title>
+<meta name="keywords" content="active-directory, adcs, esc1, ansible-vault, responder, ldap">
+<meta name="description" content="HTB Authority (Medium). An AD box via a PWM self-service password portal: anonymous/guest SMB access leaks Ansible automation, cracking an ansible-vault blob (ansible2john &#43; john) unlocks the PWM admin svc_pwm, a rogue LDAP profile &#43; Responder captures svc_ldap in cleartext for a WinRM shell, and an ADCS ESC1 template (plus an LDAP shell adding the user to Domain Admins) finishes the box as Administrator.">
+<meta name="author" content="hallllow">
+<link rel="canonical" href="http://localhost:1313/posts/authority/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.c8f30aa586be0b066fdefa5936bf762cd6decb42027ffce15ff126727c5e6f33.css" integrity="sha256-yPMKpYa&#43;CwZv3vpZNr92LNbey0ICf/zhX/EmcnxebzM=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/authority/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="hallllow (Alt + H)">hallllow</a>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/whoami/" title="whoami">
+                    <span>whoami</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/" title="write-ups">
+                    <span>write-ups</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/research/" title="research">
+                    <span>research</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/posts/">write-ups</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+    <h1 class="post-title entry-hint-parent">
+      HTB - Authority
+    </h1>
+    <div class="post-description">
+      HTB Authority (Medium). An AD box via a PWM self-service password portal: anonymous/guest SMB access leaks Ansible automation, cracking an ansible-vault blob (ansible2john &#43; john) unlocks the PWM admin svc_pwm, a rogue LDAP profile &#43; Responder captures svc_ldap in cleartext for a WinRM shell, and an ADCS ESC1 template (plus an LDAP shell adding the user to Domain Admins) finishes the box as Administrator.
+    </div>
+    <div class="post-meta">
+
+<span title='2026-10-27 00:00:00 +0000 UTC'>October 27, 2026</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>hallllow</span>
+
+</div>
+  </header> 
+  <div class="post-content md-content"><p style="text-align:center">
+  <img src="featured.png" alt="Authority box" width="250">
+</p>
+<p>
+  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
+  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
+  <img src="https://img.shields.io/badge/Difficulty-Medium-orange?style=flat" alt="Difficulty">
+</p>
+<blockquote>
+<p><strong>TL;DR</strong> — Port <code>8443</code> runs <strong>PWM</strong>, a self-service password portal, and SMB allows <strong>anonymous/guest</strong> access. That guest read on the <code>Development</code> share exposes <strong>Ansible</strong> automation whose PWM role holds <strong>ansible-vault</strong> encrypted secrets. Cracking the vault (<code>ansible2john</code> + <code>john</code>) and decrypting it gives the PWM admin <code>svc_pwm:pWm_@dm!N_!23</code>. Inside PWM I point the <strong>LDAP profile at a rogue server</strong> (plain <code>ldap://389</code>) and <strong>Responder</strong> captures <code>svc_ldap:lDaP_1n_th3_cle4r!</code> in cleartext — a WinRM user (<strong>user.txt</strong>). Finally, <strong>ADCS</strong> (the <code>CorpVPN</code> / ESC1 template) plus an <strong>LDAP shell</strong> adding my user to <strong>Domain Admins</strong> lands Administrator and <strong>root.txt</strong>.</p></blockquote>
+<h2 id="recon">Recon<a hidden class="anchor" aria-hidden="true" href="#recon">#</a></h2>
+<p>As always, I kicked things off with a full <code>nmap</code> scan against the target:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -sV -p- -oN nmap/auth 10.129.229.56
+</span></span></code></pre></div><p>My usual next move is a null session on SMB, but no luck this time. Port 80 was just a default IIS landing page, nothing interesting there either. The port that caught my eye was <code>8443</code>, so I opened it up:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-port8443.png"></p>
+<p>After a bit of digging, this turned out to be <strong>PWM</strong> — a self-service password portal that lets users on a corporate network reset their own passwords (you can check the project <a href="https://github.com/pwm-project/pwm">here</a>). Whenever I run into an open-source app like this, the first thing I do is look for a known vulnerability. Unfortunately for me (but fortunately for the maintainers), PWM was clean. What I <em>did</em> notice was a username left lying around on the page: <code>svc_pwm</code>.</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-userpwn.png"></p>
+<h2 id="foothold--anonymous-smb-and-an-open-share">Foothold — anonymous SMB and an open share<a hidden class="anchor" aria-hidden="true" href="#foothold--anonymous-smb-and-an-open-share">#</a></h2>
+<p>Maybe <code>svc_pwm</code> was a valid domain account, so I threw it at <code>nxc</code> with an empty password to find out:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-nxcsvcpwn.png"></p>
+<p>At first glance it looks like a hit — but notice the <code>(Guest)</code> tag and <code>Null Auth: True</code>. That&rsquo;s the giveaway: this isn&rsquo;t <code>svc_pwm</code> authenticating, the login is just falling back to the <strong>Guest</strong> account. In other words, SMB allows anonymous access and the username I pass doesn&rsquo;t really matter. Either way, guest is enough to enumerate the shares:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-nxcshares.png"></p>
+<p>And we can. Besides the usual defaults, two shares stood out: <code>Development</code> and <code>Department Shares</code>. I only had read access to <code>Development</code>, so that&rsquo;s where I went. There were a lot of files in there, so I pulled everything down to my machine to go through it more comfortably. The whole share was basically Ansible automation to stand up an AD environment — ADCS, a web server (PWM), an LDAP server and a file share.</p>
+<p>In <code>/Automation/Ansible/ADCS/defaults/main.yml</code> I thought I&rsquo;d struck gold — what looked like an admin credential:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-mainyml.png"></p>
+<p>I read it as <code>admin:S3creT</code> (stitched together from <code>ca_email_address: admin@authority.htb</code> and a <code>passphrase: S3creT</code> line) and tried it with netexec:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-nxcadmin.png"></p>
+<p>&hellip;and I walked straight into a trap. Look closely: <code>(Guest)</code> again. Those were never valid creds — <code>nxc</code> was just falling back to the guest session, so it lights up <code>[+]</code> for literally anything. And the <code>S3creT</code> I grabbed was sitting in a <strong>commented-out</strong> example block; the only real value there is the CA key passphrase (<code>ca_passphrase: SuP3rS3creT</code>), not a login. So of course it did nothing useful — I couldn&rsquo;t read anything new and <code>certipy</code> led nowhere. Lesson re-learned: always check for that <code>(Guest)</code> tag before you get excited.</p>
+<p>The real foothold was elsewhere. Inside <code>PWM/defaults/main.yml</code> there was another <code>main.yml</code>, this time with <strong>ansible-vault</strong> encrypted passwords:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-ansibleenc.png"></p>
+<h2 id="cracking-the-ansible-vault">Cracking the Ansible vault<a hidden class="anchor" aria-hidden="true" href="#cracking-the-ansible-vault">#</a></h2>
+<p>The encrypted values belonged to <code>pwm_admin_login</code> (and friends), so I used <code>ansible2john</code> to turn the vault blob into a crackable hash:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-ansbile2john.png"></p>
+<p>Then I let John do its thing:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-password.png"></p>
+<p>With the vault password in hand, I went back to that <code>main.yml</code> and ran <code>ansible-vault decrypt</code> to pull out the secrets inside:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-ansiblevaultdec-1.png"></p>
+<p>Out came the real credentials: <code>pwm_admin_login: svc_pwm</code>, <code>pwm_admin_password: pWm_@dm!N_!23</code> and <code>ldap_admin_password: DevT3st@123</code>. I tried the passwords against the users I already knew with netexec, but nothing popped as a login. So I went back to the PWM web portal and signed in as the admin, <code>svc_pwm:pWm_@dm!N_!23</code> — and just like that, I was in:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-insidepwm.png"></p>
+<h2 id="rogue-ldap--svc_ldap-in-cleartext">Rogue LDAP → svc_ldap in cleartext<a hidden class="anchor" aria-hidden="true" href="#rogue-ldap--svc_ldap-in-cleartext">#</a></h2>
+<p>Nothing in the portal looked immediately useful, but poking around I found an <strong>LDAP</strong> section with a <code>Connection</code> profile where I could change the <strong>LDAP URL</strong>:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-ldapdir.png"></p>
+<p>Interesting. If I point that URL at a rogue server I control and hit <strong>Test LDAP Profile</strong>, PWM will try to bind to it — and hand me the configured user&rsquo;s credentials in cleartext. To catch them, I fired up Responder on my attack box:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-responder.png"></p>
+<p>Then I set the URL to my IP and clicked <strong>Test LDAP Profile</strong>. One important detail: to get the password in cleartext you have to use plain <strong><code>ldap</code></strong>, not <code>ldaps</code> — so port <strong>389</strong>, not 636:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-configldap.png"></p>
+<p>Back to my terminal:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-credssvc_ldap.png"></p>
+<p>And there they were: <code>svc_ldap:lDaP_1n_th3_cle4r!</code>. Let&rsquo;s validate them with nxc:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-validating_svc_ldap.png"></p>
+<p>Valid — and this time the real deal, so I went straight for WinRM. Earlier, one of the files on the SMB share was a <code>todo.md</code> noting they still had to change <code>svc_ldap</code>&rsquo;s default WinRM password, which is exactly why I tried it. Pwned. Time to grab the first flag:</p>
+<h3 id="usertxt">user.txt<a hidden class="anchor" aria-hidden="true" href="#usertxt">#</a></h3>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-userflag.png"></p>
+<p>User flag: <code>9dd916ddf1124630b922bf510ae68a85</code>.</p>
+<h2 id="privilege-escalation--adcs">Privilege Escalation — ADCS<a hidden class="anchor" aria-hidden="true" href="#privilege-escalation--adcs">#</a></h2>
+<p>Next up: <code>NT AUTHORITY\SYSTEM</code>. I could&rsquo;ve run BloodHound to hunt for interesting ACLs, but the box had been nudging me towards ADCS the whole time — that Ansible share made it pretty obvious — so I went straight to <code>certipy</code>:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-certipyoutput.png"></p>
+<p>There were a few certificate templates lying around, but the interesting one was <code>CorpVPN</code>, flagged as <strong>ESC1</strong>. I could request a certificate from that template — but as you can see on the template itself, only computers are allowed to enroll. So first I used <code>impacket-addcomputer</code> to create a fake machine account:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-createdfakecomputer.png"></p>
+<p>Then I requested a certificate as that computer:</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-certrequest.png"></p>
+<p>That threw a login error on authentication. Rather than fight it, I popped an <strong>LDAP shell</strong> and simply added my user to the <strong>Domain Admins</strong> group (I could&rsquo;ve gone with something like PassTheCert, but I wanted to try a different route — ehehe):</p>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-ldapshelladdusergropu.png"></p>
+<p>Then I logged back in as <code>svc_ldap</code>, now a Domain Admin, walked over to the Administrator&rsquo;s desktop and grabbed the flag:</p>
+<h3 id="roottxt">root.txt<a hidden class="anchor" aria-hidden="true" href="#roottxt">#</a></h3>
+<p><img loading="lazy" src="/posts/authority/Images/Authority-flaganddomainwhoamigroups.png"></p>
+<p>Root flag: <code>5518145d50d79944022ce67ae8409e7e</code> — and as you can see, I&rsquo;m now part of the Domain Admins group.</p>
+<h2 id="kill-chain-summary">Kill chain summary<a hidden class="anchor" aria-hidden="true" href="#kill-chain-summary">#</a></h2>
+<table>
+  <thead>
+      <tr>
+          <th>Phase</th>
+          <th>Vector</th>
+          <th>Result</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Recon</td>
+          <td>PWM portal on <code>8443</code>, SMB with <code>Null Auth</code></td>
+          <td>anonymous/guest access</td>
+      </tr>
+      <tr>
+          <td>Foothold</td>
+          <td>guest read on the <code>Development</code> share</td>
+          <td>Ansible automation (PWM role)</td>
+      </tr>
+      <tr>
+          <td>Creds</td>
+          <td><code>ansible2john</code> + John on an ansible-vault blob</td>
+          <td>PWM admin <code>svc_pwm:pWm_@dm!N_!23</code></td>
+      </tr>
+      <tr>
+          <td>Lateral</td>
+          <td>rogue LDAP profile + Responder</td>
+          <td><code>svc_ldap</code> in cleartext → WinRM (user.txt)</td>
+      </tr>
+      <tr>
+          <td>Root</td>
+          <td>ADCS <code>CorpVPN</code> / ESC1 + LDAP shell → Domain Admins</td>
+          <td>Administrator (root.txt)</td>
+      </tr>
+  </tbody>
+</table>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/active-directory/">Active-Directory</a></li>
+      <li><a href="http://localhost:1313/tags/adcs/">Adcs</a></li>
+      <li><a href="http://localhost:1313/tags/esc1/">Esc1</a></li>
+      <li><a href="http://localhost:1313/tags/ansible-vault/">Ansible-Vault</a></li>
+      <li><a href="http://localhost:1313/tags/responder/">Responder</a></li>
+      <li><a href="http://localhost:1313/tags/ldap/">Ldap</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="http://localhost:1313/posts/metatwo/">
+    <span class="title">« Prev</span>
+    <span>HTB - MetaTwo</span>
+  </a>
+  <a class="next" href="http://localhost:1313/posts/ma/">
+    <span class="title">Next »</span>
+    <span>hack.lu - MA</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a><div class="hw-wall" aria-hidden="true"></div>
+<div class="hw-veil" aria-hidden="true"></div>
+<canvas id="hw-snow" aria-hidden="true"></canvas>
+<script>
+(function(){
+  try{
+    document.body.classList.add('hw-on');
+    
+  }catch(e){}
+
+   
+  var els=[].slice.call(document.querySelectorAll('.hw-reveal'));
+  if(els.length){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1});
+      els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e);});
+    } else { els.forEach(function(e){e.classList.add('in');}); }
+  }
+
+   
+  var c=document.getElementById('hw-snow'); if(!c) return;
+  var ctx=c.getContext('2d'), reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),fl=[];
+  function resize(){W=window.innerWidth;H=window.innerHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=reduce?0:Math.round(Math.min(170,W/10)); fl=[];
+    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.3+0.5,s:Math.random()*0.6+0.22,d:Math.random()*6.28,sw:Math.random()*0.8+0.2,a:Math.random()*0.45+0.3});}
+  var t0=performance.now();
+  function draw(now){var t=now-t0;ctx.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*0.9;f.x+=Math.sin(t*0.0006+f.d)*f.sw*0.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(233,240,246,'+f.a+')';ctx.fill();}
+    requestAnimationFrame(draw);}
+  window.addEventListener('resize',resize);resize();
+  if(!reduce)requestAnimationFrame(draw);
+})();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

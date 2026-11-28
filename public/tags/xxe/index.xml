@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Xxe on hallllow</title>
+    <link>http://localhost:1313/tags/xxe/</link>
+    <description>Recent content in Xxe on hallllow</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 28 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/xxe/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HTB - MetaTwo</title>
+      <link>http://localhost:1313/posts/metatwo/</link>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/metatwo/</guid>
+      <description>HTB MetaTwo (Easy). A WordPress box: a BookingPress SQL injection (CVE-2022-0739) dumps the manager hash, cracked to log into wp-admin. A WordPress media XXE (CVE-2021-29447) reads wp-config.php for the DB and FTP creds. The FTP share has a send_email.php with jnelson&amp;#39;s SSH password, and root comes from cracking a passpie GPG keyring to export the stored root password.</description>
+    </item>
+  </channel>
+</rss>
