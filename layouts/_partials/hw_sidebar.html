@@ -25,7 +25,7 @@
         {{- range site.Menus.main }}
           {{- $cur := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
           {{- $slug := .URL | replaceRE "^/|/$" "" | replaceRE "^/" "" }}
-          <li><a href="{{ .URL }}"{{ if $cur }} class="active"{{ end }} data-ic="{{ .Identifier | default .Name }}" href-key="{{ .URL }}"><span class="ic" aria-hidden="true"></span><span class="p">{{ if eq .Name "whoami" }}whoami{{ else }}~/{{ .Name }}{{ end }}</span></a></li>
+          <li><a href="{{ .URL }}"{{ if $cur }} class="active"{{ end }} data-ic="{{ .Identifier | default .Name }}" href-key="{{ .URL }}"><span class="ic" aria-hidden="true"></span><span class="p">~/{{ .Name }}</span></a></li>
         {{- end }}
       </ul>
     </nav>
