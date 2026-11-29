@@ -11,6 +11,7 @@
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ui: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --read: "Spectral", Georgia, "Times New Roman", serif;
   --runic: "Cinzel Decorative", "Cinzel", Georgia, serif;
   --display: "Cinzel", Georgia, "Times New Roman", serif;
 }
@@ -32,7 +33,9 @@
   --banner-fade: linear-gradient(180deg, rgba(16,18,22,0) 38%, rgba(10,12,15,.9));
 }}
 
-body { font-family: var(--sans); }
+body { font-family: var(--read); }
+/* keep sidebar/rail link lists crisp (sans), not serif */
+.rail-reads a { font-family: var(--sans); }
 
 /* ===================  immersive moving background  =================== */
 body.hw-on { background: transparent !important; overflow-x: hidden; }
@@ -154,9 +157,12 @@ body.hw-on .hw-shell main.main { min-width: 0; max-width: none; width: auto; mar
 .who-story-d { font-size: .86rem; color: var(--ink-dim); }
 
 /* =========================  generic page bits  ========================= */
-.page-header h1, .post-title { font-family: var(--display); font-weight: 700; letter-spacing: .045em; text-transform: uppercase; color: var(--ink); }
-.page-header h1 { font-size: clamp(1.9rem, 4.5vw, 2.5rem); position: relative; padding-left: .9rem; margin-bottom: 1.4rem; }
+.page-header h1 { font-family: var(--ui); font-weight: 700; letter-spacing: -.015em; text-transform: none; color: var(--ink); font-size: clamp(1.9rem, 4.5vw, 2.5rem); position: relative; padding-left: .9rem; margin-bottom: .5rem; }
+.post-title { font-family: var(--display); font-weight: 700; letter-spacing: .045em; text-transform: uppercase; color: var(--ink); }
 .page-header h1::before { content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 3px; border-radius: 3px; background: var(--accent); }
+/* game-of-thrones-styled epigraph under each tab title */
+.tab-quote { font-family: var(--display); font-style: italic; color: var(--ink-dim); font-size: 1.04rem; line-height: 1.5; margin: 0 0 2rem; padding-left: .95rem; max-width: 62ch; }
+.tab-quote .src { display: block; font-family: var(--mono); font-style: normal; font-size: .72rem; letter-spacing: .04em; color: var(--ink-soft); margin-top: .4rem; }
 .post-description { color: var(--ink-dim); }
 .post-meta, .post-meta a, .breadcrumbs, .breadcrumbs a { color: var(--ink-soft); font-family: var(--mono); font-size: .82rem; }
 .breadcrumbs a:hover { color: var(--accent); }
