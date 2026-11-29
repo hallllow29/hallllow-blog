@@ -19,12 +19,6 @@ description: "HTB Driver (Easy). A printer admin panel with admin:admin lets me 
   <img src="featured.png" alt="Driver box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Easy-brightgreen?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - A printer management panel on port 80 opens with `admin:admin`, and it has a firmware upload that really just drops files on an SMB share. So I upload a malicious SCF file whose icon points at my own SMB server. When `tony` browses that share, Explorer tries to load the icon and leaks his NetNTLMv2 hash, which I crack to `liltony` for a WinRM shell (user.txt). On the box, the console history shows a `RICOH PCL6 UniversalDriver` was installed, and that driver has a known local privesc (the Metasploit `ricoh_driver_privesc` module), which lands me `NT AUTHORITY\SYSTEM` and root.
 
 ## Recon

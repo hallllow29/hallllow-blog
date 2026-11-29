@@ -19,12 +19,6 @@ description: "HTB MetaTwo (Easy). A WordPress box: a BookingPress SQL injection 
   <img src="featured.png" alt="MetaTwo box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Linux-E95420?style=flat&logo=linux&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Easy-brightgreen?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - A WordPress site vulnerable to CVE-2022-0739 (a BookingPress SQL injection) dumps the `manager` and `admin` hashes. Cracking `manager` gives `partylikearockstar` and a wp-admin login. From there, CVE-2021-29447 (a WordPress media XXE) lets me read files off the box, including `wp-config.php`, which has the DB and FTP creds inside. On the FTP share there's a `send_email.php` with `jnelson`'s password in plaintext, and that same password works over SSH (user.txt). For root, a hidden `.passpie` keyring holds GPG keys, so I crack the passphrase with John, unlock passpie, and export the vault to get the root password (root.txt).
 
 ## Recon

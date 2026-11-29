@@ -19,12 +19,6 @@ description: "HTB Craft (Medium). A Gogs repo leaks dinesh's creds, the brewing 
   <img src="featured.png" alt="Craft box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Linux-E95420?style=flat&logo=linux&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Medium-orange?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - A brewery site points at a Gogs instance and a REST API. A public commit on Gogs leaks `dinesh`'s creds, and digging through the API code I find an `eval()` on the `abv` parameter of the `/brew` endpoint. I abuse it with a little python script for a reverse shell, landing inside a Docker container. The DB config there leaks MySQL creds, the `user` table hands me `gilfoyle`, and his repo has an `id_rsa` that logs me into the actual host over SSH (user.txt). For root, gilfoyle manages HashiCorp Vault, and there's an SSH OTP role called `root_otp`, so I just ask Vault for a one-time password and SSH straight in as root.
 
 ## Recon

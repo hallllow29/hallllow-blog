@@ -16,12 +16,6 @@ description: "HTB Delivery (Easy). Abuse an osTicket support system to self-vali
   <img src="featured.png" alt="Delivery box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Linux-E95420?style=flat&logo=linux&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Easy-brightgreen?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - A support site runs osTicket and a Mattermost chat server. Creating a ticket hands us a temporary `@delivery.htb` email, which we use to register and self-validate a Mattermost account, because the validation link lands back in our own ticket. Inside Mattermost, a team channel leaks SSH credentials (`maildeliverer`) for the foothold. Root comes from the Mattermost DB config, which holds MySQL creds, where the `root` user's hash lives, cracked with a hashcat ruleset applied to a password hint found in the same chat.
 
 ---

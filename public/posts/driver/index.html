@@ -10,7 +10,7 @@
 <meta name="description" content="HTB Driver (Easy). A printer admin panel with admin:admin lets me drop an SCF file on a share. When tony browses it, Explorer reaches out to my SMB and leaks his NetNTLMv2 hash, which cracks to liltony for a WinRM shell. The console history reveals a Ricoh PCL6 printer driver, and the Metasploit ricoh_driver_privesc module turns that into SYSTEM.">
 <meta name="author" content="hallllow">
 <link rel="canonical" href="http://localhost:1313/posts/driver/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b3a1db0dfcbb2e9267e3d61bf594f51422694e051cf1352837973abaf7115271.css" integrity="sha256-s6HbDfy7LpJn49Yb9ZT1FCJpTgUc8TUoN5c6uvcRUnE=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -116,19 +116,14 @@
 </div>
   </header>
 <div class="boxinfo">
-  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os win"><span class="dot"></span>Windows</span></div>
+  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os"><img class="os-ic" src="/images/os/windows.png" alt="Windows">Windows</span></div>
   <div class="bi"><span class="bi-k">Difficulty</span><span class="bi-v"><span class="diff easy">Easy</span></span></div>
-  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v">HackTheBox</span></div>
+  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v"><img class="plat-ic" src="/images/platforms/htb.svg" alt="HTB">HackTheBox</span></div>
   <div class="bi"><span class="bi-k">Date</span><span class="bi-v">Nov 15, 2026</span></div>
 </div>
  
   <div class="post-content md-content"><p style="text-align:center">
   <img src="featured.png" alt="Driver box" width="250">
-</p>
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Easy-brightgreen?style=flat" alt="Difficulty">
 </p>
 <blockquote>
 <p><strong>TL;DR</strong> - A printer management panel on port 80 opens with <code>admin:admin</code>, and it has a firmware upload that really just drops files on an SMB share. So I upload a malicious SCF file whose icon points at my own SMB server. When <code>tony</code> browses that share, Explorer tries to load the icon and leaks his NetNTLMv2 hash, which I crack to <code>liltony</code> for a WinRM shell (user.txt). On the box, the console history shows a <code>RICOH PCL6 UniversalDriver</code> was installed, and that driver has a known local privesc (the Metasploit <code>ricoh_driver_privesc</code> module), which lands me <code>NT AUTHORITY\SYSTEM</code> and root.</p></blockquote>

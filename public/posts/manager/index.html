@@ -10,7 +10,7 @@
 <meta name="description" content="HTB Manager (Medium). SMB guest access plus a RID brute and a lazy password spray land operator:operator, who has MSSQL access. From the database I list the web root with xp_dirtree, find a leftover site backup, and pull raven&#39;s creds from a hidden config file for a WinRM shell. Then ADCS ESC7: raven has ManageCA on the CA, so I grant myself the officer right, abuse the SubCA template to issue a certificate for the Administrator, and authenticate with it for domain admin.">
 <meta name="author" content="hallllow">
 <link rel="canonical" href="http://localhost:1313/posts/manager/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b3a1db0dfcbb2e9267e3d61bf594f51422694e051cf1352837973abaf7115271.css" integrity="sha256-s6HbDfy7LpJn49Yb9ZT1FCJpTgUc8TUoN5c6uvcRUnE=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -116,19 +116,14 @@
 </div>
   </header>
 <div class="boxinfo">
-  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os win"><span class="dot"></span>Windows</span></div>
+  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os"><img class="os-ic" src="/images/os/windows.png" alt="Windows">Windows</span></div>
   <div class="bi"><span class="bi-k">Difficulty</span><span class="bi-v"><span class="diff medium">Medium</span></span></div>
-  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v">HackTheBox</span></div>
+  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v"><img class="plat-ic" src="/images/platforms/htb.svg" alt="HTB">HackTheBox</span></div>
   <div class="bi"><span class="bi-k">Date</span><span class="bi-v">Nov 20, 2026</span></div>
 </div>
  
   <div class="post-content md-content"><p style="text-align:center">
   <img src="featured.png" alt="Manager box" width="250">
-</p>
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Medium-orange?style=flat" alt="Difficulty">
 </p>
 <blockquote>
 <p><strong>TL;DR</strong> - SMB allows guest access, so I RID-brute the users and spray their own names as passwords, which lands <code>operator:operator</code>. That account can talk to MSSQL, and from there I use <code>xp_dirtree</code> to list the web root and spot a leftover site backup. Downloading and unzipping it leaks <code>raven:R4v3nBe5tD3veloP3r!123</code> in a hidden config, giving a WinRM shell (user.txt). For root it&rsquo;s ADCS ESC7: raven has <code>ManageCA</code> on the CA, so I grant myself the officer right, enable the dangerous <code>SubCA</code> template, issue a certificate for the Administrator, and authenticate with it to get the DA hash.</p></blockquote>

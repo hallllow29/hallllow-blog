@@ -6,13 +6,14 @@
 {{- if or $os $diff $cats }}
 <div class="boxinfo">
   {{- with $os }}
-  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os {{ if eq (lower .) "windows" }}win{{ else }}nix{{ end }}"><span class="dot"></span>{{ . }}</span></div>
+  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os">{{ if eq (lower .) "windows" }}<img class="os-ic" src="/images/os/windows.png" alt="Windows">{{ else }}<img class="os-ic" src="/images/os/linux.png" alt="Linux">{{ end }}{{ . }}</span></div>
   {{- end }}
   {{- with $diff }}
   <div class="bi"><span class="bi-k">Difficulty</span><span class="bi-v"><span class="diff {{ lower . }}">{{ . }}</span></span></div>
   {{- end }}
   {{- with $cats }}
-  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v">{{ delimit . " · " }}</span></div>
+  {{- $plat := index . 0 }}
+  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v">{{ if eq $plat "HackTheBox" }}<img class="plat-ic" src="/images/platforms/htb.svg" alt="HTB">{{ end }}{{ delimit . " · " }}</span></div>
   {{- end }}
   {{- with $points }}
   <div class="bi"><span class="bi-k">Points</span><span class="bi-v">{{ . }}</span></div>

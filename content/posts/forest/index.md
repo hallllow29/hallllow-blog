@@ -16,12 +16,6 @@ description: "HTB Forest (Easy). A read-only domain controller leaks its user li
   <img src="featured.png" alt="Forest box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Easy-brightgreen?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - A Windows domain controller that allows null-session enumeration over SMB/RPC, leaking the full list of domain users. One of them, `svc-alfresco`, has Kerberos pre-authentication disabled, so we AS-REP roast it, crack the hash to `s3rvice`, and log in over WinRM for `user.txt`. For root, BloodHound maps an ACL chain: `svc-alfresco` has `GenericAll` over the **Exchange Windows Permissions** group, that group holds **WriteDACL** over the domain object, so we add ourselves to the group, grant our user **DCSync** rights, dump the Administrator NT hash with `secretsdump`, and pass-the-hash in as Domain Admin.
 
 ---

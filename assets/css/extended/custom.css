@@ -178,6 +178,7 @@ body.hw-on .post-single { background: var(--panel); border: 1px solid var(--hair
 .post-content strong, .post-content b { color: var(--ink); }
 .post-content blockquote { border-inline-start: 3px solid var(--accent); background: transparent; }
 .post-content :not(pre) > code { background: rgba(199,154,62,.14); color: var(--accent-strong); border-radius: 5px; }
+.post-content img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; border-radius: 8px; }
 .post-content table td, .post-content table th { border: 1px solid var(--hair); }
 .post-content table th { background: rgba(199,154,62,.08); }
 .post-tags a { color: var(--steel); border: 1px solid var(--hair); background: transparent; }
@@ -270,7 +271,8 @@ body.hw-on .hw-reveal.in { opacity: 1; transform: none; }
 .bi { background: var(--panel); padding: .8rem 1rem; display: flex; flex-direction: column; gap: .32rem; }
 .bi-k { font-family: var(--mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
 .bi-v { font-family: var(--ui); font-weight: 600; font-size: .98rem; color: var(--ink); display: inline-flex; align-items: center; gap: .4rem; }
-.bi-os .dot { width: 8px; height: 8px; border-radius: 50%; } .bi-os.win .dot { background: var(--steel); } .bi-os.nix .dot { background: var(--accent); }
+.bi-os { gap: .45rem; }
+.os-ic, .plat-ic { width: 18px; height: 18px; object-fit: contain; flex: none; }
 .boxinfo .diff { font-size: .82rem; }
 /* difficulty pill — every level gets the same boxed badge, colored per level */
 .diff { font-family: var(--mono); font-weight: 600; font-size: .8rem; line-height: 1.3; padding: .14rem .55rem; border-radius: 6px; display: inline-block; border: 1px solid transparent; }

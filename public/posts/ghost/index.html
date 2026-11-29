@@ -10,7 +10,7 @@
 <meta name="description" content="HTB Ghost (Insane). A long AD chain: a boolean LDAP injection on the intranet brute-forces gitea_temp_principal, Gitea leaks a Ghost CMS path traversal that reads env vars for an API key, the dev API has a command injection giving a shell in a Linux container, and its env leaks a domain account. From there kerberoasting, a cached Kerberos ticket, a DNS-coerced Responder capture, a Golden SAML via the adfs_gmsa account, a MSSQL linked server, SeImpersonate, and finally a cross-domain Golden Ticket to own the whole forest.">
 <meta name="author" content="hallllow">
 <link rel="canonical" href="http://localhost:1313/posts/ghost/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b3a1db0dfcbb2e9267e3d61bf594f51422694e051cf1352837973abaf7115271.css" integrity="sha256-s6HbDfy7LpJn49Yb9ZT1FCJpTgUc8TUoN5c6uvcRUnE=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -116,19 +116,14 @@
 </div>
   </header>
 <div class="boxinfo">
-  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os win"><span class="dot"></span>Windows</span></div>
+  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os"><img class="os-ic" src="/images/os/windows.png" alt="Windows">Windows</span></div>
   <div class="bi"><span class="bi-k">Difficulty</span><span class="bi-v"><span class="diff insane">Insane</span></span></div>
-  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v">HackTheBox</span></div>
+  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v"><img class="plat-ic" src="/images/platforms/htb.svg" alt="HTB">HackTheBox</span></div>
   <div class="bi"><span class="bi-k">Date</span><span class="bi-v">Nov 3, 2026</span></div>
 </div>
  
   <div class="post-content md-content"><p style="text-align:center">
   <img src="featured.png" alt="Ghost box" width="250">
-</p>
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Insane-blueviolet?style=flat" alt="Difficulty">
 </p>
 <blockquote>
 <p><strong>TL;DR</strong> - A long one. A boolean LDAP injection on the intranet lets me log in as <code>kathryn.holland</code> with <code>*</code>/<code>*</code>, then brute-force the password of <code>gitea_temp_principal</code>. Inside Gitea the Ghost CMS repo has a path traversal that reads <code>/proc/self/environ</code> for the <code>DEV_INTRANET_KEY</code>, and the dev API behind that key has a command injection, which gives me a shell in a Linux container running as root. Its env leaks <code>intranet_principal</code>, a real domain account. From there it is all AD: kerberoast <code>adfs_gmsa</code>, grab a cached Kerberos ticket for <code>florence.ramirez</code>, coerce <code>justin.bradley</code> with a fake DNS record plus Responder and crack his hash (user.txt). <code>justin</code> can read the <code>adfs_gmsa</code> gMSA password, so I forge a Golden SAML to log into the ADFS-protected MSSQL console, pivot through a linked server to <code>PRIMARY</code>, impersonate <code>sa</code> for RCE, abuse <code>SeImpersonate</code> to get SYSTEM on <code>corp.ghost.htb</code>, and finally forge a cross-domain Golden Ticket to own <code>ghost.htb</code> and grab root.txt.</p></blockquote>

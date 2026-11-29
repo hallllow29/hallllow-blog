@@ -10,7 +10,7 @@
 <meta name="description" content="HTB VulnCicada (Medium). An NFS export leaks user profiles, and in one of them a photo of a sticky note hands me Rosie.Powell&#39;s password. NTLM is off so I forge a Kerberos TGT to authenticate. Certipy flags the CA as ESC8, but with NTLM disabled I relay Kerberos over SMB with krbrelayx &#43; PetitPotam to enroll a certificate as the DC machine account. From the DC account I DCSync the domain, pass-the-hash as Administrator, and own the box.">
 <meta name="author" content="hallllow">
 <link rel="canonical" href="http://localhost:1313/posts/vulncicada/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b3a1db0dfcbb2e9267e3d61bf594f51422694e051cf1352837973abaf7115271.css" integrity="sha256-s6HbDfy7LpJn49Yb9ZT1FCJpTgUc8TUoN5c6uvcRUnE=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -116,19 +116,14 @@
 </div>
   </header>
 <div class="boxinfo">
-  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os win"><span class="dot"></span>Windows</span></div>
+  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os"><img class="os-ic" src="/images/os/windows.png" alt="Windows">Windows</span></div>
   <div class="bi"><span class="bi-k">Difficulty</span><span class="bi-v"><span class="diff medium">Medium</span></span></div>
-  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v">HackTheBox</span></div>
+  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v"><img class="plat-ic" src="/images/platforms/htb.svg" alt="HTB">HackTheBox</span></div>
   <div class="bi"><span class="bi-k">Date</span><span class="bi-v">Nov 28, 2026</span></div>
 </div>
  
   <div class="post-content md-content"><p style="text-align:center">
   <img src="featured.png" alt="VulnCicada box" width="250">
-</p>
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Medium-orange?style=flat" alt="Difficulty">
 </p>
 <blockquote>
 <p><strong>TL;DR</strong> - NFS has a world-readable <code>/profiles</code> export, and inside Rosie.Powell&rsquo;s folder there&rsquo;s a photo of a sticky note with her password. NTLM is disabled on the domain, so instead of a normal login I forge a Kerberos TGT with <code>getTGT.py</code> and authenticate with tickets. Certipy marks the CA as vulnerable to ESC8, but the usual relay needs NTLM, which is off. So I follow the Synacktiv krbrelayx technique: add a DNS record pointing at my box, coerce the DC with PetitPotam, and relay its Kerberos auth over SMB to the ADCS web enrollment to get a certificate for the DC machine account. With the DC account I request its TGT, DCSync the domain for the Administrator hash, pass-the-hash in, and grab both flags.</p></blockquote>

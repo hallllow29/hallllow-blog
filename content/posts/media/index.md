@@ -16,12 +16,6 @@ description: "HTB Media (Medium). A video-upload feature lets us smuggle an .asx
   <img src="featured.png" alt="Media box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Medium-orange?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - A Windows box where a video-upload feature lets us smuggle an `.asx` playlist pointing at a UNC path. When the server processes it, it authenticates to our SMB listener and leaks `enox`'s NetNTLM hash, which we crack and reuse over SSH for the foothold. For root, the upload handler stores files in a predictable per-user directory, so we abuse a symlink to redirect our `shell.php` into the XAMPP webroot, get a webshell, drop to a reverse shell, and finally use FullPowers to recover the service account's full privilege set and land as `nt authority\system`.
 
 ---

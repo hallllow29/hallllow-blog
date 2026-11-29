@@ -16,12 +16,6 @@ description: "HTB Remote (Easy). An open NFS share leaks an Umbraco site backup;
   <img src="featured.png" alt="Remote box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Easy-brightgreen?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - An exposed NFS share (`/site_backups`) mounts without authentication and contains an Umbraco CMS backup. The admin password hash lives in `Umbraco.sdf`; cracking it with rockyou gives CMS login. Umbraco 7.12.4 is vulnerable to authenticated RCE, which we use to stage `nc.exe` and pop a reverse shell. The service account holds `SeImpersonatePrivilege`, so PrintSpoofer escalates straight to `nt authority\system`.
 
 ---

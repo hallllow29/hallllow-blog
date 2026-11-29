@@ -21,12 +21,6 @@ description: "HTB Reddish (Insane). A single port exposes Node-RED, which I turn
   <img src="featured.png" alt="Reddish box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Linux-E95420?style=flat&logo=linux&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Insane-critical?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - One port, `1880`, running Node-RED. I abuse its flow editor (inject -> exec -> debug) to get a reverse shell inside a Docker container. That container sits on two internal networks, so I set up a ligolo tunnel and find a second container (Apache) where `/var/www/html` is world-writable, drop a PHP shell and get RCE. That box touches a third network, so I double-pivot with a chained ligolo agent and find a host running `rsync` as root with the full filesystem exposed as the `src` module. I use it to plant a crontab reverse shell, land as root in that container, then mount `/dev/sda2` to read the real host's disk and grab both flags, before dropping one more crontab shell to own the host itself. A proper pivoting maze.
 
 ---

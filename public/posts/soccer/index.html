@@ -10,7 +10,7 @@
 <meta name="description" content="HTB Soccer (Easy). Tiny File Manager default creds for a PHP web shell foothold, blind SQL injection over a WebSocket bridged to sqlmap for the player creds, and doas &#43; dstat external plugin for root.">
 <meta name="author" content="hallllow">
 <link rel="canonical" href="http://localhost:1313/posts/soccer/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b3a1db0dfcbb2e9267e3d61bf594f51422694e051cf1352837973abaf7115271.css" integrity="sha256-s6HbDfy7LpJn49Yb9ZT1FCJpTgUc8TUoN5c6uvcRUnE=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -116,19 +116,14 @@
 </div>
   </header>
 <div class="boxinfo">
-  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os nix"><span class="dot"></span>Linux</span></div>
+  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os"><img class="os-ic" src="/images/os/linux.png" alt="Linux">Linux</span></div>
   <div class="bi"><span class="bi-k">Difficulty</span><span class="bi-v"><span class="diff easy">Easy</span></span></div>
-  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v">HackTheBox</span></div>
+  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v"><img class="plat-ic" src="/images/platforms/htb.svg" alt="HTB">HackTheBox</span></div>
   <div class="bi"><span class="bi-k">Date</span><span class="bi-v">Oct 13, 2026</span></div>
 </div>
  
   <div class="post-content md-content"><p style="text-align:center">
   <img src="featured.png" alt="Soccer box" width="250">
-</p>
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Linux-E95420?style=flat&logo=linux&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Easy-brightgreen?style=flat" alt="Difficulty">
 </p>
 <blockquote>
 <p><strong>TL;DR</strong> - Foothold through Tiny File Manager running with default credentials, uploading a PHP web shell. A hidden vhost <code>soc-player.soccer.htb</code> exposes a ticket feature that talks to the backend over a WebSocket, and its <code>id</code> field is blind-SQL-injectable. Bridging the WebSocket through a small local HTTP shim lets sqlmap automate the extraction, leaking the <code>player</code> DB credentials, which are reused for SSH. Root comes from <code>doas</code> allowing <code>player</code> to run <code>dstat</code>, whose external-plugin mechanism loads an attacker-controlled Python module.</p></blockquote>

@@ -17,12 +17,6 @@ description: "HTB Administrator (Medium). An assumed-breach AD box: chain ACLs f
   <img src="featured.png" alt="Administrator box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Medium-orange?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - An assumed-breach Active Directory box starting with `Olivia:ichliebedich`. BloodHound maps an ACL chain: Olivia has `GenericAll` over Michael, Michael can `ForceChangePassword` on Benjamin, and Benjamin (in `Share Moderators`) can reach an FTP backup. That backup is a Password Safe vault, cracked to reveal mid-chain users, one of whom (Emily) has `GenericWrite` over Ethan. A targeted Kerberoast against Ethan cracks his password, and Ethan holds `DCSync` rights, so `secretsdump` dumps every hash and a pass-the-hash as Administrator finishes the box.
 
 ---

@@ -16,12 +16,6 @@ description: "HTB Active (Easy). Anonymous SMB access to a Replication share lea
   <img src="featured.png" alt="Active box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Easy-brightgreen?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - A Domain Controller exposing a `Replication` share over anonymous SMB leaks a `Groups.xml` containing a GPP-encrypted password. Microsoft published the AES key for GPP, so it decrypts offline to the `svc_tgs` credentials, which open the `Users` share and `user.txt`. The `Administrator` account has an SPN registered, so a Kerberoast against it yields a TGS hash that cracks with rockyou, giving full domain compromise.
 
 ---

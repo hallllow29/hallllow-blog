@@ -22,12 +22,6 @@ description: "HTB VulnCicada (Medium). An NFS export leaks user profiles, and in
   <img src="featured.png" alt="VulnCicada box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Medium-orange?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - NFS has a world-readable `/profiles` export, and inside Rosie.Powell's folder there's a photo of a sticky note with her password. NTLM is disabled on the domain, so instead of a normal login I forge a Kerberos TGT with `getTGT.py` and authenticate with tickets. Certipy marks the CA as vulnerable to ESC8, but the usual relay needs NTLM, which is off. So I follow the Synacktiv krbrelayx technique: add a DNS record pointing at my box, coerce the DC with PetitPotam, and relay its Kerberos auth over SMB to the ADCS web enrollment to get a certificate for the DC machine account. With the DC account I request its TGT, DCSync the domain for the Administrator hash, pass-the-hash in, and grab both flags.
 
 ---

@@ -19,12 +19,6 @@ description: "HTB Redelegate (Hard). Anonymous FTP leaks a KeePass vault, cracke
   <img src="featured.png" alt="Redelegate box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Hard-red?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - Anonymous FTP drops a few .txt files and a KeePass vault. A training doc hints at a `SeasonYear!` password pattern, so I build a wordlist and crack the vault to `Fall2024!`. The stored creds get me `sqlguest` on MSSQL, and a password spray (with `Fall2024!` added in) lands `Marie.Curie`. She's in the Helpdesk group, which can force-change passwords, so I reset `helen.frost` and get a WinRM shell (user.txt). helen is in the IT group with GenericAll over the `FS01` machine, and she holds `SeEnableDelegationPrivilege`, which is exactly what lets me configure FS01 for constrained delegation with protocol transition. From there I S4U a ticket to the DC, DCSync the Administrator, and pass-the-hash for root.
 
 ## Recon

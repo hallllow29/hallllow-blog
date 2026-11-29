@@ -14,12 +14,6 @@ category: Active Directory
 description: "hack.lu CTF - MA. A single-forest, parent-child Active Directory compromise: svc_test (user=pass) and a Kerberoasted svc_granite_sync get a foothold, cross a Kerberos-only within-forest trust, read a gMSA managed password to reach Backup$ and an NTDS.dit export, then forge a Golden Ticket with Enterprise Admins SID History to own the whole forest."
 ---
 
-<p>
-  <img src="https://img.shields.io/badge/Event-hack.lu%20CTF-6f42c1?style=flat" alt="Event">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Category-Active%20Directory-blue?style=flat" alt="Category">
-</p>
-
 > **TL;DR** - A single forest with two domains in a parent-child trust (`old.velocity.hacklu` migrated into `velocity.hacklu`). A leftover `svc_test` (password = username) and a Kerberoasted `svc_granite_sync:Granite00` give a foothold on the old DC. The parent has NTLM disabled, so I cross the within-forest trust with a Kerberos TGT, read the `svc_backup_gmsa` managed password, and use it to reach the `Backup$` share holding an `NTDS.dit` export. `secretsdump` yields the old `krbtgt`, and a Golden Ticket forged with the AES key plus the parent's Enterprise Admins SID in SID History (no SID filtering within a forest) escalates from Domain Admin on the child to Enterprise Admin across the entire forest.
 
 

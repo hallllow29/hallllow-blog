@@ -16,12 +16,6 @@ description: "HTB Soccer (Easy). Tiny File Manager default creds for a PHP web s
   <img src="featured.png" alt="Soccer box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Linux-E95420?style=flat&logo=linux&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Easy-brightgreen?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - Foothold through Tiny File Manager running with default credentials, uploading a PHP web shell. A hidden vhost `soc-player.soccer.htb` exposes a ticket feature that talks to the backend over a WebSocket, and its `id` field is blind-SQL-injectable. Bridging the WebSocket through a small local HTTP shim lets sqlmap automate the extraction, leaking the `player` DB credentials, which are reused for SSH. Root comes from `doas` allowing `player` to run `dstat`, whose external-plugin mechanism loads an attacker-controlled Python module.
 
 ---

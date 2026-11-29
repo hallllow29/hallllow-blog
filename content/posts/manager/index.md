@@ -19,12 +19,6 @@ description: "HTB Manager (Medium). SMB guest access plus a RID brute and a lazy
   <img src="featured.png" alt="Manager box" width="250">
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Platform-HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black" alt="Platform">
-  <img src="https://img.shields.io/badge/OS-Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="OS">
-  <img src="https://img.shields.io/badge/Difficulty-Medium-orange?style=flat" alt="Difficulty">
-</p>
-
 > **TL;DR** - SMB allows guest access, so I RID-brute the users and spray their own names as passwords, which lands `operator:operator`. That account can talk to MSSQL, and from there I use `xp_dirtree` to list the web root and spot a leftover site backup. Downloading and unzipping it leaks `raven:R4v3nBe5tD3veloP3r!123` in a hidden config, giving a WinRM shell (user.txt). For root it's ADCS ESC7: raven has `ManageCA` on the CA, so I grant myself the officer right, enable the dangerous `SubCA` template, issue a certificate for the Administrator, and authenticate with it to get the DA hash.
 
 ## Recon
