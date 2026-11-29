@@ -4,6 +4,11 @@
     <title>Crontab on hallllow</title>
     <link>http://localhost:1313/tags/crontab/</link>
     <description>Recent content in Crontab on hallllow</description>
+    <image>
+      <title>hallllow</title>
+      <url>http://localhost:1313/images/wallpaper.jpg</url>
+      <link>http://localhost:1313/images/wallpaper.jpg</link>
+    </image>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>

@@ -10,7 +10,7 @@
 <meta name="description" content="">
 <meta name="author" content="hallllow">
 <link rel="canonical" href="http://localhost:1313/tags/responder/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.7b0ad6e110365fecc071fd2ab44b44e61d7d0cb918f56c6627580500252c44da.css" integrity="sha256-ewrW4RA2X&#43;zAcf0qtEtE5h19DLkY9WxmJ1gFACUsRNo=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.b3a1db0dfcbb2e9267e3d61bf594f51422694e051cf1352837973abaf7115271.css" integrity="sha256-s6HbDfy7LpJn49Yb9ZT1FCJpTgUc8TUoN5c6uvcRUnE=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -80,58 +80,43 @@
       <a href="https://www.linkedin.com/in/pedro-antunes-286165254/" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.75 2.63 4.75 6.06V21h-4v-5.3c0-1.26-.02-2.9-1.76-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"/></svg>
       </a>
+      <a href="/index.xml" aria-label="RSS feed" title="RSS">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 11a9 9 0 0 1 9 9h2.5A11.5 11.5 0 0 0 4 8.5V11zm0 4a5 5 0 0 1 5 5h2.5A7.5 7.5 0 0 0 4 12.5V15zm1.5 1.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+      </a>
     </div>
 
   </div>
 </aside>
 
-        <main class="main"> 
-<header class="page-header"><nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
-                <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-            <a href="/tags/">Tags</a>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
-        <polyline points="9 18 15 12 9 6"></polyline>
-    </svg>
-</nav>
-  <h1>
-    Responder
-  </h1>
+        <main class="main">
+<header class="page-header">
+  <h1>Responder</h1>
 </header>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">HTB - Driver
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> TL;DR - A printer management panel on port 80 opens with admin:admin, and it has a firmware upload that really just drops files on an SMB share. So I upload a malicious SCF file whose icon points at my own SMB server. When tony browses that share, Explorer tries to load the icon and leaks his NetNTLMv2 hash, which I crack to liltony for a WinRM shell (user.txt). On the box, the console history shows a RICOH PCL6 UniversalDriver was installed, and that driver has a known local privesc (the Metasploit ricoh_driver_privesc module), which lands me NT AUTHORITY\SYSTEM and root.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-15 00:00:00 +0000 UTC'>November 15, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
-  <a class="entry-link" aria-label="post link to HTB - Driver" href="http://localhost:1313/posts/driver/"></a>
+<p class="tab-quote">“Every name opens a different door.”<span class="src">// tag · 2 write-ups</span></p>
+<div class="feed">
+<article class="feed-card hw-reveal">
+  <a class="feed-body" href="/posts/driver/">
+    <h2 class="feed-title">Driver</h2>
+    <p class="feed-ex"> TL;DR - A printer management panel on port 80 opens with admin:admin, and it has a firmware upload that really just drops files on an SMB share. So I upload a malicious SCF file …</p>
+    <div class="feed-meta">
+      <span class="fm date"><span class="fm-ic cal"></span>15/11/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm"><span class="diff easy">Easy</span></span>
+    </div>
+  </a>
+  <a class="feed-thumb" href="/posts/driver/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/driver/featured_hu_389f8df0eca599c7.png')"></a>
 </article>
 
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">HTB - Authority
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> TL;DR — Port 8443 runs PWM, a self-service password portal, and SMB allows anonymous/guest access. That guest read on the Development share exposes Ansible automation whose PWM role holds ansible-vault encrypted secrets. Cracking the vault (ansible2john &#43; john) and decrypting it gives the PWM admin svc_pwm:pWm_@dm!N_!23. Inside PWM I point the LDAP profile at a rogue server (plain ldap://389) and Responder captures svc_ldap:lDaP_1n_th3_cle4r! in cleartext — a WinRM user (user.txt). Finally, ADCS (the CorpVPN / ESC1 template) plus an LDAP shell adding my user to Domain Admins lands Administrator and root.txt.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-10-27 00:00:00 +0000 UTC'>October 27, 2026</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>hallllow</span></footer>
-  <a class="entry-link" aria-label="post link to HTB - Authority" href="http://localhost:1313/posts/authority/"></a>
+<article class="feed-card hw-reveal">
+  <a class="feed-body" href="/posts/authority/">
+    <h2 class="feed-title">Authority</h2>
+    <p class="feed-ex"> TL;DR — Port 8443 runs PWM, a self-service password portal, and SMB allows anonymous/guest access. That guest read on the Development share exposes Ansible automation whose PWM …</p>
+    <div class="feed-meta">
+      <span class="fm date"><span class="fm-ic cal"></span>27/10/2026</span><span class="fm cat"><span class="fm-ic tag"></span>HackTheBox</span><span class="fm"><span class="diff medium">Medium</span></span>
+    </div>
+  </a>
+  <a class="feed-thumb" href="/posts/authority/" aria-hidden="true" tabindex="-1" style="background-image:url('/posts/authority/featured_hu_9e9c26fd4146f2dc.png')"></a>
 </article>
+
+</div>
         </main>
 <aside class="hw-side hw-side-right">
   <div class="hw-side-inner">
@@ -229,6 +214,24 @@
   }
   window.addEventListener('resize',resize); resize();
   requestAnimationFrame(draw);
+})();
+
+ 
+(function(){
+  var post=document.querySelector('.post-single');
+  if(post){
+    var bar=document.createElement('div'); bar.className='hw-progress'; document.body.appendChild(bar);
+    function upd(){ var h=document.documentElement, top=h.scrollTop||document.body.scrollTop||0, max=h.scrollHeight-h.clientHeight; bar.style.transform='scaleX('+(max>0?top/max:0)+')'; }
+    window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+  }
+  var imgs=[].slice.call(document.querySelectorAll('.post-content img'));
+  if(imgs.length){
+    var ov=document.createElement('div'); ov.className='hw-lb'; ov.innerHTML='<img alt="">'; document.body.appendChild(ov);
+    var lbimg=ov.querySelector('img');
+    imgs.forEach(function(im){ im.style.cursor='zoom-in'; im.addEventListener('click',function(){ lbimg.src=im.currentSrc||im.src; ov.classList.add('on'); }); });
+    ov.addEventListener('click',function(){ ov.classList.remove('on'); });
+    window.addEventListener('keydown',function(e){ if(e.key==='Escape') ov.classList.remove('on'); });
+  }
 })();
 </script>
 

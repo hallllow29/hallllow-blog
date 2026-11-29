@@ -265,6 +265,36 @@ body.hw-on .hw-reveal.in { opacity: 1; transform: none; }
   transform: scaleX(0); transform-origin: left; transition: transform .45s ease; }
 .feed-card:hover::before, .wu-card:hover::before, .hw-relic:hover::before, .who-story:hover::before { transform: scaleX(1); }
 
+/* ==============  box-info card on write-ups  =============== */
+.boxinfo { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px,1fr)); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: 12px; overflow: hidden; margin: 0 0 2rem; }
+.bi { background: var(--panel); padding: .8rem 1rem; display: flex; flex-direction: column; gap: .32rem; }
+.bi-k { font-family: var(--mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.bi-v { font-family: var(--ui); font-weight: 600; font-size: .98rem; color: var(--ink); display: inline-flex; align-items: center; gap: .4rem; }
+.bi-os .dot { width: 8px; height: 8px; border-radius: 50%; } .bi-os.win .dot { background: var(--steel); } .bi-os.nix .dot { background: var(--accent); }
+.boxinfo .diff { font-size: .82rem; }
+/* difficulty pill — every level gets the same boxed badge, colored per level */
+.diff { font-family: var(--mono); font-weight: 600; font-size: .8rem; line-height: 1.3; padding: .14rem .55rem; border-radius: 6px; display: inline-block; border: 1px solid transparent; }
+.diff.easy   { color: #40c057; background: rgba(64,192,87,.14);  border-color: rgba(64,192,87,.45); }
+.diff.medium { color: #f0b429; background: rgba(240,180,41,.14); border-color: rgba(240,180,41,.45); }
+.diff.hard   { color: #f76707; background: rgba(247,103,7,.16);  border-color: rgba(247,103,7,.5); }
+.diff.insane { color: #fa3e3e; background: rgba(250,62,62,.16);  border-color: rgba(250,62,62,.5); }
+
+/* ==============  reading progress bar  =============== */
+.hw-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--accent), var(--accent-strong)); box-shadow: 0 0 10px rgba(199,154,62,.55); }
+
+/* ==============  image lightbox  =============== */
+.hw-lb { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 4vmin; background: rgba(4,5,8,.9); cursor: zoom-out; }
+.hw-lb.on { display: flex; }
+.hw-lb img { max-width: 96vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 24px 70px rgba(0,0,0,.65); }
+
+/* ==============  404  =============== */
+.nf { text-align: center; padding: 4rem 1rem; }
+.nf-code { font-family: var(--runic); font-weight: 900; font-size: clamp(4rem,16vw,9rem); color: var(--accent); line-height: 1; text-shadow: 0 2px 30px rgba(0,0,0,.4); }
+.nf-title { font-family: var(--ui); font-weight: 700; font-size: 1.6rem; color: var(--ink); margin: .4rem 0 .6rem; }
+.nf-text { color: var(--ink-dim); max-width: 48ch; margin: 0 auto 1.6rem; line-height: 1.6; }
+.nf-home { font-family: var(--mono); font-size: .9rem; color: var(--accent); text-decoration: none; border: 1px solid var(--hair); background: var(--panel-soft); padding: .6rem 1.1rem; border-radius: 8px; transition: border-color .15s; }
+.nf-home:hover { border-color: var(--accent); }
+
 /* =========================  responsive  ========================= */
 @media (max-width: 1080px) {
   .hw-shell { grid-template-columns: 220px minmax(0,1fr); }

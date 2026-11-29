@@ -1,0 +1,21 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+<p class="tab-quote">“Every name opens a different door.”<span class="src">// {{ .Data.Singular }} · {{ len .Pages }} write-up{{ if gt (len .Pages) 1 }}s{{ end }}</span></p>
+
+{{- $paginator := .Paginate .Pages }}
+<div class="feed">
+  {{- range $paginator.Pages }}
+    {{- partial "hw_feedcard.html" . }}
+  {{- end }}
+</div>
+
+{{- if gt $paginator.TotalPages 1 }}
+<nav class="feed-nav">
+  {{- if $paginator.HasPrev }}<a class="fn-btn" href="{{ $paginator.Prev.URL }}">‹ newer</a>{{ else }}<span></span>{{ end }}
+  <span class="fn-count">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+  {{- if $paginator.HasNext }}<a class="fn-btn" href="{{ $paginator.Next.URL }}">older ›</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{- end }}
+{{- end }}

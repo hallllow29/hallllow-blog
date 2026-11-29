@@ -33,4 +33,22 @@
   window.addEventListener('resize',resize); resize();
   requestAnimationFrame(draw);
 })();
+
+/* reading progress bar + image lightbox (single posts) */
+(function(){
+  var post=document.querySelector('.post-single');
+  if(post){
+    var bar=document.createElement('div'); bar.className='hw-progress'; document.body.appendChild(bar);
+    function upd(){ var h=document.documentElement, top=h.scrollTop||document.body.scrollTop||0, max=h.scrollHeight-h.clientHeight; bar.style.transform='scaleX('+(max>0?top/max:0)+')'; }
+    window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+  }
+  var imgs=[].slice.call(document.querySelectorAll('.post-content img'));
+  if(imgs.length){
+    var ov=document.createElement('div'); ov.className='hw-lb'; ov.innerHTML='<img alt="">'; document.body.appendChild(ov);
+    var lbimg=ov.querySelector('img');
+    imgs.forEach(function(im){ im.style.cursor='zoom-in'; im.addEventListener('click',function(){ lbimg.src=im.currentSrc||im.src; ov.classList.add('on'); }); });
+    ov.addEventListener('click',function(){ ov.classList.remove('on'); });
+    window.addEventListener('keydown',function(e){ if(e.key==='Escape') ov.classList.remove('on'); });
+  }
+})();
 </script>

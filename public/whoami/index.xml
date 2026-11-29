@@ -4,6 +4,11 @@
     <title>whoami on hallllow</title>
     <link>http://localhost:1313/whoami/</link>
     <description>Recent content in whoami on hallllow</description>
+    <image>
+      <title>hallllow</title>
+      <url>http://localhost:1313/images/wallpaper.jpg</url>
+      <link>http://localhost:1313/images/wallpaper.jpg</link>
+    </image>
     <generator>Hugo</generator>
     <language>en-us</language>
     <atom:link href="http://localhost:1313/whoami/index.xml" rel="self" type="application/rss+xml" />

@@ -9,22 +9,7 @@
 
 <div class="feed">
   {{- range $paginator.Pages }}
-    {{- $cover := .Resources.GetMatch "featured.*" }}
-    {{- $cat := "" }}{{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
-    {{- $title := .Title | replaceRE "(?i)^(htb|hack\\.lu)\\s*-\\s*" "" }}
-    <article class="feed-card hw-reveal">
-      <a class="feed-body" href="{{ .RelPermalink }}">
-        <h2 class="feed-title">{{ $title }}</h2>
-        <p class="feed-ex">{{ .Summary | plainify | truncate 180 }}</p>
-        <div class="feed-meta">
-          <span class="fm date"><span class="fm-ic cal"></span>{{ .Date.Format "02/01/2006" }}</span>
-          {{- with $cat }}<span class="fm cat"><span class="fm-ic tag"></span>{{ . }}</span>{{ end }}
-          {{- with .Params.difficulty }}<span class="fm diff {{ lower . }}">{{ . }}</span>{{ end }}
-        </div>
-      </a>
-      <a class="feed-thumb{{ if not $cover }} noimg{{ end }}" href="{{ .RelPermalink }}" aria-hidden="true" tabindex="-1"
-        {{- with $cover }} style="background-image:url('{{ (.Fill "520x300 Center").RelPermalink }}')"{{ end }}></a>
-    </article>
+    {{- partial "hw_feedcard.html" . }}
   {{- end }}
 </div>
 

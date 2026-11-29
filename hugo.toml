@@ -8,6 +8,8 @@ theme = "PaperMod"
   
 [params]
   defaultTheme = "dark"
+  # default social-share image (per-post featured images override this)
+  images = ["/images/wallpaper.jpg"]
   ShowReadingTime = true
   ShowShareButtons = false
   ShowCodeCopyButtons = true

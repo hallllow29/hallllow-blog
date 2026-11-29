@@ -4,6 +4,11 @@
     <title>Dpapi on hallllow</title>
     <link>http://localhost:1313/tags/dpapi/</link>
     <description>Recent content in Dpapi on hallllow</description>
+    <image>
+      <title>hallllow</title>
+      <url>http://localhost:1313/images/wallpaper.jpg</url>
+      <link>http://localhost:1313/images/wallpaper.jpg</link>
+    </image>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Wed, 04 Nov 2026 00:00:00 +0000</lastBuildDate>

@@ -1,0 +1,22 @@
+{{- /* hallllow — target/box info card at the top of a write-up */ -}}
+{{- $os := .Params.os }}
+{{- $diff := .Params.difficulty }}
+{{- $cats := .Params.categories }}
+{{- $points := .Params.points }}
+{{- if or $os $diff $cats }}
+<div class="boxinfo">
+  {{- with $os }}
+  <div class="bi"><span class="bi-k">OS</span><span class="bi-v bi-os {{ if eq (lower .) "windows" }}win{{ else }}nix{{ end }}"><span class="dot"></span>{{ . }}</span></div>
+  {{- end }}
+  {{- with $diff }}
+  <div class="bi"><span class="bi-k">Difficulty</span><span class="bi-v"><span class="diff {{ lower . }}">{{ . }}</span></span></div>
+  {{- end }}
+  {{- with $cats }}
+  <div class="bi"><span class="bi-k">Platform</span><span class="bi-v">{{ delimit . " · " }}</span></div>
+  {{- end }}
+  {{- with $points }}
+  <div class="bi"><span class="bi-k">Points</span><span class="bi-v">{{ . }}</span></div>
+  {{- end }}
+  <div class="bi"><span class="bi-k">Date</span><span class="bi-v">{{ .Date.Format "Jan 2, 2006" }}</span></div>
+</div>
+{{- end }}

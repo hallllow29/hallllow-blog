@@ -4,6 +4,11 @@
     <title>Golden-Saml on hallllow</title>
     <link>http://localhost:1313/tags/golden-saml/</link>
     <description>Recent content in Golden-Saml on hallllow</description>
+    <image>
+      <title>hallllow</title>
+      <url>http://localhost:1313/images/wallpaper.jpg</url>
+      <link>http://localhost:1313/images/wallpaper.jpg</link>
+    </image>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Tue, 03 Nov 2026 00:00:00 +0000</lastBuildDate>
