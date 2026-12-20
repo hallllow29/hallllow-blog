@@ -12,14 +12,14 @@ categories:
   - HackTheBox
 os: Windows
 difficulty: Hard
-description: "HTB Blackfield (Hard). A guest SMB session leaks usernames from a decoy profiles share, one of which (support) is AS-REP roastable. Cracking it gives a BloodHound path: ForceChangePassword over audit2020, who can read a forensic share holding an lsass dump. pypykatz pulls svc_backup from it for a WinRM shell, and svc_backup sits in Backup Operators, so I abuse SeBackupPrivilege with a shadow copy to steal ntds.dit and the SYSTEM hive, dump every hash, and pass-the-hash as Administrator."
+description: "HTB Blackfield (Hard). A guest SMB session lets me RID-brute the domain users (the profiles share is just decoys), feed them to kerbrute, and spot that support is AS-REP roastable. Cracking it gives a BloodHound path: ForceChangePassword over audit2020, who can read a forensic share holding an lsass dump. pypykatz pulls svc_backup from it for a WinRM shell, and svc_backup sits in Backup Operators, so I abuse SeBackupPrivilege with a shadow copy to steal ntds.dit and the SYSTEM hive, dump every hash, and pass-the-hash as Administrator."
 ---
 
 <p style="text-align:center">
   <img src="featured.png" alt="Blackfield box" width="250">
 </p>
 
-> **TL;DR** - Guest access to SMB exposes a `profiles$` share full of decoy user folders, which still hands me a username list. RID-bruting and AS-REP roasting shows `support` has Kerberos pre-auth disabled, so I grab its AS-REP hash (as RC4, which actually cracks) and get `support:#00^BlackKnight`. BloodHound shows support has `ForceChangePassword` over `audit2020`, so I reset that account and it can read a `forensic` share with an `lsass.zip` memory dump. pypykatz pulls `svc_backup` out of it, and that account is in Remote Management Users (WinRM) and Backup Operators. That last group is the whole game: `SeBackupPrivilege` lets me shadow-copy the drive, steal the locked `ntds.dit` plus the SYSTEM hive, dump every hash with secretsdump, and pass-the-hash as Administrator.
+> **TL;DR** - Guest access to SMB exposes a `profiles$` share, but it's all decoys. The real enum is a RID brute over that guest session for the user list, which I feed to kerbrute, and `support` turns out to have Kerberos pre-auth disabled. I grab its AS-REP hash (as RC4, which actually cracks) and get `support:#00^BlackKnight`. BloodHound shows support has `ForceChangePassword` over `audit2020`, so I reset that account and it can read a `forensic` share with an `lsass.zip` memory dump. pypykatz pulls `svc_backup` out of it, and that account is in Remote Management Users (WinRM) and Backup Operators. That last group is the whole game: `SeBackupPrivilege` lets me shadow-copy the drive, steal the locked `ntds.dit` plus the SYSTEM hive, dump every hash with secretsdump, and pass-the-hash as Administrator.
 
 ## Recon
 
@@ -49,7 +49,7 @@ smbclient '//10.129.229.17/profiles$' -U Guest
 
 ![](Images/Blackfield-profiles-share.png)
 
-Loads of directories, but they're all decoys, every one is 0 bytes. Still, the folder names look like domain users, so that's a free username list. Now, I could run BloodHound already since guest is a valid session, but guest usually doesn't have enough visibility to show anything useful, so I'll save BloodHound for when I have a proper account. First let me enumerate the users properly with a RID brute.
+Loads of directories, but they're all decoys, every one is 0 bytes with nothing inside, so the share itself is a dead end. I didn't get the users from here. The actual enumeration over the guest session was a RID brute, which pulls the real domain user list (I'll save BloodHound for later, once I have a proper account).
 
 ```bash
 nxc smb 10.129.229.17 -u 'guest' -p '' --rid-brute
