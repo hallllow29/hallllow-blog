@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="dark">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>HTB - Administrator | hallllow</title>
 <meta name="keywords" content="active-directory, bloodhound, acl-abuse, dcsync">
 <meta name="description" content="HTB Administrator (Medium). An assumed-breach AD box: chain ACLs from Olivia through Michael, Benjamin, Emily and Ethan using bloodyAD, crack a Password Safe vault for mid-chain creds, targeted-Kerberoast Ethan, and finish with DCSync for full domain compromise.">
 <meta name="author" content="hallllow">
-<link rel="canonical" href="http://localhost:1313/posts/administrator/">
+<link rel="canonical" href="https://ctf-hallllow.blog/posts/administrator/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://ctf-hallllow.blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://ctf-hallllow.blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://ctf-hallllow.blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://ctf-hallllow.blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://ctf-hallllow.blog/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/administrator/">
+<link rel="alternate" hreflang="en" href="https://ctf-hallllow.blog/posts/administrator/">
 <noscript>
     <style>
         #theme-toggle,
@@ -36,7 +36,80 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:url" content="https://ctf-hallllow.blog/posts/administrator/">
+  <meta property="og:site_name" content="hallllow">
+  <meta property="og:title" content="HTB - Administrator">
+  <meta property="og:description" content="HTB Administrator (Medium). An assumed-breach AD box: chain ACLs from Olivia through Michael, Benjamin, Emily and Ethan using bloodyAD, crack a Password Safe vault for mid-chain creds, targeted-Kerberoast Ethan, and finish with DCSync for full domain compromise.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-10-13T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-13T00:00:00+00:00">
+    <meta property="article:tag" content="Active-Directory">
+    <meta property="article:tag" content="Bloodhound">
+    <meta property="article:tag" content="Acl-Abuse">
+    <meta property="article:tag" content="Dcsync">
+      <meta property="og:image" content="https://ctf-hallllow.blog/posts/administrator/featured.png">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ctf-hallllow.blog/posts/administrator/featured.png">
+  <meta name="twitter:title" content="HTB - Administrator">
+  <meta name="twitter:description" content="HTB Administrator (Medium). An assumed-breach AD box: chain ACLs from Olivia through Michael, Benjamin, Emily and Ethan using bloodyAD, crack a Password Safe vault for mid-chain creds, targeted-Kerberoast Ethan, and finish with DCSync for full domain compromise.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Raids",
+      "item": "https://ctf-hallllow.blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "HTB - Administrator",
+      "item": "https://ctf-hallllow.blog/posts/administrator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HTB - Administrator",
+  "name": "HTB - Administrator",
+  "description": "HTB Administrator (Medium). An assumed-breach AD box: chain ACLs from Olivia through Michael, Benjamin, Emily and Ethan using bloodyAD, crack a Password Safe vault for mid-chain creds, targeted-Kerberoast Ethan, and finish with DCSync for full domain compromise.",
+  "keywords": [
+    "active-directory", "bloodhound", "acl-abuse", "dcsync"
+  ],
+  "articleBody": " TL;DR - An assumed-breach Active Directory box starting with Olivia:ichliebedich. BloodHound maps an ACL chain: Olivia has GenericAll over Michael, Michael can ForceChangePassword on Benjamin, and Benjamin (in Share Moderators) can reach an FTP backup. That backup is a Password Safe vault, cracked to reveal mid-chain users, one of whom (Emily) has GenericWrite over Ethan. A targeted Kerberoast against Ethan cracks his password, and Ethan holds DCSync rights, so secretsdump dumps every hash and a pass-the-hash as Administrator finishes the box.\nRecon The box is assumed-breach, handing us initial credentials Olivia:ichliebedich. Those will feed a BloodHound collection later, but first a full nmap scan.\nnmap -sV -sC -p- -oA nmap/administrator 10.129.72.195 The scan confirms a Domain Controller. FTP (21) is open, and since we already have credentials, I tried the low-hanging fruit first.\nOlivia can’t log into FTP, so I pivoted to BloodHound to map what her account can actually do.\nbloodhound-python -u olivia -p ichliebedich -ns 10.129.72.195 -d administrator.htb -c all Lateral movement - the ACL chain On an assumed-breach AD box with no obvious service exploit, the path is almost always ACL abuse. The routine: ingest into BloodHound, then for each account I own, check its Outbound Object Control, the rights it holds over other principals. Each edge is a hop.\nOlivia → Michael (GenericAll) Olivia has GenericAll over Michael, total control of the object, including resetting his password.\nbloodyAD --host \"10.129.72.195\" -d \"administrator.htb\" -u \"olivia\" -p \"ichliebedich\" set password \"michael\" \"password123\" Confirmed with netexec.\nMichael can WinRM, so we get an interactive session.\nMichael → Benjamin (ForceChangePassword) Nothing useful on Michael’s host, so back to BloodHound. Michael has ForceChangePassword over Benjamin.\nbloodyAD --host \"10.129.72.195\" -d \"administrator.htb\" -u \"michael\" -p \"password123\" set password \"benjamin\" \"password123\" Benjamin → FTP backup → Password Safe vault Benjamin is in a non-default group, Share Moderators, which hinted at access to that FTP server from the start. This time the login worked, and there was a Backup.psafe3 waiting.\nA .psafe3 is a Password Safe vault, password-protected. I cracked it with pwsafe2john and john.\npwsafe2john Backup.psafe3 \u003e hash john hash --wordlist=/usr/share/wordlists/rockyou.txt The master password was tekieromucho. Opening the vault revealed three users with passwords:\nalexander:UrkIbagoxMyUGw0aPlj9B0AXSea4Sw emily:UXLCI5iETUsIBoFVTj8yQFKoHjXmb emma:WwANQWnmJnGV07WQN8bMS7FMAbjNur Three sets of creds, but they’re not equal, the useful one is whichever sits closest to Domain Admin in the graph. BloodHound showed Emily has GenericWrite over Ethan, and Ethan has a path to full domain control. Emily is the pivot.\nPrivilege Escalation Emily → Ethan (targeted Kerberoasting) With GenericWrite over Ethan, I can write a Service Principal Name onto his account, making him Kerberoastable, then request and crack his ticket (a targeted Kerberoast).\nbloodyAD --host 10.129.72.195 -d administrator.htb -u 'emily' -p 'UXLCI5iETUsIBoFVTj8yQFKoHjXmb' set object 'ETHAN' servicePrincipalName -v 'cifs/gzzcoo' GetUserSPNs.py administrator.htb/emily:UXLCI5iETUsIBoFVTj8yQFKoHjXmb -dc-ip 10.129.72.195 -request -outputfile hashes.kerberoast Kerberos rejects tickets if your clock drifts too far from the DC, so if GetUserSPNs.py throws KRB_AP_ERR_SKEW, sync first:\nsudo rdate -n 10.129.72.195 Then crack with hashcat:\nhashcat -m 13100 -a 0 hashes.kerberoast /usr/share/wordlists/rockyou.txt Ethan’s password is limpbizkit, validated with netexec.\nuser.txt Grabbed via evil-winrm.\nEthan → Domain (DCSync) Ethan’s Outbound Object Control shows GetChanges and GetChangesAll over the domain, the rights needed to perform a DCSync, replicating password hashes straight from the DC.\nsecretsdump.py -outputfile 'dcsync' -dc-ip \"10.129.72.195\" \"administrator/ethan:limpbizkit@administrator.htb\" That dumps every account’s NT hash, including Administrator. A pass-the-hash logs us in as Administrator.\nevil-winrm -i 10.129.72.195 -u Administrator -H root.txt Conclusion Administrator is a pure Active Directory ACL box, and a really clean one. There’s no exploit anywhere, every hop is a misconfigured right that BloodHound hands you if you read the graph. The chain (GenericAll → ForceChangePassword → group access → vault crack → GenericWrite → targeted Kerberoast → DCSync) is a tour of the most common privilege-abuse edges you’ll meet in real engagements.\nThe takeaway: on any AD foothold, work the BloodHound graph methodically. For each principal you own, read its Outbound Object Control and treat every edge as a hop toward Domain Admin. GenericWrite on a user is a targeted Kerberoast; GetChanges/GetChangesAll is game over via DCSync.\nKill chain summary Phase Vector Result Recon nmap + BloodHound (assumed breach Olivia) DC administrator.htb, ACL graph Olivia → Michael GenericAll → bloodyAD password reset Michael (WinRM) Michael → Benjamin ForceChangePassword Benjamin (Share Moderators) Benjamin → Emily FTP Backup.psafe3 → pwsafe2john crack Vault creds (alexander/emily/emma) Emily → Ethan GenericWrite → targeted Kerberoast → hashcat ethan:limpbizkit - user.txt Ethan → Domain GetChanges/GetChangesAll → DCSync → PtH Administrator - root.txt References BloodHound ACL edges - https://bloodhound.readthedocs.io/en/latest/data-analysis/edges.html Targeted Kerberoasting (GenericWrite SPN) - https://www.thehacker.recipes/ad/movement/kerberos/kerberoast DCSync - https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync bloodyAD - https://github.com/CravateRouge/bloodyAD ",
+  "wordCount" : "758",
+  "inLanguage": "en",
+  "image": "https://ctf-hallllow.blog/posts/administrator/featured.png","datePublished": "2026-10-13T00:00:00Z",
+  "dateModified": "2026-10-13T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "hallllow"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ctf-hallllow.blog/posts/administrator/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "hallllow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ctf-hallllow.blog/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body class="hw-on" id="top">
     <div class="hw-wall" aria-hidden="true"></div>
@@ -256,17 +329,17 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/active-directory/">Active-Directory</a></li>
-      <li><a href="http://localhost:1313/tags/bloodhound/">Bloodhound</a></li>
-      <li><a href="http://localhost:1313/tags/acl-abuse/">Acl-Abuse</a></li>
-      <li><a href="http://localhost:1313/tags/dcsync/">Dcsync</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/active-directory/">Active-Directory</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/bloodhound/">Bloodhound</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/acl-abuse/">Acl-Abuse</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/dcsync/">Dcsync</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/active/">
+  <a class="prev" href="https://ctf-hallllow.blog/posts/active/">
     <span class="title">« Prev</span>
     <span>HTB - Active</span>
   </a>
-  <a class="next" href="http://localhost:1313/posts/soccer/">
+  <a class="next" href="https://ctf-hallllow.blog/posts/soccer/">
     <span class="title">Next »</span>
     <span>HTB - Soccer</span>
   </a>
@@ -281,33 +354,34 @@
     <section class="rail-sec">
       <h2 class="rail-h">most_read</h2>
       <ul class="rail-reads">
+          <li><a href="/posts/pirate/">Pirate</a></li>
+          <li><a href="/posts/blackfield/">Blackfield</a></li>
+          <li><a href="/posts/jerry/">Jerry</a></li>
           <li><a href="/posts/vulncicada/">VulnCicada</a></li>
-          <li><a href="/posts/reddish/">Reddish</a></li>
-          <li><a href="/posts/manager/">Manager</a></li>
-          <li><a href="/posts/driver/">Driver</a></li>
       </ul>
     </section>
     <section class="rail-sec">
       <h2 class="rail-h">#tags</h2>
       <div class="rail-tags">
           <a href="/tags/active-directory/">Active-Directory</a>
+          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/adcs/">Adcs</a>
           <a href="/tags/dcsync/">Dcsync</a>
-          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/kerberoasting/">Kerberoasting</a>
-          <a href="/tags/bloodhound/">Bloodhound</a>
-          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/gmsa/">Gmsa</a>
+          <a href="/tags/asrep-roasting/">Asrep-Roasting</a>
+          <a href="/tags/bloodhound/">Bloodhound</a>
+          <a href="/tags/constrained-delegation/">Constrained-Delegation</a>
+          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/golden-ticket/">Golden-Ticket</a>
           <a href="/tags/mssql/">Mssql</a>
-          <a href="/tags/nfs/">Nfs</a>
-          <a href="/tags/password-spraying/">Password-Spraying</a>
       </div>
     </section>
 
     <section class="rail-sec">
       <h2 class="rail-h">timeline</h2>
       <ul class="rail-time">
+          <li><span class="mo">12/2026</span><span class="ct">3 posts</span></li>
           <li><span class="mo">11/2026</span><span class="ct">8 posts</span></li>
           <li><span class="mo">10/2026</span><span class="ct">12 posts</span></li>
           <li><span class="mo">09/2026</span><span class="ct">1 post</span></li>
@@ -322,7 +396,7 @@
 
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+        <span>&copy; 2026 <a href="https://ctf-hallllow.blog/">hallllow</a></span> · 
 
     
     

@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="dark">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>HTB - MetaTwo | hallllow</title>
 <meta name="keywords" content="wordpress, sqli, xxe, ftp, passpie, password-cracking">
 <meta name="description" content="HTB MetaTwo (Easy). A WordPress box: a BookingPress SQL injection (CVE-2022-0739) dumps the manager hash, cracked to log into wp-admin. A WordPress media XXE (CVE-2021-29447) reads wp-config.php for the DB and FTP creds. The FTP share has a send_email.php with jnelson&#39;s SSH password, and root comes from cracking a passpie GPG keyring to export the stored root password.">
 <meta name="author" content="hallllow">
-<link rel="canonical" href="http://localhost:1313/posts/metatwo/">
+<link rel="canonical" href="https://ctf-hallllow.blog/posts/metatwo/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://ctf-hallllow.blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://ctf-hallllow.blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://ctf-hallllow.blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://ctf-hallllow.blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://ctf-hallllow.blog/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/metatwo/">
+<link rel="alternate" hreflang="en" href="https://ctf-hallllow.blog/posts/metatwo/">
 <noscript>
     <style>
         #theme-toggle,
@@ -36,7 +36,82 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:url" content="https://ctf-hallllow.blog/posts/metatwo/">
+  <meta property="og:site_name" content="hallllow">
+  <meta property="og:title" content="HTB - MetaTwo">
+  <meta property="og:description" content="HTB MetaTwo (Easy). A WordPress box: a BookingPress SQL injection (CVE-2022-0739) dumps the manager hash, cracked to log into wp-admin. A WordPress media XXE (CVE-2021-29447) reads wp-config.php for the DB and FTP creds. The FTP share has a send_email.php with jnelson&#39;s SSH password, and root comes from cracking a passpie GPG keyring to export the stored root password.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-10-28T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-28T00:00:00+00:00">
+    <meta property="article:tag" content="Wordpress">
+    <meta property="article:tag" content="Sqli">
+    <meta property="article:tag" content="Xxe">
+    <meta property="article:tag" content="Ftp">
+    <meta property="article:tag" content="Passpie">
+    <meta property="article:tag" content="Password-Cracking">
+      <meta property="og:image" content="https://ctf-hallllow.blog/posts/metatwo/featured.png">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ctf-hallllow.blog/posts/metatwo/featured.png">
+  <meta name="twitter:title" content="HTB - MetaTwo">
+  <meta name="twitter:description" content="HTB MetaTwo (Easy). A WordPress box: a BookingPress SQL injection (CVE-2022-0739) dumps the manager hash, cracked to log into wp-admin. A WordPress media XXE (CVE-2021-29447) reads wp-config.php for the DB and FTP creds. The FTP share has a send_email.php with jnelson&#39;s SSH password, and root comes from cracking a passpie GPG keyring to export the stored root password.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Raids",
+      "item": "https://ctf-hallllow.blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "HTB - MetaTwo",
+      "item": "https://ctf-hallllow.blog/posts/metatwo/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HTB - MetaTwo",
+  "name": "HTB - MetaTwo",
+  "description": "HTB MetaTwo (Easy). A WordPress box: a BookingPress SQL injection (CVE-2022-0739) dumps the manager hash, cracked to log into wp-admin. A WordPress media XXE (CVE-2021-29447) reads wp-config.php for the DB and FTP creds. The FTP share has a send_email.php with jnelson's SSH password, and root comes from cracking a passpie GPG keyring to export the stored root password.",
+  "keywords": [
+    "wordpress", "sqli", "xxe", "ftp", "passpie", "password-cracking"
+  ],
+  "articleBody": " TL;DR - A WordPress site vulnerable to CVE-2022-0739 (a BookingPress SQL injection) dumps the manager and admin hashes. Cracking manager gives partylikearockstar and a wp-admin login. From there, CVE-2021-29447 (a WordPress media XXE) lets me read files off the box, including wp-config.php, which has the DB and FTP creds inside. On the FTP share there’s a send_email.php with jnelson’s password in plaintext, and that same password works over SSH (user.txt). For root, a hidden .passpie keyring holds GPG keys, so I crack the passphrase with John, unlock passpie, and export the vault to get the root password (root.txt).\nRecon Like always, I started with a full nmap scan:\nnmap -sV -sC -p- 10.129.80.192 -oA nmap/metatwo Three ports open. I started with the FTP one on 21 and tried anonymous access, but no luck, so I moved on to port 80.\nIn the browser it looked like a simple WordPress site, so I ran wpscan to see if I could catch something. It told me the install was vulnerable to CVE-2022-0739, a SQL injection in the BookingPress plugin, so I grabbed a PoC and ran it against it.\nSweet, I got two hashes, one for manager and one for admin. I tried to crack both offline but only manager cracked.\nSo now I had creds, manager:partylikearockstar. Off to the wp-admin page to log in, and I was in.\nFile read via XXE (CVE-2021-29447) Inside the manager account I saw it didn’t have admin rights. But I already knew the WordPress version from the wpscan earlier (5.6.2), so I went looking for CVEs on that version and found CVE-2021-29447, an XXE in the media library that lets you read files off the machine. I found a PoC online and tried it out, starting with /etc/passwd.\nAnd it worked. Now that I could read files from the server, I wanted something useful, maybe the WordPress php config. After some trial and error guessing the path, I found wp-config.php at /var/www/metapress.htb/blog/wp-config.php.\nInside were MySQL creds for blog:635Aq@TdqrCwXFUZ and FTP creds for metapress.htb:9NYS_ii@FyL_p5M2NvJ (on ftp.metapress.htb). FTP was open and I had valid creds now, so I figured that was the next step.\nFTP and SSH as jnelson And we’re in. After digging around the FTP share for a bit, I found a file called send_email.php with some creds sitting right there in plaintext.\nThat gave me jnelson:Cb4_JmWM8zUZWMu@Ys, so I tried logging in over SSH.\nAnd we’re in as jnelson.\nGot the user flag, 5acd8a600fc1d76f7170266769266066.\nPrivilege escalation (passpie) Next was getting root. The first thing I usually do is sudo -l for a quick win, but no luck this time. So I kept digging, and an ls -la turned up a hidden file.\nA .passpie directory, which isn’t something you see every day, so I looked into what it was. Turns out passpie is a password manager for the CLI. Inside there was a hidden .keys folder where it keeps its keys, and there were two keys in there.\nI passed those to john and cracked them.\nThat got me blink182, the passpie master password. With it I used passpie to export the stored passwords.\nAnd there it was, the root password, root:p7qfAZt4_A1xo_0x. So let’s log in as root.\nAnd we’re in as root. Got the flag, 083c84b7976c26f1f01b55b9327b9060.\nKill chain summary Phase Vector Result Recon nmap: FTP / SSH / WordPress on 80 attack surface Foothold BookingPress SQLi (CVE-2022-0739) manager:partylikearockstar, wp-admin File read WordPress media XXE (CVE-2021-29447) wp-config.php, DB + FTP creds Lateral FTP send_email.php plaintext creds jnelson over SSH (user.txt) Root crack passpie GPG keyring, export vault root:p7qfAZt4_A1xo_0x (root.txt) ",
+  "wordCount" : "594",
+  "inLanguage": "en",
+  "image": "https://ctf-hallllow.blog/posts/metatwo/featured.png","datePublished": "2026-10-28T00:00:00Z",
+  "dateModified": "2026-10-28T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "hallllow"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ctf-hallllow.blog/posts/metatwo/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "hallllow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ctf-hallllow.blog/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body class="hw-on" id="top">
     <div class="hw-wall" aria-hidden="true"></div>
@@ -209,19 +284,19 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/wordpress/">Wordpress</a></li>
-      <li><a href="http://localhost:1313/tags/sqli/">Sqli</a></li>
-      <li><a href="http://localhost:1313/tags/xxe/">Xxe</a></li>
-      <li><a href="http://localhost:1313/tags/ftp/">Ftp</a></li>
-      <li><a href="http://localhost:1313/tags/passpie/">Passpie</a></li>
-      <li><a href="http://localhost:1313/tags/password-cracking/">Password-Cracking</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/wordpress/">Wordpress</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/sqli/">Sqli</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/xxe/">Xxe</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/ftp/">Ftp</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/passpie/">Passpie</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/password-cracking/">Password-Cracking</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/ghost/">
+  <a class="prev" href="https://ctf-hallllow.blog/posts/ghost/">
     <span class="title">« Prev</span>
     <span>HTB - Ghost</span>
   </a>
-  <a class="next" href="http://localhost:1313/posts/authority/">
+  <a class="next" href="https://ctf-hallllow.blog/posts/authority/">
     <span class="title">Next »</span>
     <span>HTB - Authority</span>
   </a>
@@ -236,33 +311,34 @@
     <section class="rail-sec">
       <h2 class="rail-h">most_read</h2>
       <ul class="rail-reads">
+          <li><a href="/posts/pirate/">Pirate</a></li>
+          <li><a href="/posts/blackfield/">Blackfield</a></li>
+          <li><a href="/posts/jerry/">Jerry</a></li>
           <li><a href="/posts/vulncicada/">VulnCicada</a></li>
-          <li><a href="/posts/reddish/">Reddish</a></li>
-          <li><a href="/posts/manager/">Manager</a></li>
-          <li><a href="/posts/driver/">Driver</a></li>
       </ul>
     </section>
     <section class="rail-sec">
       <h2 class="rail-h">#tags</h2>
       <div class="rail-tags">
           <a href="/tags/active-directory/">Active-Directory</a>
+          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/adcs/">Adcs</a>
           <a href="/tags/dcsync/">Dcsync</a>
-          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/kerberoasting/">Kerberoasting</a>
-          <a href="/tags/bloodhound/">Bloodhound</a>
-          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/gmsa/">Gmsa</a>
+          <a href="/tags/asrep-roasting/">Asrep-Roasting</a>
+          <a href="/tags/bloodhound/">Bloodhound</a>
+          <a href="/tags/constrained-delegation/">Constrained-Delegation</a>
+          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/golden-ticket/">Golden-Ticket</a>
           <a href="/tags/mssql/">Mssql</a>
-          <a href="/tags/nfs/">Nfs</a>
-          <a href="/tags/password-spraying/">Password-Spraying</a>
       </div>
     </section>
 
     <section class="rail-sec">
       <h2 class="rail-h">timeline</h2>
       <ul class="rail-time">
+          <li><span class="mo">12/2026</span><span class="ct">3 posts</span></li>
           <li><span class="mo">11/2026</span><span class="ct">8 posts</span></li>
           <li><span class="mo">10/2026</span><span class="ct">12 posts</span></li>
           <li><span class="mo">09/2026</span><span class="ct">1 post</span></li>
@@ -277,7 +353,7 @@
 
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+        <span>&copy; 2026 <a href="https://ctf-hallllow.blog/">hallllow</a></span> · 
 
     
     

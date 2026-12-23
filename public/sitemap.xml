@@ -2,324 +2,363 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/tags/adcs/</loc>
+    <loc>https://ctf-hallllow.blog/tags/active-directory/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/categories/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/constrained-delegation/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/gmsa/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/categories/hackthebox/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/posts/pirate/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/hyper-v/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/ntlm-relay/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/posts/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/rbcd/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/writespn/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/acl-abuse/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/asrep-roasting/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/default-credentials/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/posts/blackfield/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/posts/jerry/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/jsp-webshell/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/lsass-dump/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/ntds/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/rce/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/sebackupprivilege/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/tomcat/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/war-deploy/</loc>
+    <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ctf-hallllow.blog/tags/adcs/</loc>
     <lastmod>2026-11-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/bloodhound/</loc>
+    <loc>https://ctf-hallllow.blog/tags/bloodhound/</loc>
     <lastmod>2026-11-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/</loc>
+    <loc>https://ctf-hallllow.blog/tags/dcsync/</loc>
     <lastmod>2026-11-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/dcsync/</loc>
+    <loc>https://ctf-hallllow.blog/tags/esc8/</loc>
     <lastmod>2026-11-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/esc8/</loc>
+    <loc>https://ctf-hallllow.blog/posts/vulncicada/</loc>
     <lastmod>2026-11-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/hackthebox/</loc>
+    <loc>https://ctf-hallllow.blog/tags/kerberos/</loc>
     <lastmod>2026-11-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/</loc>
+    <loc>https://ctf-hallllow.blog/tags/krbrelayx/</loc>
     <lastmod>2026-11-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/vulncicada/</loc>
+    <loc>https://ctf-hallllow.blog/tags/nfs/</loc>
     <lastmod>2026-11-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/kerberos/</loc>
+    <loc>https://ctf-hallllow.blog/tags/pass-the-hash/</loc>
     <lastmod>2026-11-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/krbrelayx/</loc>
+    <loc>https://ctf-hallllow.blog/tags/petitpotam/</loc>
     <lastmod>2026-11-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/nfs/</loc>
-    <lastmod>2026-11-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/pass-the-hash/</loc>
-    <lastmod>2026-11-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/petitpotam/</loc>
-    <lastmod>2026-11-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/posts/</loc>
-    <lastmod>2026-11-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/</loc>
-    <lastmod>2026-11-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/crontab/</loc>
+    <loc>https://ctf-hallllow.blog/tags/crontab/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/docker/</loc>
+    <loc>https://ctf-hallllow.blog/tags/docker/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/docker-escape/</loc>
+    <loc>https://ctf-hallllow.blog/tags/docker-escape/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/reddish/</loc>
+    <loc>https://ctf-hallllow.blog/posts/reddish/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/ligolo/</loc>
+    <loc>https://ctf-hallllow.blog/tags/ligolo/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/node-red/</loc>
+    <loc>https://ctf-hallllow.blog/tags/node-red/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/pivoting/</loc>
+    <loc>https://ctf-hallllow.blog/tags/pivoting/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/redis/</loc>
+    <loc>https://ctf-hallllow.blog/tags/redis/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/rsync/</loc>
+    <loc>https://ctf-hallllow.blog/tags/rsync/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/acl-abuse/</loc>
+    <loc>https://ctf-hallllow.blog/tags/esc7/</loc>
     <lastmod>2026-11-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/active-directory/</loc>
+    <loc>https://ctf-hallllow.blog/posts/manager/</loc>
     <lastmod>2026-11-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/esc7/</loc>
+    <loc>https://ctf-hallllow.blog/tags/mssql/</loc>
     <lastmod>2026-11-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/manager/</loc>
+    <loc>https://ctf-hallllow.blog/tags/password-spraying/</loc>
     <lastmod>2026-11-20T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/mssql/</loc>
-    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/password-spraying/</loc>
-    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/posts/driver/</loc>
+    <loc>https://ctf-hallllow.blog/posts/driver/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/metasploit/</loc>
+    <loc>https://ctf-hallllow.blog/tags/metasploit/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/netntlm/</loc>
+    <loc>https://ctf-hallllow.blog/tags/netntlm/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/responder/</loc>
+    <loc>https://ctf-hallllow.blog/tags/responder/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/ricoh-driver/</loc>
+    <loc>https://ctf-hallllow.blog/tags/ricoh-driver/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/scf/</loc>
+    <loc>https://ctf-hallllow.blog/tags/scf/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/smb/</loc>
+    <loc>https://ctf-hallllow.blog/tags/smb/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/constrained-delegation/</loc>
+    <loc>https://ctf-hallllow.blog/posts/redelegate/</loc>
     <lastmod>2026-11-14T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/redelegate/</loc>
+    <loc>https://ctf-hallllow.blog/tags/keepass/</loc>
     <lastmod>2026-11-14T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/keepass/</loc>
-    <lastmod>2026-11-14T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/ad-recycle-bin/</loc>
+    <loc>https://ctf-hallllow.blog/tags/ad-recycle-bin/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/api/</loc>
+    <loc>https://ctf-hallllow.blog/tags/api/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/dpapi/</loc>
+    <loc>https://ctf-hallllow.blog/tags/dpapi/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/eval-injection/</loc>
+    <loc>https://ctf-hallllow.blog/tags/eval-injection/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/gogs/</loc>
+    <loc>https://ctf-hallllow.blog/tags/gogs/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/hashicorp-vault/</loc>
+    <loc>https://ctf-hallllow.blog/tags/hashicorp-vault/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/craft/</loc>
+    <loc>https://ctf-hallllow.blog/posts/craft/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/voleur/</loc>
+    <loc>https://ctf-hallllow.blog/posts/voleur/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/kerberoasting/</loc>
+    <loc>https://ctf-hallllow.blog/tags/kerberoasting/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/mysql/</loc>
+    <loc>https://ctf-hallllow.blog/tags/mysql/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/ntds/</loc>
+    <loc>https://ctf-hallllow.blog/tags/ssh/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/ssh/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/writespn/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/adfs/</loc>
+    <loc>https://ctf-hallllow.blog/tags/adfs/</loc>
     <lastmod>2026-11-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/command-injection/</loc>
+    <loc>https://ctf-hallllow.blog/tags/command-injection/</loc>
     <lastmod>2026-11-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/golden-saml/</loc>
+    <loc>https://ctf-hallllow.blog/tags/golden-saml/</loc>
     <lastmod>2026-11-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/golden-ticket/</loc>
+    <loc>https://ctf-hallllow.blog/tags/golden-ticket/</loc>
     <lastmod>2026-11-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/ghost/</loc>
+    <loc>https://ctf-hallllow.blog/posts/ghost/</loc>
     <lastmod>2026-11-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/ldap-injection/</loc>
+    <loc>https://ctf-hallllow.blog/tags/ldap-injection/</loc>
     <lastmod>2026-11-03T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/ftp/</loc>
+    <loc>https://ctf-hallllow.blog/tags/ftp/</loc>
     <lastmod>2026-10-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/metatwo/</loc>
+    <loc>https://ctf-hallllow.blog/posts/metatwo/</loc>
     <lastmod>2026-10-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/passpie/</loc>
+    <loc>https://ctf-hallllow.blog/tags/passpie/</loc>
     <lastmod>2026-10-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/password-cracking/</loc>
+    <loc>https://ctf-hallllow.blog/tags/password-cracking/</loc>
     <lastmod>2026-10-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/sqli/</loc>
+    <loc>https://ctf-hallllow.blog/tags/sqli/</loc>
     <lastmod>2026-10-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/wordpress/</loc>
+    <loc>https://ctf-hallllow.blog/tags/wordpress/</loc>
     <lastmod>2026-10-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/xxe/</loc>
+    <loc>https://ctf-hallllow.blog/tags/xxe/</loc>
     <lastmod>2026-10-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/ansible-vault/</loc>
+    <loc>https://ctf-hallllow.blog/tags/ansible-vault/</loc>
     <lastmod>2026-10-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/esc1/</loc>
+    <loc>https://ctf-hallllow.blog/tags/esc1/</loc>
     <lastmod>2026-10-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/authority/</loc>
+    <loc>https://ctf-hallllow.blog/posts/authority/</loc>
     <lastmod>2026-10-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/ldap/</loc>
+    <loc>https://ctf-hallllow.blog/tags/ldap/</loc>
     <lastmod>2026-10-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/dns-hijack/</loc>
+    <loc>https://ctf-hallllow.blog/tags/dns-hijack/</loc>
     <lastmod>2026-10-24T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/gmsa/</loc>
+    <loc>https://ctf-hallllow.blog/tags/gpo-abuse/</loc>
     <lastmod>2026-10-24T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/gpo-abuse/</loc>
+    <loc>https://ctf-hallllow.blog/categories/hack.lu/</loc>
     <lastmod>2026-10-24T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/hack.lu/</loc>
+    <loc>https://ctf-hallllow.blog/posts/ma/</loc>
     <lastmod>2026-10-24T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/ma/</loc>
+    <loc>https://ctf-hallllow.blog/posts/technical-debt/</loc>
     <lastmod>2026-10-24T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/technical-debt/</loc>
+    <loc>https://ctf-hallllow.blog/tags/sid-history/</loc>
     <lastmod>2026-10-24T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/sid-history/</loc>
+    <loc>https://ctf-hallllow.blog/tags/wsus/</loc>
     <lastmod>2026-10-24T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/wsus/</loc>
-    <lastmod>2026-10-24T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/hashcat-rules/</loc>
+    <loc>https://ctf-hallllow.blog/tags/hashcat-rules/</loc>
     <lastmod>2026-10-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/delivery/</loc>
+    <loc>https://ctf-hallllow.blog/posts/delivery/</loc>
     <lastmod>2026-10-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/remote/</loc>
+    <loc>https://ctf-hallllow.blog/posts/remote/</loc>
     <lastmod>2026-10-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/mattermost/</loc>
+    <loc>https://ctf-hallllow.blog/tags/mattermost/</loc>
     <lastmod>2026-10-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/osticket/</loc>
+    <loc>https://ctf-hallllow.blog/tags/osticket/</loc>
     <lastmod>2026-10-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/printspoofer/</loc>
+    <loc>https://ctf-hallllow.blog/tags/printspoofer/</loc>
     <lastmod>2026-10-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/umbraco/</loc>
+    <loc>https://ctf-hallllow.blog/tags/umbraco/</loc>
     <lastmod>2026-10-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/file-upload/</loc>
+    <loc>https://ctf-hallllow.blog/tags/file-upload/</loc>
     <lastmod>2026-10-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/gpp-password/</loc>
+    <loc>https://ctf-hallllow.blog/tags/gpp-password/</loc>
     <lastmod>2026-10-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/gtfobins/</loc>
+    <loc>https://ctf-hallllow.blog/tags/gtfobins/</loc>
     <lastmod>2026-10-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/active/</loc>
+    <loc>https://ctf-hallllow.blog/posts/active/</loc>
     <lastmod>2026-10-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/administrator/</loc>
+    <loc>https://ctf-hallllow.blog/posts/administrator/</loc>
     <lastmod>2026-10-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/soccer/</loc>
+    <loc>https://ctf-hallllow.blog/posts/soccer/</loc>
     <lastmod>2026-10-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/websocket-sqli/</loc>
+    <loc>https://ctf-hallllow.blog/tags/websocket-sqli/</loc>
     <lastmod>2026-10-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/asrep-roasting/</loc>
+    <loc>https://ctf-hallllow.blog/posts/forest/</loc>
     <lastmod>2026-10-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/forest/</loc>
+    <loc>https://ctf-hallllow.blog/posts/media/</loc>
     <lastmod>2026-10-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/media/</loc>
+    <loc>https://ctf-hallllow.blog/tags/llmnr-poisoning/</loc>
     <lastmod>2026-10-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/llmnr-poisoning/</loc>
+    <loc>https://ctf-hallllow.blog/tags/symlink/</loc>
     <lastmod>2026-10-08T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/symlink/</loc>
-    <lastmod>2026-10-08T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/posts/tombwatcher/</loc>
+    <loc>https://ctf-hallllow.blog/posts/tombwatcher/</loc>
     <lastmod>2026-10-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/postman/</loc>
+    <loc>https://ctf-hallllow.blog/posts/postman/</loc>
     <lastmod>2026-09-29T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/webmin/</loc>
+    <loc>https://ctf-hallllow.blog/tags/webmin/</loc>
     <lastmod>2026-09-29T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/cve/</loc>
+    <loc>https://ctf-hallllow.blog/categories/cve/</loc>
     <lastmod>2026-07-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/research/cve-2026-14236/</loc>
+    <loc>https://ctf-hallllow.blog/research/cve-2026-14236/</loc>
     <lastmod>2026-07-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/research/</loc>
+    <loc>https://ctf-hallllow.blog/research/</loc>
     <lastmod>2026-07-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/open-redirect/</loc>
+    <loc>https://ctf-hallllow.blog/tags/open-redirect/</loc>
     <lastmod>2026-07-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/archive/</loc>
+    <loc>https://ctf-hallllow.blog/archive/</loc>
   </url><url>
-    <loc>http://localhost:1313/arsenal/</loc>
+    <loc>https://ctf-hallllow.blog/arsenal/</loc>
   </url><url>
-    <loc>http://localhost:1313/search/</loc>
+    <loc>https://ctf-hallllow.blog/search/</loc>
   </url><url>
-    <loc>http://localhost:1313/whoami/</loc>
+    <loc>https://ctf-hallllow.blog/whoami/</loc>
   </url>
 </urlset>

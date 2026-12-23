@@ -2,22 +2,22 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Gpp-Password on hallllow</title>
-    <link>http://localhost:1313/tags/gpp-password/</link>
+    <link>https://ctf-hallllow.blog/tags/gpp-password/</link>
     <description>Recent content in Gpp-Password on hallllow</description>
     <image>
       <title>hallllow</title>
-      <url>http://localhost:1313/images/wallpaper.jpg</url>
-      <link>http://localhost:1313/images/wallpaper.jpg</link>
+      <url>https://ctf-hallllow.blog/images/wallpaper.jpg</url>
+      <link>https://ctf-hallllow.blog/images/wallpaper.jpg</link>
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Tue, 13 Oct 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/gpp-password/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://ctf-hallllow.blog/tags/gpp-password/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>HTB - Active</title>
-      <link>http://localhost:1313/posts/active/</link>
+      <link>https://ctf-hallllow.blog/posts/active/</link>
       <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/active/</guid>
+      <guid>https://ctf-hallllow.blog/posts/active/</guid>
       <description>HTB Active (Easy). Anonymous SMB access to a Replication share leaks a GPP-encrypted password for svc_tgs, decrypted to reach the Users share and user.txt, then Kerberoasting the SPN-enabled Administrator account cracks to full domain compromise.</description>
     </item>
   </channel>

@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="dark">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>HTB - TombWatcher | hallllow</title>
 <meta name="keywords" content="active-directory, kerberoasting, gmsa, adcs">
 <meta name="description" content="HTB TombWatcher (Medium). Assumed-breach AD box: an ACL chain through BloodHound (targeted Kerberoasting, ReadGMSAPassword, ForceChangePassword, WriteOwner) leads to a WinRM shell as john, then restoring a deleted cert_admin account from the AD Recycle Bin and abusing ESC15 (CVE-2024-49019) for Administrator.">
 <meta name="author" content="hallllow">
-<link rel="canonical" href="http://localhost:1313/posts/tombwatcher/">
+<link rel="canonical" href="https://ctf-hallllow.blog/posts/tombwatcher/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://ctf-hallllow.blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://ctf-hallllow.blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://ctf-hallllow.blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://ctf-hallllow.blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://ctf-hallllow.blog/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/tombwatcher/">
+<link rel="alternate" hreflang="en" href="https://ctf-hallllow.blog/posts/tombwatcher/">
 <noscript>
     <style>
         #theme-toggle,
@@ -36,7 +36,80 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:url" content="https://ctf-hallllow.blog/posts/tombwatcher/">
+  <meta property="og:site_name" content="hallllow">
+  <meta property="og:title" content="HTB - TombWatcher">
+  <meta property="og:description" content="HTB TombWatcher (Medium). Assumed-breach AD box: an ACL chain through BloodHound (targeted Kerberoasting, ReadGMSAPassword, ForceChangePassword, WriteOwner) leads to a WinRM shell as john, then restoring a deleted cert_admin account from the AD Recycle Bin and abusing ESC15 (CVE-2024-49019) for Administrator.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-10-07T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-07T00:00:00+00:00">
+    <meta property="article:tag" content="Active-Directory">
+    <meta property="article:tag" content="Kerberoasting">
+    <meta property="article:tag" content="Gmsa">
+    <meta property="article:tag" content="Adcs">
+      <meta property="og:image" content="https://ctf-hallllow.blog/posts/tombwatcher/featured.png">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ctf-hallllow.blog/posts/tombwatcher/featured.png">
+  <meta name="twitter:title" content="HTB - TombWatcher">
+  <meta name="twitter:description" content="HTB TombWatcher (Medium). Assumed-breach AD box: an ACL chain through BloodHound (targeted Kerberoasting, ReadGMSAPassword, ForceChangePassword, WriteOwner) leads to a WinRM shell as john, then restoring a deleted cert_admin account from the AD Recycle Bin and abusing ESC15 (CVE-2024-49019) for Administrator.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Raids",
+      "item": "https://ctf-hallllow.blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "HTB - TombWatcher",
+      "item": "https://ctf-hallllow.blog/posts/tombwatcher/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HTB - TombWatcher",
+  "name": "HTB - TombWatcher",
+  "description": "HTB TombWatcher (Medium). Assumed-breach AD box: an ACL chain through BloodHound (targeted Kerberoasting, ReadGMSAPassword, ForceChangePassword, WriteOwner) leads to a WinRM shell as john, then restoring a deleted cert_admin account from the AD Recycle Bin and abusing ESC15 (CVE-2024-49019) for Administrator.",
+  "keywords": [
+    "active-directory", "kerberoasting", "gmsa", "adcs"
+  ],
+  "articleBody": " TL;DR - An assumed-breach Active Directory box. Starting from henry, I chain ACLs through BloodHound: a targeted Kerberoast on alfred, abusing AddSelf + ReadGMSAPassword to read the ansible_dev$ gMSA password, then a trail of ForceChangePassword and WriteOwner abuses to pivot sam → john and land a WinRM shell. For root, john controls an OU holding a deleted cert_admin account, so I restore it from the AD Recycle Bin, reset its password, and abuse an ESC15 (CVE-2024-49019) vulnerable certificate template to impersonate the Administrator.\nRecon Starting with a full nmap scan. Quick note: this is an assumed-breach box, so it hands us the credentials of a compromised user, henry / H3nry_987TGV!.\nnmap -sV -sC -p- -oA nmap/tombwatcher 10.129.66.71 There are a lot of ports open, and the key takeaway is that the target is a domain controller, DC01.tombwatcher.htb, so I added it to my /etc/hosts.\nSince we already have valid credentials, I used netexec to see what henry can reach.\nThe creds are valid over SMB, so next I enumerated the shares.\nWith --shares we can see he only has read access to the default shares. I took a look anyway, but it was a dead end. HTTP gave me nothing either, so I moved on to BloodHound to map the domain.\nBloodHound collected the data, so the next step is to ingest it into the GUI and look for a path.\nHenry → Alfred (targeted Kerberoasting) With the data loaded, I saw that henry has WriteSPN over alfred.\nKerberoasting only works against accounts that have a Service Principal Name (SPN). WriteSPN lets us write an SPN onto an account that never had one, turning any user into a roastable target. Once the SPN exists, any domain user can request a service ticket (TGS) for it, and that ticket is encrypted with the target’s NTLM hash, so we can crack it offline.\nI used bloodyAD to assign a fake SPN to alfred:\nbloodyAD -u 'henry' -p 'H3nry_987TGV!' -d 'tombwatcher.htb' --host '10.129.66.71' \\ set object 'CN=Alfred,CN=Users,DC=tombwatcher,DC=htb' servicePrincipalName -v 'fake/spnservice' When I went to request the ticket, Kerberos complained my clock was out of sync with the DC, the classic KRB_AP_ERR_SKEW.\nFixed it by syncing to the DC’s clock:\nsudo timedatectl set-ntp false sudo ntpdate 10.129.66.71 Then I roasted alfred:\nGetUserSPNs.py -dc-ip 10.129.66.71 tombwatcher.htb/henry -request-user alfred -outputfile alfred_tgs And got the ticket.\nCracked it with hashcat:\nalfred : basketball Alfred → ansible_dev$ (ReadGMSAPassword) Nothing interesting as alfred directly, so back to BloodHound. alfred has AddSelf over the INFRASTRUCTURE group, and that group has ReadGMSAPassword over the ANSIBLE_DEV$ account.\nA gMSA (group Managed Service Account) is an account whose password Active Directory generates and rotates automatically every 30 days. Principals granted ReadGMSAPassword can read the current managed password blob (msDS-ManagedPassword) straight from LDAP, no cracking needed. So if we can get into the INFRASTRUCTURE group, we can read the ansible_dev$ password.\nFirst, add alfred to the group (abusing AddSelf):\nbloodyAD --host \"10.129.66.71\" -d \"tombwatcher.htb\" -u \"alfred\" -p \"basketball\" \\ add groupMember \"INFRASTRUCTURE\" \"alfred\" Now read the gMSA password:\nbloodyAD --host \"10.129.66.71\" -d \"tombwatcher\" -u \"alfred\" -p \"basketball\" \\ get object ANSIBLE_DEV$ --attr msDS-ManagedPassword This gives the NTLM hash 3eca34dd13a85db79c03178b7b149621 for ansible_dev$. Cracking it is pointless (the password is ~240 bytes of random binary), so this is a pass-the-hash situation.\nansible_dev$ → sam (ForceChangePassword) Pass-the-hash worked. Back to BloodHound: ansible_dev$ has ForceChangePassword over sam. This right lets us set a new password for the target without knowing the old one.\nbloodyAD --host \"10.129.66.71\" -d \"tombwatcher.htb\" -u 'ansible_dev$' -p ':3eca34dd13a85db79c03178b7b149621' \\ set password \"sam\" \"password123\" Credentials confirmed valid.\nsam → john (WriteOwner → GenericAll) sam has WriteOwner over john. Owning an object means we can rewrite its DACL, so the chain is: make ourselves the owner, grant ourselves GenericAll, then use that to reset the password. Three steps, each unlocking the next.\nMake sam the owner of john:\nbloodyAD --host \"10.129.66.71\" -d \"tombwatcher\" -u 'sam' -p \"password123\" set owner 'john' 'sam' Grant sam GenericAll over john:\nbloodyAD --host \"10.129.66.71\" -d \"tombwatcher\" -u 'sam' -p \"password123\" add genericAll 'john' 'sam' Reset john’s password:\nbloodyAD --host \"10.129.66.71\" -d \"tombwatcher.htb\" -u 'sam' -p \"password123\" set password 'john' 'password123' john is in the Remote Management Users group, so he can WinRM in.\nFoothold evil-winrm -u john -p password123 -i 10.129.66.71 And user.txt is on the Desktop.\nPrivilege Escalation - AD Recycle Bin → ESC15 This is the part that ties the whole box together, so let me walk it slowly. The goal is to abuse ADCS, but the account that can actually exploit the vulnerable template doesn’t exist anymore, it’s been deleted. So the real chain is: restore a deleted account, take control of it, then use it to attack ADCS.\nRunning certipy find as john already hints that there’s a certificate template worth looking at.\nThen I checked whether the AD Recycle Bin is enabled, which decides whether deleted objects are recoverable:\nGet-ADOptionalFeature 'Recycle Bin Feature' When the AD Recycle Bin is enabled, deleted objects aren’t purged, they’re kept as tombstoned objects (fitting, given the box name) with all their attributes intact, and can be restored. If an interesting principal was deleted, and we have write rights over where it lived, we can bring it back and take it over.\nEnumerating deleted objects, a user called cert_admin shows up, and it appears three times (it was created and deleted a few times). The one we want is the most recent, with RID 1111.\nGet-ADObject -Filter 'isDeleted -eq $true -and Name -like \"*cert_admin*\"' -IncludeDeletedObjects -Properties * As john we have GenericAll over the ADCS OU, and that OU is the lastKnownParent of the deleted cert_admin. That control over the container is what lets us resurrect the object back into it. Since multiple deleted copies exist, we grab the ObjectGUID of the specific instance with RID 1111 so we restore the right one.\nRestore-ADObject -Identity ",
+  "wordCount" : "1624",
+  "inLanguage": "en",
+  "image": "https://ctf-hallllow.blog/posts/tombwatcher/featured.png","datePublished": "2026-10-07T00:00:00Z",
+  "dateModified": "2026-10-07T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "hallllow"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ctf-hallllow.blog/posts/tombwatcher/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "hallllow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ctf-hallllow.blog/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body class="hw-on" id="top">
     <div class="hw-wall" aria-hidden="true"></div>
@@ -335,17 +408,17 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/active-directory/">Active-Directory</a></li>
-      <li><a href="http://localhost:1313/tags/kerberoasting/">Kerberoasting</a></li>
-      <li><a href="http://localhost:1313/tags/gmsa/">Gmsa</a></li>
-      <li><a href="http://localhost:1313/tags/adcs/">Adcs</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/active-directory/">Active-Directory</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/kerberoasting/">Kerberoasting</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/gmsa/">Gmsa</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/adcs/">Adcs</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/media/">
+  <a class="prev" href="https://ctf-hallllow.blog/posts/media/">
     <span class="title">« Prev</span>
     <span>HTB - Media</span>
   </a>
-  <a class="next" href="http://localhost:1313/posts/postman/">
+  <a class="next" href="https://ctf-hallllow.blog/posts/postman/">
     <span class="title">Next »</span>
     <span>HTB - Postman</span>
   </a>
@@ -360,33 +433,34 @@
     <section class="rail-sec">
       <h2 class="rail-h">most_read</h2>
       <ul class="rail-reads">
+          <li><a href="/posts/pirate/">Pirate</a></li>
+          <li><a href="/posts/blackfield/">Blackfield</a></li>
+          <li><a href="/posts/jerry/">Jerry</a></li>
           <li><a href="/posts/vulncicada/">VulnCicada</a></li>
-          <li><a href="/posts/reddish/">Reddish</a></li>
-          <li><a href="/posts/manager/">Manager</a></li>
-          <li><a href="/posts/driver/">Driver</a></li>
       </ul>
     </section>
     <section class="rail-sec">
       <h2 class="rail-h">#tags</h2>
       <div class="rail-tags">
           <a href="/tags/active-directory/">Active-Directory</a>
+          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/adcs/">Adcs</a>
           <a href="/tags/dcsync/">Dcsync</a>
-          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/kerberoasting/">Kerberoasting</a>
-          <a href="/tags/bloodhound/">Bloodhound</a>
-          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/gmsa/">Gmsa</a>
+          <a href="/tags/asrep-roasting/">Asrep-Roasting</a>
+          <a href="/tags/bloodhound/">Bloodhound</a>
+          <a href="/tags/constrained-delegation/">Constrained-Delegation</a>
+          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/golden-ticket/">Golden-Ticket</a>
           <a href="/tags/mssql/">Mssql</a>
-          <a href="/tags/nfs/">Nfs</a>
-          <a href="/tags/password-spraying/">Password-Spraying</a>
       </div>
     </section>
 
     <section class="rail-sec">
       <h2 class="rail-h">timeline</h2>
       <ul class="rail-time">
+          <li><span class="mo">12/2026</span><span class="ct">3 posts</span></li>
           <li><span class="mo">11/2026</span><span class="ct">8 posts</span></li>
           <li><span class="mo">10/2026</span><span class="ct">12 posts</span></li>
           <li><span class="mo">09/2026</span><span class="ct">1 post</span></li>
@@ -401,7 +475,7 @@
 
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+        <span>&copy; 2026 <a href="https://ctf-hallllow.blog/">hallllow</a></span> · 
 
     
     

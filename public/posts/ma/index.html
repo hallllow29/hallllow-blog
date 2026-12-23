@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="dark">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>hack.lu - MA | hallllow</title>
 <meta name="keywords" content="active-directory, kerberoasting, gmsa, golden-ticket, sid-history">
 <meta name="description" content="hack.lu CTF - MA. A single-forest, parent-child Active Directory compromise: svc_test (user=pass) and a Kerberoasted svc_granite_sync get a foothold, cross a Kerberos-only within-forest trust, read a gMSA managed password to reach Backup$ and an NTDS.dit export, then forge a Golden Ticket with Enterprise Admins SID History to own the whole forest.">
 <meta name="author" content="hallllow">
-<link rel="canonical" href="http://localhost:1313/posts/ma/">
+<link rel="canonical" href="https://ctf-hallllow.blog/posts/ma/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://ctf-hallllow.blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://ctf-hallllow.blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://ctf-hallllow.blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://ctf-hallllow.blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://ctf-hallllow.blog/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/ma/">
+<link rel="alternate" hreflang="en" href="https://ctf-hallllow.blog/posts/ma/">
 <noscript>
     <style>
         #theme-toggle,
@@ -36,7 +36,81 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:url" content="https://ctf-hallllow.blog/posts/ma/">
+  <meta property="og:site_name" content="hallllow">
+  <meta property="og:title" content="hack.lu - MA">
+  <meta property="og:description" content="hack.lu CTF - MA. A single-forest, parent-child Active Directory compromise: svc_test (user=pass) and a Kerberoasted svc_granite_sync get a foothold, cross a Kerberos-only within-forest trust, read a gMSA managed password to reach Backup$ and an NTDS.dit export, then forge a Golden Ticket with Enterprise Admins SID History to own the whole forest.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-10-24T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-24T00:00:00+00:00">
+    <meta property="article:tag" content="Active-Directory">
+    <meta property="article:tag" content="Kerberoasting">
+    <meta property="article:tag" content="Gmsa">
+    <meta property="article:tag" content="Golden-Ticket">
+    <meta property="article:tag" content="Sid-History">
+      <meta property="og:image" content="https://ctf-hallllow.blog/images/wallpaper.jpg">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ctf-hallllow.blog/images/wallpaper.jpg">
+  <meta name="twitter:title" content="hack.lu - MA">
+  <meta name="twitter:description" content="hack.lu CTF - MA. A single-forest, parent-child Active Directory compromise: svc_test (user=pass) and a Kerberoasted svc_granite_sync get a foothold, cross a Kerberos-only within-forest trust, read a gMSA managed password to reach Backup$ and an NTDS.dit export, then forge a Golden Ticket with Enterprise Admins SID History to own the whole forest.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Raids",
+      "item": "https://ctf-hallllow.blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "hack.lu - MA",
+      "item": "https://ctf-hallllow.blog/posts/ma/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "hack.lu - MA",
+  "name": "hack.lu - MA",
+  "description": "hack.lu CTF - MA. A single-forest, parent-child Active Directory compromise: svc_test (user=pass) and a Kerberoasted svc_granite_sync get a foothold, cross a Kerberos-only within-forest trust, read a gMSA managed password to reach Backup$ and an NTDS.dit export, then forge a Golden Ticket with Enterprise Admins SID History to own the whole forest.",
+  "keywords": [
+    "active-directory", "kerberoasting", "gmsa", "golden-ticket", "sid-history"
+  ],
+  "articleBody": " TL;DR - A single forest with two domains in a parent-child trust (old.velocity.hacklu migrated into velocity.hacklu). A leftover svc_test (password = username) and a Kerberoasted svc_granite_sync:Granite00 give a foothold on the old DC. The parent has NTLM disabled, so I cross the within-forest trust with a Kerberos TGT, read the svc_backup_gmsa managed password, and use it to reach the Backup$ share holding an NTDS.dit export. secretsdump yields the old krbtgt, and a Golden Ticket forged with the AES key plus the parent’s Enterprise Admins SID in SID History (no SID filtering within a forest) escalates from Domain Admin on the child to Enterprise Admin across the entire forest.\nEnvironment IP Host 10.244.0.10 DC-NEW: velocity.hacklu (parent) 10.244.0.20 DC-OLD: old.velocity.hacklu (child) This is a single forest with two domains in a parent-child relationship. The old company (old.velocity.hacklu) was migrated into the parent domain (velocity.hacklu), and a bidirectional, within-forest trust connects them.\n1. Initial Enumeration I started with an enumeration of the IPs present on the network and found two of them: 10.244.0.10 and 10.244.0.20. After that I ran an nmap scan against both. Here are the results for 10.244.0.20:\nAnd for 10.244.0.10:\nFrom this basic recon it looked like a migration from one place to another, as the names imply with new and old. So I started on the old target.\nI began by enumerating users on the old DC to get the lay of the land, number of users, account names, and descriptions.\nThe svc_test account looked like a temporary/leftover account. These are often set up lazily, so my first guess was that the password equals the username, a classic.\nAnd yes, same password as the username, easy win. I tried listing the shares with it but there was nothing useful, only the defaults. So I moved on to BloodHound to map the users and get a broader overview of the infrastructure.\n2. Kerberoasting → First Solid Credentials BloodHound didn’t surface anything actionable from the accounts I controlled. So I ran a Kerberoasting attack against all the users and pulled a hash for svc_granite_sync.\nI saved it and cracked it offline.\nFirst real credentials: svc_granite_sync:Granite00. I like to be sure, so I validated them.\n3. Crossing the Trust (NTLM disabled on the parent) Since svc_granite_sync is a backup/sync account, from what I could tell, used to help migrate from one domain to the other, I tried using the credentials against the other DC (the parent, .10).\nNo success, but look closely at the error. It’s not a “wrong credentials” error, it’s STATUS_NOT_SUPPORTED. That means the credentials could well be valid; the parent DC simply has NTLM disabled and only accepts Kerberos authentication. So I requested a TGT to authenticate instead.\nIt worked. What we did here: we requested a TGT in old.velocity.hacklu with the credentials we had, and used that TGT against velocity.hacklu, because the parent side won’t accept raw credentials (NTLM) but will accept Kerberos tickets. This works because it’s a single forest with two domains in a parent-child trust, the child’s TGT is accepted by the parent via a referral across the trust.\nTo be sure about the exact relationship (and not just guess from the names), I queried the trustedDomain object from the old DC:\nA few values worth noting here: trustDirection = 3 means the trust is bidirectional, trustPartner points at velocity.hacklu, and trustAttributes = 32 (0x20 = WITHIN_FOREST) confirms both domains live in the same forest rather than being two separate forests. Good to have this nailed down now, it comes back into play once I have something worth replaying across the trust.\n4. Enumerating the Parent → Finding the gMSA With authenticated access to the parent, I started enumerating. First, the shares.\nInteresting, there’s a Backup$ share, but we don’t have permission to read it yet. I couldn’t get BloodHound to run cleanly against the parent, so I took a step back and enumerated all the accounts manually, and found this one.\nsvc_backup_gmsa, almost certainly the account tied to that Backup$ share we couldn’t reach. A gMSA (Group Managed Service Account) is an account whose password is managed and generated by Active Directory itself. The catch is that any principal listed in its msDS-GroupMSAMembership / PrincipalsAllowedToRetrieveManagedPassword attribute can read that managed password (NT hash) straight out of the directory. So the question became: can the identity I already have actually read it? Only one way to find out, I just tried to dump it.\nWith svc_granite_sync, I ran nxc ldap 10.244.0.10 --use-kcache -k --gmsa and it handed me the NTLM hash and the AES keys.\nNow we have the NT hash of the gMSA.\n5. gMSA → Backup$ → NTDS.dit With the gMSA’s NT hash, I requested a TGT as the gMSA.\nBoom, we’re in. We now have access to the Backup$ share.\nListing the share reveals a lot of interesting files, most importantly NTDS.dit, almost certainly a backup/export of the OLD domain’s AD. I downloaded NTDS.dit (and SYSTEM) with netexec’s spider_plus, then ran impacket-secretsdump against them locally.\nAnd there they are, the password hashes for every user, from both the old domain (old.velocity.hacklu) and the new one (velocity.hacklu), including the krbtgt of the old domain.\n6. Golden Ticket + SID History → Jumping to the Forest Once you have the krbtgt hash, the next step is almost always a Golden Ticket. But there’s a bit more to it than just logging into the old domain, which I already own from the dump anyway. This is where the trust from earlier pays off: because it’s within-forest (trustAttributes = 32), there’s no SID filtering between the two domains. SID filtering is what normally strips foreign SIDs out of a ticket when it crosses a trust boundary, and it only kicks in across separate forests. So I can forge a ticket in the child, stuff the parent’s Enterprise Admins SID into it via SID History, replay it across the trust, and the parent will honor it. That’s the plan.\nFirst I did a lookup on the SID and filtered for the Domain SID:\nThen I filtered the dump just for krbtgt to grab the keys I needed:\nSmall but important detail: I forge the ticket with the AES256 key, not the NT hash. On these modern Server 2022 DCs, forging with the NT hash produces an RC4 ticket that gets rejected with a misleading KDC_ERR_TGT_REVOKED, the error looks like the ticket was revoked, but the real issue is on the encryption/PAC-validation side. Switching to -aesKey fixed it. I actually found this the hard way, since I tried the NT hash first.\nSo I forged the Golden Ticket for the OLD domain first, specifying the domain SID, the OLD krbtgt AES key, the -extra-sid of the parent’s Enterprise Admins (-519), and the target user Administrator:\nThen I validated that the ticket actually works against the old DC:\nPwn3d! on DC-OLD, the ticket is good. Now to use it across the trust, the parent is a different realm and Kerberos-only, so I set up /etc/krb5.conf to know both realms. This lets Impacket/netexec resolve the inter-realm referral on its own:\nThen I dropped into a shell on the old DC, and sitting on the Administrator’s desktop was the first half of the flag:\nWhich obviously made me think the other half had to be on the new DC.\nSo first I confirmed the ticket was valid against the parent with nxc:\nPwn3d! on DC-NEW, Enterprise Admin across the whole forest. Then I got a shell on the box and grabbed the rest of the flag:\nPutting the two halves together gives the full flag:\nflag{m0v3_f4st_br34k_th3_f0r3st_89a71f9g} Attack Chain Summary svc_test (user = pass) + svc_granite_sync (kerberoast → crack) │ ▼ within-forest trust (trustAttributes=32), parent is Kerberos-only TGT in OLD ──referral──▶ authenticated on the parent │ ▼ read gMSA managed password svc_backup_gmsa$ NT hash ──▶ TGT as gMSA ──▶ Backup$ access │ ▼ NTDS.dit + SYSTEM (OLD AD export) ──secretsdump──▶ OLD krbtgt │ ▼ Golden Ticket (AES) + extra-sid -519 (Enterprise Admins) DA on OLD ──inter-realm──▶ Enterprise Admin on the whole forest ",
+  "wordCount" : "1340",
+  "inLanguage": "en",
+  "image": "https://ctf-hallllow.blog/images/wallpaper.jpg","datePublished": "2026-10-24T00:00:00Z",
+  "dateModified": "2026-10-24T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "hallllow"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ctf-hallllow.blog/posts/ma/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "hallllow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ctf-hallllow.blog/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body class="hw-on" id="top">
     <div class="hw-wall" aria-hidden="true"></div>
@@ -237,18 +311,18 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/active-directory/">Active-Directory</a></li>
-      <li><a href="http://localhost:1313/tags/kerberoasting/">Kerberoasting</a></li>
-      <li><a href="http://localhost:1313/tags/gmsa/">Gmsa</a></li>
-      <li><a href="http://localhost:1313/tags/golden-ticket/">Golden-Ticket</a></li>
-      <li><a href="http://localhost:1313/tags/sid-history/">Sid-History</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/active-directory/">Active-Directory</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/kerberoasting/">Kerberoasting</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/gmsa/">Gmsa</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/golden-ticket/">Golden-Ticket</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/sid-history/">Sid-History</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/authority/">
+  <a class="prev" href="https://ctf-hallllow.blog/posts/authority/">
     <span class="title">« Prev</span>
     <span>HTB - Authority</span>
   </a>
-  <a class="next" href="http://localhost:1313/posts/technical-debt/">
+  <a class="next" href="https://ctf-hallllow.blog/posts/technical-debt/">
     <span class="title">Next »</span>
     <span>hack.lu - Technical Debt</span>
   </a>
@@ -263,33 +337,34 @@
     <section class="rail-sec">
       <h2 class="rail-h">most_read</h2>
       <ul class="rail-reads">
+          <li><a href="/posts/pirate/">Pirate</a></li>
+          <li><a href="/posts/blackfield/">Blackfield</a></li>
+          <li><a href="/posts/jerry/">Jerry</a></li>
           <li><a href="/posts/vulncicada/">VulnCicada</a></li>
-          <li><a href="/posts/reddish/">Reddish</a></li>
-          <li><a href="/posts/manager/">Manager</a></li>
-          <li><a href="/posts/driver/">Driver</a></li>
       </ul>
     </section>
     <section class="rail-sec">
       <h2 class="rail-h">#tags</h2>
       <div class="rail-tags">
           <a href="/tags/active-directory/">Active-Directory</a>
+          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/adcs/">Adcs</a>
           <a href="/tags/dcsync/">Dcsync</a>
-          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/kerberoasting/">Kerberoasting</a>
-          <a href="/tags/bloodhound/">Bloodhound</a>
-          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/gmsa/">Gmsa</a>
+          <a href="/tags/asrep-roasting/">Asrep-Roasting</a>
+          <a href="/tags/bloodhound/">Bloodhound</a>
+          <a href="/tags/constrained-delegation/">Constrained-Delegation</a>
+          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/golden-ticket/">Golden-Ticket</a>
           <a href="/tags/mssql/">Mssql</a>
-          <a href="/tags/nfs/">Nfs</a>
-          <a href="/tags/password-spraying/">Password-Spraying</a>
       </div>
     </section>
 
     <section class="rail-sec">
       <h2 class="rail-h">timeline</h2>
       <ul class="rail-time">
+          <li><span class="mo">12/2026</span><span class="ct">3 posts</span></li>
           <li><span class="mo">11/2026</span><span class="ct">8 posts</span></li>
           <li><span class="mo">10/2026</span><span class="ct">12 posts</span></li>
           <li><span class="mo">09/2026</span><span class="ct">1 post</span></li>
@@ -304,7 +379,7 @@
 
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+        <span>&copy; 2026 <a href="https://ctf-hallllow.blog/">hallllow</a></span> · 
 
     
     

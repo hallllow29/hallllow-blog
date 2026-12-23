@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="dark">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>HTB - Delivery | hallllow</title>
 <meta name="keywords" content="osticket, mattermost, hashcat-rules">
 <meta name="description" content="HTB Delivery (Easy). Abuse an osTicket support system to self-validate a Mattermost account, read plaintext SSH creds from a team channel, then crack a Mattermost DB password hash with a hint-driven hashcat ruleset for root.">
 <meta name="author" content="hallllow">
-<link rel="canonical" href="http://localhost:1313/posts/delivery/">
+<link rel="canonical" href="https://ctf-hallllow.blog/posts/delivery/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://ctf-hallllow.blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://ctf-hallllow.blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://ctf-hallllow.blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://ctf-hallllow.blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://ctf-hallllow.blog/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/delivery/">
+<link rel="alternate" hreflang="en" href="https://ctf-hallllow.blog/posts/delivery/">
 <noscript>
     <style>
         #theme-toggle,
@@ -36,7 +36,79 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:url" content="https://ctf-hallllow.blog/posts/delivery/">
+  <meta property="og:site_name" content="hallllow">
+  <meta property="og:title" content="HTB - Delivery">
+  <meta property="og:description" content="HTB Delivery (Easy). Abuse an osTicket support system to self-validate a Mattermost account, read plaintext SSH creds from a team channel, then crack a Mattermost DB password hash with a hint-driven hashcat ruleset for root.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-10-15T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-15T00:00:00+00:00">
+    <meta property="article:tag" content="Osticket">
+    <meta property="article:tag" content="Mattermost">
+    <meta property="article:tag" content="Hashcat-Rules">
+      <meta property="og:image" content="https://ctf-hallllow.blog/posts/delivery/featured.png">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ctf-hallllow.blog/posts/delivery/featured.png">
+  <meta name="twitter:title" content="HTB - Delivery">
+  <meta name="twitter:description" content="HTB Delivery (Easy). Abuse an osTicket support system to self-validate a Mattermost account, read plaintext SSH creds from a team channel, then crack a Mattermost DB password hash with a hint-driven hashcat ruleset for root.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Raids",
+      "item": "https://ctf-hallllow.blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "HTB - Delivery",
+      "item": "https://ctf-hallllow.blog/posts/delivery/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HTB - Delivery",
+  "name": "HTB - Delivery",
+  "description": "HTB Delivery (Easy). Abuse an osTicket support system to self-validate a Mattermost account, read plaintext SSH creds from a team channel, then crack a Mattermost DB password hash with a hint-driven hashcat ruleset for root.",
+  "keywords": [
+    "osticket", "mattermost", "hashcat-rules"
+  ],
+  "articleBody": " TL;DR - A support site runs osTicket and a Mattermost chat server. Creating a ticket hands us a temporary @delivery.htb email, which we use to register and self-validate a Mattermost account, because the validation link lands back in our own ticket. Inside Mattermost, a team channel leaks SSH credentials (maildeliverer) for the foothold. Root comes from the Mattermost DB config, which holds MySQL creds, where the root user’s hash lives, cracked with a hashcat ruleset applied to a password hint found in the same chat.\nRecon As always, starting recon with a full nmap scan.\nnmap -sV -sC -p- -oA nmap/delivery 10.129.73.168 Ports 22, 80 and 8065 open. Starting with the easiest, port 80.\nA simple page with a helpdesk hyperlink that redirects to helpdesk.delivery.htb, so I added that to /etc/hosts.\nThe helpdesk is an osTicket support system, with self-registration, but it requires email validation, so it’s not a direct entry point.\nAfter poking at a few CVEs with no luck, I moved to the third port, 8065.\nThat’s a Mattermost chat server.\nFoothold - chaining osTicket and Mattermost Mattermost registration needs a validated @delivery.htb email, which I don’t have. But osTicket gives me one: every ticket gets a temporary @delivery.htb address, and I can read everything sent to it through the ticket view. So osTicket becomes my mailbox, and the two apps chain together.\nI created a ticket, which assigned a temporary email address for tracking it.\nI registered on Mattermost using that temporary email.\nThe validation email arrived in the osTicket thread.\nClicking the link activated the account, and I was in as a valid Mattermost user.\nA team channel had plaintext credentials sitting in the history.\nThe creds were maildeliverer:Youve_G0t_Mail!. I tried them over SSH.\nuser.txt Privilege Escalation - Mattermost DB to cracked root hash Enumerating as maildeliverer, the Mattermost config held database credentials.\ncat /opt/mattermost/config/config.json # mmuser:Crack_The_MM_Admin_PW MySQL was running locally (from the initial enumeration), so I logged in with those.\nIn the Users table there was a root account with a bcrypt password hash, which I dumped.\nA straight hashcat run against bcrypt was far too slow. But the Mattermost chat had explicitly hinted at a password pattern (PleaseSubscribe! and a note about using rules). That’s the shortcut: instead of brute-forcing, generate candidates from the hint using a ruleset.\nI generated a wordlist by applying best64.rule to the hint, then cracked the hash:\necho 'PleaseSubscribe!' | hashcat --stdout -r /usr/share/hashcat/rules/best64.rule \u003e wordlist john --wordlist=wordlist --format=bcrypt hash The password was PleaseSubscribe!21, and it was reused for the system root account.\nsu root # PleaseSubscribe!21 root.txt Conclusion Delivery’s foothold is the highlight: nothing is “exploited” in the classic sense, you just realise that an osTicket mailbox can validate a Mattermost account, and chain two legitimate features into access. It’s a great lesson that trust boundaries between apps are themselves an attack surface.\nThe root step reinforces a credential-hygiene theme: reused passwords (Mattermost root hash = system root) and, cleverly, a password hint dropped in chat that turns an unfeasible bcrypt crack into a few seconds of rule-based guessing.\nThe takeaway: when a service hands you a controllable email address, treat it as a mailbox you own, it can validate accounts elsewhere. And when a target drops a password hint, don’t brute-force blind, feed the hint through a hashcat ruleset (best64.rule is the go-to) to generate realistic candidates.\nKill chain summary Phase Vector Result Recon nmap osTicket (80) + Mattermost (8065) Foothold osTicket temp email → validate Mattermost → read channel creds maildeliverer:Youve_G0t_Mail! → SSH - user.txt Priv esc Mattermost config.json → MySQL → root hash bcrypt hash of system root Root hashcat best64.rule on chat hint → password reuse PleaseSubscribe!21 - root.txt References osTicket - https://osticket.com/ Mattermost - https://mattermost.com/ hashcat rule-based attack - https://hashcat.net/wiki/doku.php?id=rule_based_attack ",
+  "wordCount" : "627",
+  "inLanguage": "en",
+  "image": "https://ctf-hallllow.blog/posts/delivery/featured.png","datePublished": "2026-10-15T00:00:00Z",
+  "dateModified": "2026-10-15T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "hallllow"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ctf-hallllow.blog/posts/delivery/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "hallllow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ctf-hallllow.blog/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body class="hw-on" id="top">
     <div class="hw-wall" aria-hidden="true"></div>
@@ -227,16 +299,16 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/osticket/">Osticket</a></li>
-      <li><a href="http://localhost:1313/tags/mattermost/">Mattermost</a></li>
-      <li><a href="http://localhost:1313/tags/hashcat-rules/">Hashcat-Rules</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/osticket/">Osticket</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/mattermost/">Mattermost</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/hashcat-rules/">Hashcat-Rules</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/technical-debt/">
+  <a class="prev" href="https://ctf-hallllow.blog/posts/technical-debt/">
     <span class="title">« Prev</span>
     <span>hack.lu - Technical Debt</span>
   </a>
-  <a class="next" href="http://localhost:1313/posts/remote/">
+  <a class="next" href="https://ctf-hallllow.blog/posts/remote/">
     <span class="title">Next »</span>
     <span>HTB - Remote</span>
   </a>
@@ -251,33 +323,34 @@
     <section class="rail-sec">
       <h2 class="rail-h">most_read</h2>
       <ul class="rail-reads">
+          <li><a href="/posts/pirate/">Pirate</a></li>
+          <li><a href="/posts/blackfield/">Blackfield</a></li>
+          <li><a href="/posts/jerry/">Jerry</a></li>
           <li><a href="/posts/vulncicada/">VulnCicada</a></li>
-          <li><a href="/posts/reddish/">Reddish</a></li>
-          <li><a href="/posts/manager/">Manager</a></li>
-          <li><a href="/posts/driver/">Driver</a></li>
       </ul>
     </section>
     <section class="rail-sec">
       <h2 class="rail-h">#tags</h2>
       <div class="rail-tags">
           <a href="/tags/active-directory/">Active-Directory</a>
+          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/adcs/">Adcs</a>
           <a href="/tags/dcsync/">Dcsync</a>
-          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/kerberoasting/">Kerberoasting</a>
-          <a href="/tags/bloodhound/">Bloodhound</a>
-          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/gmsa/">Gmsa</a>
+          <a href="/tags/asrep-roasting/">Asrep-Roasting</a>
+          <a href="/tags/bloodhound/">Bloodhound</a>
+          <a href="/tags/constrained-delegation/">Constrained-Delegation</a>
+          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/golden-ticket/">Golden-Ticket</a>
           <a href="/tags/mssql/">Mssql</a>
-          <a href="/tags/nfs/">Nfs</a>
-          <a href="/tags/password-spraying/">Password-Spraying</a>
       </div>
     </section>
 
     <section class="rail-sec">
       <h2 class="rail-h">timeline</h2>
       <ul class="rail-time">
+          <li><span class="mo">12/2026</span><span class="ct">3 posts</span></li>
           <li><span class="mo">11/2026</span><span class="ct">8 posts</span></li>
           <li><span class="mo">10/2026</span><span class="ct">12 posts</span></li>
           <li><span class="mo">09/2026</span><span class="ct">1 post</span></li>
@@ -292,7 +365,7 @@
 
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+        <span>&copy; 2026 <a href="https://ctf-hallllow.blog/">hallllow</a></span> · 
 
     
     

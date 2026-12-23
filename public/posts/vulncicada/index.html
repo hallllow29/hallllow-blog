@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="dark">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>HTB - VulnCicada | hallllow</title>
 <meta name="keywords" content="nfs, kerberos, adcs, esc8, krbrelayx, petitpotam, dcsync, pass-the-hash, bloodhound">
 <meta name="description" content="HTB VulnCicada (Medium). An NFS export leaks user profiles, and in one of them a photo of a sticky note hands me Rosie.Powell&#39;s password. NTLM is off so I forge a Kerberos TGT to authenticate. Certipy flags the CA as ESC8, but with NTLM disabled I relay Kerberos over SMB with krbrelayx &#43; PetitPotam to enroll a certificate as the DC machine account. From the DC account I DCSync the domain, pass-the-hash as Administrator, and own the box.">
 <meta name="author" content="hallllow">
-<link rel="canonical" href="http://localhost:1313/posts/vulncicada/">
+<link rel="canonical" href="https://ctf-hallllow.blog/posts/vulncicada/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://ctf-hallllow.blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://ctf-hallllow.blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://ctf-hallllow.blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://ctf-hallllow.blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://ctf-hallllow.blog/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/vulncicada/">
+<link rel="alternate" hreflang="en" href="https://ctf-hallllow.blog/posts/vulncicada/">
 <noscript>
     <style>
         #theme-toggle,
@@ -36,7 +36,82 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:url" content="https://ctf-hallllow.blog/posts/vulncicada/">
+  <meta property="og:site_name" content="hallllow">
+  <meta property="og:title" content="HTB - VulnCicada">
+  <meta property="og:description" content="HTB VulnCicada (Medium). An NFS export leaks user profiles, and in one of them a photo of a sticky note hands me Rosie.Powell&#39;s password. NTLM is off so I forge a Kerberos TGT to authenticate. Certipy flags the CA as ESC8, but with NTLM disabled I relay Kerberos over SMB with krbrelayx &#43; PetitPotam to enroll a certificate as the DC machine account. From the DC account I DCSync the domain, pass-the-hash as Administrator, and own the box.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-11-28T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-28T00:00:00+00:00">
+    <meta property="article:tag" content="Nfs">
+    <meta property="article:tag" content="Kerberos">
+    <meta property="article:tag" content="Adcs">
+    <meta property="article:tag" content="Esc8">
+    <meta property="article:tag" content="Krbrelayx">
+    <meta property="article:tag" content="Petitpotam">
+      <meta property="og:image" content="https://ctf-hallllow.blog/posts/vulncicada/featured.png">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ctf-hallllow.blog/posts/vulncicada/featured.png">
+  <meta name="twitter:title" content="HTB - VulnCicada">
+  <meta name="twitter:description" content="HTB VulnCicada (Medium). An NFS export leaks user profiles, and in one of them a photo of a sticky note hands me Rosie.Powell&#39;s password. NTLM is off so I forge a Kerberos TGT to authenticate. Certipy flags the CA as ESC8, but with NTLM disabled I relay Kerberos over SMB with krbrelayx &#43; PetitPotam to enroll a certificate as the DC machine account. From the DC account I DCSync the domain, pass-the-hash as Administrator, and own the box.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Raids",
+      "item": "https://ctf-hallllow.blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "HTB - VulnCicada",
+      "item": "https://ctf-hallllow.blog/posts/vulncicada/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HTB - VulnCicada",
+  "name": "HTB - VulnCicada",
+  "description": "HTB VulnCicada (Medium). An NFS export leaks user profiles, and in one of them a photo of a sticky note hands me Rosie.Powell's password. NTLM is off so I forge a Kerberos TGT to authenticate. Certipy flags the CA as ESC8, but with NTLM disabled I relay Kerberos over SMB with krbrelayx + PetitPotam to enroll a certificate as the DC machine account. From the DC account I DCSync the domain, pass-the-hash as Administrator, and own the box.",
+  "keywords": [
+    "nfs", "kerberos", "adcs", "esc8", "krbrelayx", "petitpotam", "dcsync", "pass-the-hash", "bloodhound"
+  ],
+  "articleBody": " TL;DR - NFS has a world-readable /profiles export, and inside Rosie.Powell’s folder there’s a photo of a sticky note with her password. NTLM is disabled on the domain, so instead of a normal login I forge a Kerberos TGT with getTGT.py and authenticate with tickets. Certipy marks the CA as vulnerable to ESC8, but the usual relay needs NTLM, which is off. So I follow the Synacktiv krbrelayx technique: add a DNS record pointing at my box, coerce the DC with PetitPotam, and relay its Kerberos auth over SMB to the ADCS web enrollment to get a certificate for the DC machine account. With the DC account I request its TGT, DCSync the domain for the Administrator hash, pass-the-hash in, and grab both flags.\nRecon Started with the usual full scan on the host.\nnmap -sV -sC -p- 10.129.234.48 -oN nmap/vulncicada Looking at the ports, the web server is just the default IIS banner so I didn’t expect anything from it and skipped it for now. The one that caught my eye was 2049, NFS. Before touching it I dropped cicada.vl into my /etc/hosts.\nshowmount -e cicada.vl /profiles is exported to everyone, so let’s mount it and look inside.\nMounted on my machine, now let’s inspect it.\nInside were folders for what look like the domain users, so first thing I did was scrape each name into a users.txt. Most folders were empty. The Administrator folder had a photo but nothing useful in it, and Rosie.Powell had a picture too.\nSomeone took a photo of a sticky note, and the password is sitting right there. My bet was that it belongs to Rosie.\nFoothold (Kerberos-only auth) I tried to validate Rosie.Powell over SMB with that password, and it failed.\nThe domain isn’t accepting NTLM, it only wants Kerberos tickets. So if the password is good, I should be able to forge a TGT with it.\ngetTGT.py cicada.vl/Rosie.Powell:Cicada123 Got the ticket and exported it. Now let’s check if it’s valid.\nValid, so rosie.powell:Cicada123 is a real credential. Let’s see what she can touch.\nnxc smb cicada.vl -k --shares On top of the default shares there are some less usual ones, including CertEnroll, which screams ADCS (and profiles is the same share I already hit over NFS). A CA in the environment plus a valid domain user is a good sign, so I pointed Certipy at it.\nADCS ESC8 over Kerberos (krbrelayx) certipy find -k -no-pass -target DC-JPQ225.cicada.vl -dc-ip 10.129.106.107 -vulnerable -stdout The CA is vulnerable to ESC8. ESC8 is an NTLM relay to the CA’s web enrollment: you coerce a privileged machine to authenticate, relay that auth to the HTTP enrollment endpoint, and it hands you a certificate for that machine. The problem here is the same one from the foothold, NTLM is disabled, so the classic ESC8 relay just doesn’t fire.\nI spent a while stuck on this before finding this really good Synacktiv writeup on relaying Kerberos over SMB with krbrelayx. That’s the missing piece: relay Kerberos instead of NTLM. The trick needs the coerced auth to come to a name the DC will get a Kerberos ticket for, so first I add a DNS record pointing that name at my box.\nbloodyAD -u Rosie.Powell -p Cicada123 -d cicada.vl -k --host DC-JPQ225.cicada.vl add dnsRecord DC-JPQ2251UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYBAAAA 10.10.17.214 Then I stand up the rogue relay server pointed at the ADCS web enrollment.\nAnd coerce the DC into authenticating to it with PetitPotam.\nThe DC authenticates, the relay enrolls a certificate for the DC machine account, and from that certificate I pull the account’s NT hash.\nSince the domain is Kerberos-only I can’t just pass that hash over SMB, so I request a TGT for the computer account with it instead.\ngetTGT.py -hashes :a65952c664e9cf5de60195626edbeee3 cicada.vl/dc-jpq225$ -dc-ip 10.129.106.10 nxc smb 10.129.106.107 -u dc-jpq225 -k -H a65952c664e9cf5de60195626edbeee3 Valid. I now control the DC’s machine account.\nDomain Admin (DCSync -\u003e pass-the-hash) I’d already run BloodHound as Rosie, so I went to check the path from here to Domain Admin.\nA DC’s own machine account can replicate the directory, which means DCSync, so the shortest path is just to pull the Administrator hash straight out of the domain with the ticket I have.\nsecretsdump.py -k -no-pass cicada.vl/dc-jpq225\\$@DC-JPQ225.cicada.vl -just-dc There’s the Administrator hash. Now I can pass-the-hash straight into the DC.\nAnd we’re in. Both flags live on the DC, so I grabbed them in one go.\nuser.txt / root.txt Both flags collected from the DC. Box done.\nKill chain summary Phase Vector Result Recon NFS /profiles export world-readable user folders + a photo of Rosie’s password Foothold NTLM off -\u003e forge Kerberos TGT (getTGT.py) valid auth as rosie.powell ADCS ESC8 via krbrelayx + PetitPotam (Kerberos relay) certificate -\u003e NT hash of the DC machine account Privesc DC machine account -\u003e DCSync Administrator hash Root pass-the-hash as Administrator user.txt + root.txt Final thoughts Nice box, and a great one for getting comfortable with Kerberos when NTLM is off the table. The foothold is pure OSINT, a password on a sticky note in a photo, but everything after it is a proper AD chain. The part worth remembering is that ESC8 isn’t dead just because NTLM is disabled: swap the relay for krbrelayx, coerce over Kerberos with a DNS record you control, and you’re back in business. Once you hold a DC’s machine account, DCSync does the rest. Solid Medium.\n",
+  "wordCount" : "892",
+  "inLanguage": "en",
+  "image": "https://ctf-hallllow.blog/posts/vulncicada/featured.png","datePublished": "2026-11-28T00:00:00Z",
+  "dateModified": "2026-11-28T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "hallllow"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ctf-hallllow.blog/posts/vulncicada/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "hallllow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ctf-hallllow.blog/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body class="hw-on" id="top">
     <div class="hw-wall" aria-hidden="true"></div>
@@ -229,18 +304,22 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/nfs/">Nfs</a></li>
-      <li><a href="http://localhost:1313/tags/kerberos/">Kerberos</a></li>
-      <li><a href="http://localhost:1313/tags/adcs/">Adcs</a></li>
-      <li><a href="http://localhost:1313/tags/esc8/">Esc8</a></li>
-      <li><a href="http://localhost:1313/tags/krbrelayx/">Krbrelayx</a></li>
-      <li><a href="http://localhost:1313/tags/petitpotam/">Petitpotam</a></li>
-      <li><a href="http://localhost:1313/tags/dcsync/">Dcsync</a></li>
-      <li><a href="http://localhost:1313/tags/pass-the-hash/">Pass-the-Hash</a></li>
-      <li><a href="http://localhost:1313/tags/bloodhound/">Bloodhound</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/nfs/">Nfs</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/kerberos/">Kerberos</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/adcs/">Adcs</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/esc8/">Esc8</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/krbrelayx/">Krbrelayx</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/petitpotam/">Petitpotam</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/dcsync/">Dcsync</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/pass-the-hash/">Pass-the-Hash</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/bloodhound/">Bloodhound</a></li>
     </ul>
 <nav class="paginav">
-  <a class="next" href="http://localhost:1313/posts/reddish/">
+  <a class="prev" href="https://ctf-hallllow.blog/posts/jerry/">
+    <span class="title">« Prev</span>
+    <span>HTB - Jerry</span>
+  </a>
+  <a class="next" href="https://ctf-hallllow.blog/posts/reddish/">
     <span class="title">Next »</span>
     <span>HTB - Reddish</span>
   </a>
@@ -255,33 +334,34 @@
     <section class="rail-sec">
       <h2 class="rail-h">most_read</h2>
       <ul class="rail-reads">
+          <li><a href="/posts/pirate/">Pirate</a></li>
+          <li><a href="/posts/blackfield/">Blackfield</a></li>
+          <li><a href="/posts/jerry/">Jerry</a></li>
           <li><a href="/posts/vulncicada/">VulnCicada</a></li>
-          <li><a href="/posts/reddish/">Reddish</a></li>
-          <li><a href="/posts/manager/">Manager</a></li>
-          <li><a href="/posts/driver/">Driver</a></li>
       </ul>
     </section>
     <section class="rail-sec">
       <h2 class="rail-h">#tags</h2>
       <div class="rail-tags">
           <a href="/tags/active-directory/">Active-Directory</a>
+          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/adcs/">Adcs</a>
           <a href="/tags/dcsync/">Dcsync</a>
-          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/kerberoasting/">Kerberoasting</a>
-          <a href="/tags/bloodhound/">Bloodhound</a>
-          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/gmsa/">Gmsa</a>
+          <a href="/tags/asrep-roasting/">Asrep-Roasting</a>
+          <a href="/tags/bloodhound/">Bloodhound</a>
+          <a href="/tags/constrained-delegation/">Constrained-Delegation</a>
+          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/golden-ticket/">Golden-Ticket</a>
           <a href="/tags/mssql/">Mssql</a>
-          <a href="/tags/nfs/">Nfs</a>
-          <a href="/tags/password-spraying/">Password-Spraying</a>
       </div>
     </section>
 
     <section class="rail-sec">
       <h2 class="rail-h">timeline</h2>
       <ul class="rail-time">
+          <li><span class="mo">12/2026</span><span class="ct">3 posts</span></li>
           <li><span class="mo">11/2026</span><span class="ct">8 posts</span></li>
           <li><span class="mo">10/2026</span><span class="ct">12 posts</span></li>
           <li><span class="mo">09/2026</span><span class="ct">1 post</span></li>
@@ -296,7 +376,7 @@
 
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+        <span>&copy; 2026 <a href="https://ctf-hallllow.blog/">hallllow</a></span> · 
 
     
     

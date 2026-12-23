@@ -2,6 +2,8 @@ baseURL = "https://ctf-hallllow.blog/"
 languageCode = "en-us"
 title = "hallllow"
 theme = "PaperMod"
+# publish posts even if their date is in the future (system clock drifts from HTB box times)
+buildFuture = true
 
 [markup.goldmark.renderer]
   unsafe = true

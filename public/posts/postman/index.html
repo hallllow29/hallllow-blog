@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="dark">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>HTB - Postman | hallllow</title>
 <meta name="keywords" content="redis, webmin, ssh">
 <meta name="description" content="HTB Postman (Easy). Redis unauth foothold by writing an SSH key into authorized_keys, id_rsa.bak cracked with john to reach Matt, and Webmin CVE-2019-15107 for root.">
 <meta name="author" content="hallllow">
-<link rel="canonical" href="http://localhost:1313/posts/postman/">
+<link rel="canonical" href="https://ctf-hallllow.blog/posts/postman/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://ctf-hallllow.blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://ctf-hallllow.blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://ctf-hallllow.blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://ctf-hallllow.blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://ctf-hallllow.blog/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/postman/">
+<link rel="alternate" hreflang="en" href="https://ctf-hallllow.blog/posts/postman/">
 <noscript>
     <style>
         #theme-toggle,
@@ -36,7 +36,79 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:url" content="https://ctf-hallllow.blog/posts/postman/">
+  <meta property="og:site_name" content="hallllow">
+  <meta property="og:title" content="HTB - Postman">
+  <meta property="og:description" content="HTB Postman (Easy). Redis unauth foothold by writing an SSH key into authorized_keys, id_rsa.bak cracked with john to reach Matt, and Webmin CVE-2019-15107 for root.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-09-29T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-09-29T00:00:00+00:00">
+    <meta property="article:tag" content="Redis">
+    <meta property="article:tag" content="Webmin">
+    <meta property="article:tag" content="Ssh">
+      <meta property="og:image" content="https://ctf-hallllow.blog/posts/postman/featured.png">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ctf-hallllow.blog/posts/postman/featured.png">
+  <meta name="twitter:title" content="HTB - Postman">
+  <meta name="twitter:description" content="HTB Postman (Easy). Redis unauth foothold by writing an SSH key into authorized_keys, id_rsa.bak cracked with john to reach Matt, and Webmin CVE-2019-15107 for root.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Raids",
+      "item": "https://ctf-hallllow.blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "HTB - Postman",
+      "item": "https://ctf-hallllow.blog/posts/postman/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HTB - Postman",
+  "name": "HTB - Postman",
+  "description": "HTB Postman (Easy). Redis unauth foothold by writing an SSH key into authorized_keys, id_rsa.bak cracked with john to reach Matt, and Webmin CVE-2019-15107 for root.",
+  "keywords": [
+    "redis", "webmin", "ssh"
+  ],
+  "articleBody": " TL;DR - Foothold through a misconfigured Redis instance by writing an SSH key into authorized_keys. From the redis user I find an id_rsa.bak belonging to Matt, crack its passphrase with john, and switch to Matt. Root comes from CVE-2019-15107 on Webmin, exploited through a Metasploit module.\nRecon Starting with a basic nmap scan with the following command:\nnmap -sV -sC -p- 10.129.2.1 -oA nmap/postman I got this output:\nPort 80 - website Checking the webpage on port 80, I found nothing interesting. It seems a website that is still under construction.\nWebmin (port 10000) Moving on to the next thing that got my attention on the nmap scan, I searched for the webapp running on port 10000.\nIt seems it’s running Webmin in the background, a system administration app to manage unix and linux systems.\nAfter researching a bit on the internet I stumbled on CVE-2019-15107, that basically gives us RCE on the machine. Trying to replicate the CVE to access the password_change.cgi, I got this warning:\nIt seems that only internal persons can access it. So I started looking up for other things.\nRedis foothold I moved to Redis. I tried to write a webshell on the /var/www directory but with no luck. After that I tried multiple things regarding what I saw on the internet and no luck either, so I generated an SSH key pair and put it on the Redis server:\nredis-cli -h 10.129.2.1 -x set crackit \u003c key.txt redis-cli -h 10.129.2.1 CONFIG SET dir /var/lib/redis/.ssh redis-cli -h 10.129.2.1 CONFIG SET dbfilename authorized_keys redis-cli -h 10.129.2.1 SAVE And then I logged in as the redis user.\nredis → Matt It seems that there are more users on the machine, and the objective is to reach Matt, so I started enumerating the machine to see if anything unusual.\nAfter some enumeration on the box, I was searching in the .bash_history and found that the redis user was doing something related to an id_rsa.bak and switching to the Matt user.\nSo I thought this can be the private key for the Matt user, so I did a search using:\nfind / -name \"id_rsa.bak\" And found where the key is stored.\nSo I opened it and it was created by the user Matt, kinda sus.\nSo I decided to transfer it to my machine.\nAnd then I tried to ssh, but no luck… it prompted the password. So the next move was: okay, I need to maybe brute force using john or something.\nI used ssh2john to make the hash crackable and readable for john:\nssh2john id_rsa.bak \u003e id_rsa And then I cracked it using john:\nAnd I got the password, computer2008. I tried logging in using the private key but no luck, then I switched the user to Matt on the redis terminal using the password, and I got Matt!\nuser.txt Privilege Escalation - Webmin (CVE-2019-15107) Next move is to get root on the machine, so I started my enumeration again, now to be root!\nAfter a while I resolved to come back to the Webmin app to see if I can now replicate the vulnerable CVE, because I didn’t find anything on the machine itself. After that I was trying to do the exploit manually but with no success, so I found a Metasploit module and used that:\nAnd bang, I got a root shell and opened the root.txt!\nroot.txt Conclusion Honestly a fun little box. The part I liked most was the Redis foothold, writing my own SSH key straight into authorized_keys through a misconfigured Redis felt clean, and it’s a mistake you actually see in the real world when Redis is left exposed with no auth.\nThe rest was solid enumeration more than anything fancy: the .bash_history breadcrumb pointing at id_rsa.bak, cracking the passphrase with john to get Matt, and finally circling back to that Webmin CVE I’d spotted at the very start for root. What I take from it is that the answer was on the box the whole time, I just had to enumerate properly and come back to something I’d already seen. Nothing groundbreaking, but a good reminder to keep notes on everything, even the stuff that looks like a dead end early on.\nKill chain summary Phase Vector Result Recon nmap Attack surface (80, 6379, 10000) Foothold Redis unauth → write SSH key to authorized_keys redis user User id_rsa.bak (Matt) + ssh2john + john → computer2008 Matt - user.txt Root Webmin — CVE-2019-15107 (Metasploit module) root - root.txt References Webmin - CVE-2019-15107 - https://nvd.nist.gov/vuln/detail/CVE-2019-15107 Redis RCE via SSH key write - general Redis unauth technique ",
+  "wordCount" : "764",
+  "inLanguage": "en",
+  "image": "https://ctf-hallllow.blog/posts/postman/featured.png","datePublished": "2026-09-29T00:00:00Z",
+  "dateModified": "2026-09-29T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "hallllow"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ctf-hallllow.blog/posts/postman/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "hallllow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ctf-hallllow.blog/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body class="hw-on" id="top">
     <div class="hw-wall" aria-hidden="true"></div>
@@ -232,12 +304,12 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/redis/">Redis</a></li>
-      <li><a href="http://localhost:1313/tags/webmin/">Webmin</a></li>
-      <li><a href="http://localhost:1313/tags/ssh/">Ssh</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/redis/">Redis</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/webmin/">Webmin</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/ssh/">Ssh</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/tombwatcher/">
+  <a class="prev" href="https://ctf-hallllow.blog/posts/tombwatcher/">
     <span class="title">« Prev</span>
     <span>HTB - TombWatcher</span>
   </a>
@@ -252,33 +324,34 @@
     <section class="rail-sec">
       <h2 class="rail-h">most_read</h2>
       <ul class="rail-reads">
+          <li><a href="/posts/pirate/">Pirate</a></li>
+          <li><a href="/posts/blackfield/">Blackfield</a></li>
+          <li><a href="/posts/jerry/">Jerry</a></li>
           <li><a href="/posts/vulncicada/">VulnCicada</a></li>
-          <li><a href="/posts/reddish/">Reddish</a></li>
-          <li><a href="/posts/manager/">Manager</a></li>
-          <li><a href="/posts/driver/">Driver</a></li>
       </ul>
     </section>
     <section class="rail-sec">
       <h2 class="rail-h">#tags</h2>
       <div class="rail-tags">
           <a href="/tags/active-directory/">Active-Directory</a>
+          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/adcs/">Adcs</a>
           <a href="/tags/dcsync/">Dcsync</a>
-          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/kerberoasting/">Kerberoasting</a>
-          <a href="/tags/bloodhound/">Bloodhound</a>
-          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/gmsa/">Gmsa</a>
+          <a href="/tags/asrep-roasting/">Asrep-Roasting</a>
+          <a href="/tags/bloodhound/">Bloodhound</a>
+          <a href="/tags/constrained-delegation/">Constrained-Delegation</a>
+          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/golden-ticket/">Golden-Ticket</a>
           <a href="/tags/mssql/">Mssql</a>
-          <a href="/tags/nfs/">Nfs</a>
-          <a href="/tags/password-spraying/">Password-Spraying</a>
       </div>
     </section>
 
     <section class="rail-sec">
       <h2 class="rail-h">timeline</h2>
       <ul class="rail-time">
+          <li><span class="mo">12/2026</span><span class="ct">3 posts</span></li>
           <li><span class="mo">11/2026</span><span class="ct">8 posts</span></li>
           <li><span class="mo">10/2026</span><span class="ct">12 posts</span></li>
           <li><span class="mo">09/2026</span><span class="ct">1 post</span></li>
@@ -293,7 +366,7 @@
 
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+        <span>&copy; 2026 <a href="https://ctf-hallllow.blog/">hallllow</a></span> · 
 
     
     

@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="dark">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>HTB - Soccer | hallllow</title>
 <meta name="keywords" content="file-upload, websocket-sqli, gtfobins">
 <meta name="description" content="HTB Soccer (Easy). Tiny File Manager default creds for a PHP web shell foothold, blind SQL injection over a WebSocket bridged to sqlmap for the player creds, and doas &#43; dstat external plugin for root.">
 <meta name="author" content="hallllow">
-<link rel="canonical" href="http://localhost:1313/posts/soccer/">
+<link rel="canonical" href="https://ctf-hallllow.blog/posts/soccer/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://ctf-hallllow.blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://ctf-hallllow.blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://ctf-hallllow.blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://ctf-hallllow.blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://ctf-hallllow.blog/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/soccer/">
+<link rel="alternate" hreflang="en" href="https://ctf-hallllow.blog/posts/soccer/">
 <noscript>
     <style>
         #theme-toggle,
@@ -36,7 +36,79 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:url" content="https://ctf-hallllow.blog/posts/soccer/">
+  <meta property="og:site_name" content="hallllow">
+  <meta property="og:title" content="HTB - Soccer">
+  <meta property="og:description" content="HTB Soccer (Easy). Tiny File Manager default creds for a PHP web shell foothold, blind SQL injection over a WebSocket bridged to sqlmap for the player creds, and doas &#43; dstat external plugin for root.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-10-13T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-13T00:00:00+00:00">
+    <meta property="article:tag" content="File-Upload">
+    <meta property="article:tag" content="Websocket-Sqli">
+    <meta property="article:tag" content="Gtfobins">
+      <meta property="og:image" content="https://ctf-hallllow.blog/posts/soccer/featured.png">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ctf-hallllow.blog/posts/soccer/featured.png">
+  <meta name="twitter:title" content="HTB - Soccer">
+  <meta name="twitter:description" content="HTB Soccer (Easy). Tiny File Manager default creds for a PHP web shell foothold, blind SQL injection over a WebSocket bridged to sqlmap for the player creds, and doas &#43; dstat external plugin for root.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Raids",
+      "item": "https://ctf-hallllow.blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "HTB - Soccer",
+      "item": "https://ctf-hallllow.blog/posts/soccer/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HTB - Soccer",
+  "name": "HTB - Soccer",
+  "description": "HTB Soccer (Easy). Tiny File Manager default creds for a PHP web shell foothold, blind SQL injection over a WebSocket bridged to sqlmap for the player creds, and doas + dstat external plugin for root.",
+  "keywords": [
+    "file-upload", "websocket-sqli", "gtfobins"
+  ],
+  "articleBody": " TL;DR - Foothold through Tiny File Manager running with default credentials, uploading a PHP web shell. A hidden vhost soc-player.soccer.htb exposes a ticket feature that talks to the backend over a WebSocket, and its id field is blind-SQL-injectable. Bridging the WebSocket through a small local HTTP shim lets sqlmap automate the extraction, leaking the player DB credentials, which are reused for SSH. Root comes from doas allowing player to run dstat, whose external-plugin mechanism loads an attacker-controlled Python module.\nRecon Starting with a basic nmap scan with the following command:\nnmap -sV -sC -p- 10.129.72.111 -oA nmap/soccer I got this output:\nThree ports open. I added the hostname soccer.htb to /etc/hosts and opened it in the browser.\nA football news site (yes, football, not soccer). The page offered little interaction, so I fuzzed for directories.\ngobuster dir -u http://soccer.htb/ -w /usr/share/wordlists/dirb/big.txt One result stood out, so I visited it.\nIt’s Tiny File Manager 2.4.3. A quick search turned up default credentials for it, documented among other places in a Nuclei template.\nThe default creds admin:admin@123 logged straight in. File managers are a double win here: the default creds get us in, and the upload feature is an RCE primitive on a PHP host.\nFoothold With an authenticated file manager on a PHP host, the move is to upload a web shell. I uploaded a rev_shell.php, set up a listener, and opened the uploaded file in the browser to execute it.\nAnd I got a shell as the web user.\nEnumerating inside the target, /etc/hosts revealed another subdomain: soc-player.soccer.htb.\nI added it to my own /etc/hosts and browsed to it.\nSame application look, but with extra functionality, including user registration and a ticket feature that checks whether a ticket exists, its price, and the time until the match.\nsoc-player → player (WebSocket SQLi) While enumerating the host I found a MySQL database but no usable credentials for it, so the ticket feature looked like the likeliest injection point. The ticket check didn’t go through a normal HTTP form, it talked to the backend over a WebSocket on port 9091, sending a JSON message with an id field. User input reaching a query over a WebSocket is still SQL injection, the transport just makes it awkward for standard tooling.\nsqlmap doesn’t speak WebSocket directly, so I put a small local HTTP server in front of it that forwards each request into the WebSocket and returns the response. sqlmap then attacks the shim as if it were a normal HTTP endpoint.\nfrom http.server import BaseHTTPRequestHandler, HTTPServer from urllib.parse import urlparse, parse_qs, unquote import websocket, json WS_URL = \"ws://soc-player.soccer.htb:9091/\" class Handler(BaseHTTPRequestHandler): def do_GET(self): qs = parse_qs(urlparse(self.path).query) payload = unquote(qs.get(\"id\", [\"\"])[0]) ws = websocket.create_connection(WS_URL) ws.send(json.dumps({\"id\": payload})) resp = ws.recv() ws.close() self.send_response(200) self.send_header(\"Content-Type\", \"text/plain\") self.end_headers() self.wfile.write(resp.encode()) def log_message(self, *a): pass HTTPServer((\"127.0.0.1\", 8081), Handler).serve_forever() Then I pointed sqlmap at the shim. The injection was blind/time-based, so I used the time technique:\nsqlmap -u \"http://127.0.0.1:8081/?id=1\" -p id --dbms=mysql --technique=T --time-sec=5 --level=5 --risk=3 --batch --dbs After a while it dumped a set of credentials.\nThe creds player:PlayerOftheMatch2022 matched a local user, so I tried them over SSH:\nssh player@10.129.72.111 user.txt Privilege Escalation - doas + dstat external plugin Basic enumeration as player showed a doas binary, and its config allowed player to run /usr/bin/dstat as root.\ndoas is OpenBSD’s sudo, so finding it on Linux is a flag in itself, someone set up a specific privileged command. The target of that command, dstat, is on GTFOBins, and the technique there is its plugin system.\nGTFOBins documents that dstat loads external plugins as Python modules from specific directories, running whatever code they contain.\n/usr/local/share/dstat/ was writable, so I dropped a plugin there. The filename must follow the dstat_.py pattern, where is what you pass on the command line:\n# /usr/local/share/dstat/dstat_root.py import os os.execvp(\"/bin/bash\", [\"bash\"]) Since player runs dstat as root via doas, invoking our plugin by name spawns a root shell:\ndoas /usr/bin/dstat --root root.txt Conclusion Soccer is a clean easy box with one genuinely interesting step: the WebSocket SQL injection. The foothold (default creds → upload → web shell) and the root (GTFOBins dstat) are textbook, but the lateral move forces you to realise standard tooling won’t reach a WebSocket, and to bridge sqlmap to it with a tiny proxy.\nWhat I take from it is that shim pattern: any time input reaches a query over a non-HTTP transport, you can usually wrap it so your normal tools work, rather than hand-rolling the whole injection. The rest is good enumeration habits, spotting the hidden vhost in /etc/hosts and checking GTFOBins for any binary you can run via sudo/doas.\nKill chain summary Phase Vector Result Recon nmap + gobuster Tiny File Manager 2.4.3 Foothold Default creds admin:admin@123 → PHP web shell upload Shell as web user User WebSocket SQLi (sqlmap via HTTP→WS shim) → PlayerOftheMatch2022 player - user.txt Root doas dstat + writable external plugin dir root - root.txt References Tiny File Manager - https://github.com/prasathmani/tinyfilemanager GTFOBins - dstat - https://gtfobins.github.io/gtfobins/dstat/ Blind SQLi over WebSocket (sqlmap bridging) - https://rayhan0x01.github.io/ctf/2021/04/02/blind-sqli-over-websocket-automation.html ",
+  "wordCount" : "839",
+  "inLanguage": "en",
+  "image": "https://ctf-hallllow.blog/posts/soccer/featured.png","datePublished": "2026-10-13T00:00:00Z",
+  "dateModified": "2026-10-13T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "hallllow"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ctf-hallllow.blog/posts/soccer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "hallllow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ctf-hallllow.blog/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body class="hw-on" id="top">
     <div class="hw-wall" aria-hidden="true"></div>
@@ -259,16 +331,16 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/file-upload/">File-Upload</a></li>
-      <li><a href="http://localhost:1313/tags/websocket-sqli/">Websocket-Sqli</a></li>
-      <li><a href="http://localhost:1313/tags/gtfobins/">Gtfobins</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/file-upload/">File-Upload</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/websocket-sqli/">Websocket-Sqli</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/gtfobins/">Gtfobins</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/administrator/">
+  <a class="prev" href="https://ctf-hallllow.blog/posts/administrator/">
     <span class="title">« Prev</span>
     <span>HTB - Administrator</span>
   </a>
-  <a class="next" href="http://localhost:1313/posts/forest/">
+  <a class="next" href="https://ctf-hallllow.blog/posts/forest/">
     <span class="title">Next »</span>
     <span>HTB - Forest</span>
   </a>
@@ -283,33 +355,34 @@
     <section class="rail-sec">
       <h2 class="rail-h">most_read</h2>
       <ul class="rail-reads">
+          <li><a href="/posts/pirate/">Pirate</a></li>
+          <li><a href="/posts/blackfield/">Blackfield</a></li>
+          <li><a href="/posts/jerry/">Jerry</a></li>
           <li><a href="/posts/vulncicada/">VulnCicada</a></li>
-          <li><a href="/posts/reddish/">Reddish</a></li>
-          <li><a href="/posts/manager/">Manager</a></li>
-          <li><a href="/posts/driver/">Driver</a></li>
       </ul>
     </section>
     <section class="rail-sec">
       <h2 class="rail-h">#tags</h2>
       <div class="rail-tags">
           <a href="/tags/active-directory/">Active-Directory</a>
+          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/adcs/">Adcs</a>
           <a href="/tags/dcsync/">Dcsync</a>
-          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/kerberoasting/">Kerberoasting</a>
-          <a href="/tags/bloodhound/">Bloodhound</a>
-          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/gmsa/">Gmsa</a>
+          <a href="/tags/asrep-roasting/">Asrep-Roasting</a>
+          <a href="/tags/bloodhound/">Bloodhound</a>
+          <a href="/tags/constrained-delegation/">Constrained-Delegation</a>
+          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/golden-ticket/">Golden-Ticket</a>
           <a href="/tags/mssql/">Mssql</a>
-          <a href="/tags/nfs/">Nfs</a>
-          <a href="/tags/password-spraying/">Password-Spraying</a>
       </div>
     </section>
 
     <section class="rail-sec">
       <h2 class="rail-h">timeline</h2>
       <ul class="rail-time">
+          <li><span class="mo">12/2026</span><span class="ct">3 posts</span></li>
           <li><span class="mo">11/2026</span><span class="ct">8 posts</span></li>
           <li><span class="mo">10/2026</span><span class="ct">12 posts</span></li>
           <li><span class="mo">09/2026</span><span class="ct">1 post</span></li>
@@ -324,7 +397,7 @@
 
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+        <span>&copy; 2026 <a href="https://ctf-hallllow.blog/">hallllow</a></span> · 
 
     
     

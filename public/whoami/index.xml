@@ -2,15 +2,15 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>whoami on hallllow</title>
-    <link>http://localhost:1313/whoami/</link>
+    <link>https://ctf-hallllow.blog/whoami/</link>
     <description>Recent content in whoami on hallllow</description>
     <image>
       <title>hallllow</title>
-      <url>http://localhost:1313/images/wallpaper.jpg</url>
-      <link>http://localhost:1313/images/wallpaper.jpg</link>
+      <url>https://ctf-hallllow.blog/images/wallpaper.jpg</url>
+      <link>https://ctf-hallllow.blog/images/wallpaper.jpg</link>
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <atom:link href="http://localhost:1313/whoami/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://ctf-hallllow.blog/whoami/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

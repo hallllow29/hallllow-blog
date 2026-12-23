@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="dark">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>HTB - Active | hallllow</title>
 <meta name="keywords" content="active-directory, gpp-password, kerberoasting">
 <meta name="description" content="HTB Active (Easy). Anonymous SMB access to a Replication share leaks a GPP-encrypted password for svc_tgs, decrypted to reach the Users share and user.txt, then Kerberoasting the SPN-enabled Administrator account cracks to full domain compromise.">
 <meta name="author" content="hallllow">
-<link rel="canonical" href="http://localhost:1313/posts/active/">
+<link rel="canonical" href="https://ctf-hallllow.blog/posts/active/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://ctf-hallllow.blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://ctf-hallllow.blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://ctf-hallllow.blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://ctf-hallllow.blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://ctf-hallllow.blog/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/active/">
+<link rel="alternate" hreflang="en" href="https://ctf-hallllow.blog/posts/active/">
 <noscript>
     <style>
         #theme-toggle,
@@ -36,7 +36,79 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:url" content="https://ctf-hallllow.blog/posts/active/">
+  <meta property="og:site_name" content="hallllow">
+  <meta property="og:title" content="HTB - Active">
+  <meta property="og:description" content="HTB Active (Easy). Anonymous SMB access to a Replication share leaks a GPP-encrypted password for svc_tgs, decrypted to reach the Users share and user.txt, then Kerberoasting the SPN-enabled Administrator account cracks to full domain compromise.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-10-13T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-13T00:00:00+00:00">
+    <meta property="article:tag" content="Active-Directory">
+    <meta property="article:tag" content="Gpp-Password">
+    <meta property="article:tag" content="Kerberoasting">
+      <meta property="og:image" content="https://ctf-hallllow.blog/posts/active/featured.png">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ctf-hallllow.blog/posts/active/featured.png">
+  <meta name="twitter:title" content="HTB - Active">
+  <meta name="twitter:description" content="HTB Active (Easy). Anonymous SMB access to a Replication share leaks a GPP-encrypted password for svc_tgs, decrypted to reach the Users share and user.txt, then Kerberoasting the SPN-enabled Administrator account cracks to full domain compromise.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Raids",
+      "item": "https://ctf-hallllow.blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "HTB - Active",
+      "item": "https://ctf-hallllow.blog/posts/active/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HTB - Active",
+  "name": "HTB - Active",
+  "description": "HTB Active (Easy). Anonymous SMB access to a Replication share leaks a GPP-encrypted password for svc_tgs, decrypted to reach the Users share and user.txt, then Kerberoasting the SPN-enabled Administrator account cracks to full domain compromise.",
+  "keywords": [
+    "active-directory", "gpp-password", "kerberoasting"
+  ],
+  "articleBody": " TL;DR - A Domain Controller exposing a Replication share over anonymous SMB leaks a Groups.xml containing a GPP-encrypted password. Microsoft published the AES key for GPP, so it decrypts offline to the svc_tgs credentials, which open the Users share and user.txt. The Administrator account has an SPN registered, so a Kerberoast against it yields a TGS hash that cracks with rockyou, giving full domain compromise.\nRecon Starting with a full nmap scan on the host and saving the results to a file:\nnmap -sV -sC -p- -oA nmap/active 10.129.72.177 The output confirmed this is a Domain Controller. I grabbed the domain active.htb and added it to /etc/hosts, then started with the service that usually pays off fastest on AD boxes, SMB on port 445. Listing shares anonymously:\nsmbclient -N -L //10.129.72.177 Besides the default shares, there was a suspicious Users share, so I tried to access it.\nAccess denied on Users. But there was another non-default share, Replication, which I could access.\nFoothold - GPP password in Replication Replication on a DC usually mirrors SYSVOL, which holds Group Policy. The classic find there is Groups.xml from Group Policy Preferences (GPP): it can store a password “encrypted” with an AES key Microsoft accidentally published in 2012, so any such file is effectively plaintext credentials.\nInside the share I enabled recursion with recurse ON and listed everything. I know dumping the whole share and inspecting locally is cleaner, but for this it was fine. One file stood out, Groups.xml.\nI downloaded it to inspect locally. It contained a username and an encrypted password.\nThe account was SVC_TGS, likely the service account that issues tickets in the domain. The encrypted value is a GPP password, decryptable offline with gpp-decrypt.\nThat gave svc_tgs:GPPstillStandingStrong2k18. I validated the credentials with netexec.\nValid. With working credentials, the Users share was now accessible.\nI retrieved the first flag from Users\\SVC_TGS\\Desktop\\.\nuser.txt Privilege Escalation - Kerberoasting the Administrator With svc_tgs, I enumerated Service Principal Names (SPNs) to find Kerberoastable accounts.\nGetUserSPNs.py active.htb/svc_tgs:GPPstillStandingStrong2k18 -dc-ip 10.129.72.177 -request -outputfile hashes.kerberoast Any authenticated domain user can request a service ticket (TGS) for any account that has an SPN. That ticket is encrypted with the service account’s password hash, so it can be cracked offline. Here the Administrator account itself has an SPN registered, so its TGS is Kerberoastable, crack it and you own the domain.\nThe request returned a TGS hash for Administrator.\nCracking it with hashcat:\nhashcat -m 13100 -a 0 hashes.kerberoast /usr/share/wordlists/rockyou.txt That yielded Administrator:Ticketmaster1968. With domain admin credentials, I read root.txt from the Administrator’s desktop over the Users share.\nroot.txt Conclusion Active is the canonical “intro to AD” box, and it’s a great one because every step mirrors a real-world misconfiguration. The GPP password is a genuine historical blunder (MS14-025): plenty of environments still have Groups.xml sitting in SYSVOL with a decryptable password, because the key is public. The root step is textbook Kerberoasting, made trivial here because the Administrator account carries an SPN.\nThe takeaway: on any AD foothold, two cheap wins to always check are anonymous or authenticated SMB shares for a GPP Groups.xml, and GetUserSPNs.py for Kerberoastable accounts. Both turn a low-priv position into credentials without touching an exploit.\nKill chain summary Phase Vector Result Recon nmap + anonymous SMB enumeration DC active.htb, Replication readable Foothold GPP password in Groups.xml → gpp-decrypt svc_tgs:GPPstillStandingStrong2k18 User svc_tgs access to Users share user.txt Root Kerberoast SPN-enabled Administrator → hashcat Administrator:Ticketmaster1968 - root.txt References GPP password decryption (MS14-025) - https://adsecurity.org/?p=2288 Kerberoasting - https://www.thehacker.recipes/ad/movement/kerberos/kerberoast Impacket (GetUserSPNs.py) - https://github.com/fortra/impacket ",
+  "wordCount" : "586",
+  "inLanguage": "en",
+  "image": "https://ctf-hallllow.blog/posts/active/featured.png","datePublished": "2026-10-13T00:00:00Z",
+  "dateModified": "2026-10-13T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "hallllow"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ctf-hallllow.blog/posts/active/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "hallllow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ctf-hallllow.blog/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body class="hw-on" id="top">
     <div class="hw-wall" aria-hidden="true"></div>
@@ -218,16 +290,16 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/active-directory/">Active-Directory</a></li>
-      <li><a href="http://localhost:1313/tags/gpp-password/">Gpp-Password</a></li>
-      <li><a href="http://localhost:1313/tags/kerberoasting/">Kerberoasting</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/active-directory/">Active-Directory</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/gpp-password/">Gpp-Password</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/kerberoasting/">Kerberoasting</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/remote/">
+  <a class="prev" href="https://ctf-hallllow.blog/posts/remote/">
     <span class="title">« Prev</span>
     <span>HTB - Remote</span>
   </a>
-  <a class="next" href="http://localhost:1313/posts/administrator/">
+  <a class="next" href="https://ctf-hallllow.blog/posts/administrator/">
     <span class="title">Next »</span>
     <span>HTB - Administrator</span>
   </a>
@@ -242,33 +314,34 @@
     <section class="rail-sec">
       <h2 class="rail-h">most_read</h2>
       <ul class="rail-reads">
+          <li><a href="/posts/pirate/">Pirate</a></li>
+          <li><a href="/posts/blackfield/">Blackfield</a></li>
+          <li><a href="/posts/jerry/">Jerry</a></li>
           <li><a href="/posts/vulncicada/">VulnCicada</a></li>
-          <li><a href="/posts/reddish/">Reddish</a></li>
-          <li><a href="/posts/manager/">Manager</a></li>
-          <li><a href="/posts/driver/">Driver</a></li>
       </ul>
     </section>
     <section class="rail-sec">
       <h2 class="rail-h">#tags</h2>
       <div class="rail-tags">
           <a href="/tags/active-directory/">Active-Directory</a>
+          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/adcs/">Adcs</a>
           <a href="/tags/dcsync/">Dcsync</a>
-          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/kerberoasting/">Kerberoasting</a>
-          <a href="/tags/bloodhound/">Bloodhound</a>
-          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/gmsa/">Gmsa</a>
+          <a href="/tags/asrep-roasting/">Asrep-Roasting</a>
+          <a href="/tags/bloodhound/">Bloodhound</a>
+          <a href="/tags/constrained-delegation/">Constrained-Delegation</a>
+          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/golden-ticket/">Golden-Ticket</a>
           <a href="/tags/mssql/">Mssql</a>
-          <a href="/tags/nfs/">Nfs</a>
-          <a href="/tags/password-spraying/">Password-Spraying</a>
       </div>
     </section>
 
     <section class="rail-sec">
       <h2 class="rail-h">timeline</h2>
       <ul class="rail-time">
+          <li><span class="mo">12/2026</span><span class="ct">3 posts</span></li>
           <li><span class="mo">11/2026</span><span class="ct">8 posts</span></li>
           <li><span class="mo">10/2026</span><span class="ct">12 posts</span></li>
           <li><span class="mo">09/2026</span><span class="ct">1 post</span></li>
@@ -283,7 +356,7 @@
 
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+        <span>&copy; 2026 <a href="https://ctf-hallllow.blog/">hallllow</a></span> · 
 
     
     

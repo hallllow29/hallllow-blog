@@ -2,50 +2,50 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Adcs on hallllow</title>
-    <link>http://localhost:1313/tags/adcs/</link>
+    <link>https://ctf-hallllow.blog/tags/adcs/</link>
     <description>Recent content in Adcs on hallllow</description>
     <image>
       <title>hallllow</title>
-      <url>http://localhost:1313/images/wallpaper.jpg</url>
-      <link>http://localhost:1313/images/wallpaper.jpg</link>
+      <url>https://ctf-hallllow.blog/images/wallpaper.jpg</url>
+      <link>https://ctf-hallllow.blog/images/wallpaper.jpg</link>
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/adcs/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://ctf-hallllow.blog/tags/adcs/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>HTB - VulnCicada</title>
-      <link>http://localhost:1313/posts/vulncicada/</link>
+      <link>https://ctf-hallllow.blog/posts/vulncicada/</link>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/vulncicada/</guid>
+      <guid>https://ctf-hallllow.blog/posts/vulncicada/</guid>
       <description>HTB VulnCicada (Medium). An NFS export leaks user profiles, and in one of them a photo of a sticky note hands me Rosie.Powell&amp;#39;s password. NTLM is off so I forge a Kerberos TGT to authenticate. Certipy flags the CA as ESC8, but with NTLM disabled I relay Kerberos over SMB with krbrelayx &#43; PetitPotam to enroll a certificate as the DC machine account. From the DC account I DCSync the domain, pass-the-hash as Administrator, and own the box.</description>
     </item>
     <item>
       <title>HTB - Manager</title>
-      <link>http://localhost:1313/posts/manager/</link>
+      <link>https://ctf-hallllow.blog/posts/manager/</link>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/manager/</guid>
+      <guid>https://ctf-hallllow.blog/posts/manager/</guid>
       <description>HTB Manager (Medium). SMB guest access plus a RID brute and a lazy password spray land operator:operator, who has MSSQL access. From the database I list the web root with xp_dirtree, find a leftover site backup, and pull raven&amp;#39;s creds from a hidden config file for a WinRM shell. Then ADCS ESC7: raven has ManageCA on the CA, so I grant myself the officer right, abuse the SubCA template to issue a certificate for the Administrator, and authenticate with it for domain admin.</description>
     </item>
     <item>
       <title>HTB - Authority</title>
-      <link>http://localhost:1313/posts/authority/</link>
+      <link>https://ctf-hallllow.blog/posts/authority/</link>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/authority/</guid>
+      <guid>https://ctf-hallllow.blog/posts/authority/</guid>
       <description>HTB Authority (Medium). An AD box via a PWM self-service password portal: anonymous/guest SMB access leaks Ansible automation, cracking an ansible-vault blob (ansible2john &#43; john) unlocks the PWM admin svc_pwm, a rogue LDAP profile &#43; Responder captures svc_ldap in cleartext for a WinRM shell, and an ADCS ESC1 template (plus an LDAP shell adding the user to Domain Admins) finishes the box as Administrator.</description>
     </item>
     <item>
       <title>hack.lu - Technical Debt</title>
-      <link>http://localhost:1313/posts/technical-debt/</link>
+      <link>https://ctf-hallllow.blog/posts/technical-debt/</link>
       <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/technical-debt/</guid>
+      <guid>https://ctf-hallllow.blog/posts/technical-debt/</guid>
       <description>hack.lu CTF - Technical Debt. From an unattend file in the WDS REMINST share to Domain Admin: svc_deploy creds, GPO abuse (pyGPOAbuse) for SYSTEM on the member server, then a chain of DNS hijack &#43; ADCS WebServer cert &#43; a rogue WSUS server (pyWSUS &#43; socat TLS &#43; Ligolo pivot) to push a SYSTEM &amp;#39;update&amp;#39; to the DC, finishing with DCSync.</description>
     </item>
     <item>
       <title>HTB - TombWatcher</title>
-      <link>http://localhost:1313/posts/tombwatcher/</link>
+      <link>https://ctf-hallllow.blog/posts/tombwatcher/</link>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/tombwatcher/</guid>
+      <guid>https://ctf-hallllow.blog/posts/tombwatcher/</guid>
       <description>HTB TombWatcher (Medium). Assumed-breach AD box: an ACL chain through BloodHound (targeted Kerberoasting, ReadGMSAPassword, ForceChangePassword, WriteOwner) leads to a WinRM shell as john, then restoring a deleted cert_admin account from the AD Recycle Bin and abusing ESC15 (CVE-2024-49019) for Administrator.</description>
     </item>
   </channel>

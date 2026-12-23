@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="dark">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>hack.lu - Technical Debt | hallllow</title>
 <meta name="keywords" content="active-directory, gpo-abuse, adcs, wsus, dns-hijack">
 <meta name="description" content="hack.lu CTF - Technical Debt. From an unattend file in the WDS REMINST share to Domain Admin: svc_deploy creds, GPO abuse (pyGPOAbuse) for SYSTEM on the member server, then a chain of DNS hijack &#43; ADCS WebServer cert &#43; a rogue WSUS server (pyWSUS &#43; socat TLS &#43; Ligolo pivot) to push a SYSTEM &#39;update&#39; to the DC, finishing with DCSync.">
 <meta name="author" content="hallllow">
-<link rel="canonical" href="http://localhost:1313/posts/technical-debt/">
+<link rel="canonical" href="https://ctf-hallllow.blog/posts/technical-debt/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.2f5ba2d76513f6b2c8f94c270d9bc4706ea61176cdb2dcab40029862dbd06d2a.css" integrity="sha256-L1ui12UT9rLI&#43;UwnDZvEcG6mEXbNstyrQAKYYtvQbSo=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<link rel="icon" href="https://ctf-hallllow.blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://ctf-hallllow.blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://ctf-hallllow.blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://ctf-hallllow.blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://ctf-hallllow.blog/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/technical-debt/">
+<link rel="alternate" hreflang="en" href="https://ctf-hallllow.blog/posts/technical-debt/">
 <noscript>
     <style>
         #theme-toggle,
@@ -36,7 +36,81 @@
 </script><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:url" content="https://ctf-hallllow.blog/posts/technical-debt/">
+  <meta property="og:site_name" content="hallllow">
+  <meta property="og:title" content="hack.lu - Technical Debt">
+  <meta property="og:description" content="hack.lu CTF - Technical Debt. From an unattend file in the WDS REMINST share to Domain Admin: svc_deploy creds, GPO abuse (pyGPOAbuse) for SYSTEM on the member server, then a chain of DNS hijack &#43; ADCS WebServer cert &#43; a rogue WSUS server (pyWSUS &#43; socat TLS &#43; Ligolo pivot) to push a SYSTEM &#39;update&#39; to the DC, finishing with DCSync.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-10-24T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-24T00:00:00+00:00">
+    <meta property="article:tag" content="Active-Directory">
+    <meta property="article:tag" content="Gpo-Abuse">
+    <meta property="article:tag" content="Adcs">
+    <meta property="article:tag" content="Wsus">
+    <meta property="article:tag" content="Dns-Hijack">
+      <meta property="og:image" content="https://ctf-hallllow.blog/images/wallpaper.jpg">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ctf-hallllow.blog/images/wallpaper.jpg">
+  <meta name="twitter:title" content="hack.lu - Technical Debt">
+  <meta name="twitter:description" content="hack.lu CTF - Technical Debt. From an unattend file in the WDS REMINST share to Domain Admin: svc_deploy creds, GPO abuse (pyGPOAbuse) for SYSTEM on the member server, then a chain of DNS hijack &#43; ADCS WebServer cert &#43; a rogue WSUS server (pyWSUS &#43; socat TLS &#43; Ligolo pivot) to push a SYSTEM &#39;update&#39; to the DC, finishing with DCSync.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Raids",
+      "item": "https://ctf-hallllow.blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "hack.lu - Technical Debt",
+      "item": "https://ctf-hallllow.blog/posts/technical-debt/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "hack.lu - Technical Debt",
+  "name": "hack.lu - Technical Debt",
+  "description": "hack.lu CTF - Technical Debt. From an unattend file in the WDS REMINST share to Domain Admin: svc_deploy creds, GPO abuse (pyGPOAbuse) for SYSTEM on the member server, then a chain of DNS hijack + ADCS WebServer cert + a rogue WSUS server (pyWSUS + socat TLS + Ligolo pivot) to push a SYSTEM 'update' to the DC, finishing with DCSync.",
+  "keywords": [
+    "active-directory", "gpo-abuse", "adcs", "wsus", "dns-hijack"
+  ],
+  "articleBody": " TL;DR - Null-auth SMB on the member server exposes the WDS REMINST share, whose unattend XML leaks svc_deploy:D3pl0y!_AgileCorp (base64 with the classic trailing Password quirk). BloodHound shows svc_deploy has GenericWrite over the SRV-BASELINE GPO, so pyGPOAbuse drops an immediate scheduled task that gives SYSTEM / local admin on SRV. Looting SRV yields the SRV$ machine hash and an email revealing the DC pulls WSUS updates over HTTPS. I hijack the WSUS DNS record (insecure dynamic update) to point at SRV, mint a legitimate ADCS WebServer cert for the WSUS name, and stand up a rogue WSUS (pyWSUS + socat TLS + a Ligolo pivot) that serves a Microsoft-signed PsExec as a SYSTEM ‘update’ - landing local admin on the DC, then DCSync for full domain compromise.\"\nEnvironment IP Host Role 10.244.0.10 DC - agile-corp.hacklu Domain Controller 10.244.0.20 SRV Member server (SMB) 172.16.10.10 wsus.agile-corp.hacklu WSUS server (isolated network) 1. Initial Enumeration An nmap scan showed two live hosts on the network, 10.244.0.10 and 10.244.0.20. The .10 is the DC and the .20 is a server serving SMB.\nScan of .10:\nScan of .20:\nI started with SMB on both using null authentication, and the DC’s SMB allowed null auth:\nThat looked like the likely entry point. I tried to list shares, it failed on the DC, but worked on the other, isolated machine:\nThere’s a non-default share, REMINST (the WDS / RemoteInstall share). WDS stores deployment images and, crucially, their answer files there, a classic spot for leftover credentials. I browsed in and pulled the XML sitting inside:\n2. Credentials from the Unattend File Opening the file, I spotted a user, svc_deploy with its password encoded in base64:\nDropping the base64 blob into CyberChef:\nThe decoded password is svc_deploy:D3pl0y!_AgileCorp. Note the trailing Password in the decoded output, that’s a known quirk of the unattend format: when the password is stored with PlainText=false, Windows appends the literal string Password to it before base64-encoding. So you strip that suffix and keep D3pl0y!_AgileCorp. (PlainText=false is not encryption, it’s just reversible base64, which is exactly why answer files should never sit on a readable share.)\nConfirming the credentials are valid:\nThe user is valid, with that password, on both machines.\n3. GPO Abuse → SYSTEM on SRV With a valid user, I ran BloodHound against the DC and looked at svc_deploy’s outbound control:\nsvc_deploy has GenericWrite (plus WriteOwner and WriteDacl) over the GPO SRV-BASELINE. Any one of those is enough to control the GPO. And a GPO only matters for what it’s linked to, this one is linked to the OU holding the SRV computer:\nSo anything I put in that GPO runs on the SRV. The abuse: with write access to the GPO, I inject an immediate scheduled task into its ScheduledTasks.xml. That task runs in the SYSTEM context of whatever machine applies the GPO, on the next policy refresh. I used pyGPOAbuse (the Python port of SharpGPOAbuse) for this:\nThe payload runs net localgroup administrators svc_deploy /add, dropping svc_deploy into the local administrators group. After the refresh, I confirmed with nxc:\n(Pwn3d!) on the .20 local admin on the SRV.\n4. Looting the SRV As local admin I dumped the SAM and LSA secrets:\nI was hoping for cached domain credentials of a Domain Admin to jump straight to the DC, but there were none. The gold here is the SRV$ machine account hash, a domain principal I now control.\nThe challenge description hinted there’s always something useful on the Administrators’ desktop, and since I’m now in that group, I went looking. There was a .eml file (an email):\nThe email tells us the DC pulls updates from WSUS every few minutes, and that the migration to HTTPS is “finally” done. That caught my attention, what if we could control that WSUS endpoint? Instead of fetching updates from the configured server, the DC would come to us.\nWSUS is a well-known lateral-movement / privesc vector: if you can make a target talk to a WSUS server you control, you can serve it a malicious “update” that runs as SYSTEM. See GoSecure’s original research (pywsus) and the syslifters WSUS handbook.\n5. Locating the WSUS Server A dig to find where wsus.agile-corp.hacklu lives:\nIt doesn’t live on our network, it’s out on 172.16.10.10, a separate subnet that neither we nor the SRV can reach directly. So “just point WUServer at ourselves” isn’t quite that simple; we have to make the DC come to a box we do control.\n6. DNS Hijack The DC resolves wsus.agile-corp.hacklu through its own AD-integrated DNS. If I change that record to point at the SRV (10.244.0.20), a box the DC can reach and I own, the DC’s update scan comes to me.\nModifying the record over LDAP with svc_deploy failed (insufficientAccessRights) — I don’t own that record. But the zone accepts insecure dynamic updates, which is a separate code path that ignores the LDAP ACL, so nsupdate overwrites it anyway:\nwsus.agile-corp.hacklu now resolves to the SRV.\n7. ADCS — Legitimate Certificate for the WSUS Name The email said the endpoint is HTTPS (:8531), and if you were paying attention, that endpoint was actually already there in the very first XML we pulled off the SMB share (the WUServer reg key pointed at https://wsus.agile-corp.hacklu:8531 all along). A rogue WSUS needs a certificate the DC will trust, or the TLS handshake fails and the DC never talks to us.\ncertipy find showed an ADCS CA (agile-corp-Root-CA) and the WebServer template with Enrollee Supplies Subject + Server Authentication, enrollable by Domain Computers:\nBecause the template lets the enrollee supply the subject, I requested a cert with the subject and DNS SAN set to wsus.agile-corp.hacklu, authenticating as SRV$ (a Domain Computer). It’s signed by the domain’s own Root CA, so the DC trusts it out of the box:\nThis part was a bit tricky. To request the cert over RPC I first had to tunnel into the SRV with Ligolo-ng. Why? From my attacking host I could only reach the DC on LDAP and SMB, the RPC path the enrollment needs wasn’t reachable directly. The SRV, being on the same network as the DC, can reach it on every port, so I pivot the RPC request through it.\nThe same tunnel carries the rest of the attack: the DC connects to the SRV on 8531, and Ligolo listeners on the SRV forward that back to my box where the rogue WSUS lives.\nSide note: certipy find also flagged this template as ESC15 / EKUwu (CVE-2024-49019) you can inject a Client Authentication application policy and impersonate a DA. I did try that route first, but PKINIT and Schannel both rejected the cert (the CA looked patched against it), so I fell back to the WSUS path. Writeups on ESC15 if you want to dig in: SpecterOps and TrustedSec.\n8. Rogue WSUS The rogue WSUS (pyWSUS) runs on my box and serves plain HTTP on 8530. Since the DC speaks HTTPS, I put socat in front to terminate TLS on 8531 with the legit cert from the previous step, forwarding to pyWSUS:\nsocat OPENSSL-LISTEN:8531,cert=wsus_cert.pem,key=wsus_key.pem,verify=0,reuseaddr,fork TCP:127.0.0.1:8530 And pyWSUS itself, serving a Microsoft-signed PsExec64.exe as the “update” (WSUS only accepts MS-signed binaries), with the command that adds svc_deploy to the DC’s local administrators:\nSo the full chain the DC walks is:\nDC → wsus.agile-corp.hacklu:8531 (= SRV, via DNS hijack) → Ligolo listener → my host → socat (TLS, legit cert) → pyWSUS Then I waited… and nothing came in. I was about to give up and try another route, but then it clicked the firewall on the SRV was probably dropping the inbound connection on 8531 (my earlier curl test had gone over loopback, which never touches the firewall). So I opened the ports:\nAnd a couple of seconds later, things started landing in my terminal the DC was finally talking to my rogue WSUS:\nThat’s the signal. Let’s check if our user is admin on the DC now:\n(Pwn3d!) on the DC local admin on a Domain Controller is effectively Domain Admin.\nOne more gotcha worth noting (cost me a few cycles): through the tunnel, pyWSUS built its download URL from self.client_address, which it saw as 127.0.0.1, so the DC was told to fetch the update from itself and the install died with 0x80240438. Patching that URL to https://wsus.agile-corp.hacklu:8531/... fixed it.\n9. Domain Compromise Now that we’re admin on the DC we can do whatever we want, dump the whole domain. DCSync:\nI tried to pop an interactive shell (impacket-wmiexec, psexec, even pass-the-hash with the Administrator hash from the dump) but none of them wanted to cooperate, the box kept hanging on the DCOM/service handshake (SMB signing enforced on the DC doesn’t help). Didn’t matter much though, all I actually needed was the flag, and since I’m admin I can just read it with nxc’s command execution:\nAnd bam, the flag:\nflag{wds_wsu5_3nd_0f_l1f3_but_n0t_3nd_0f_us3_981zkja3} (If you do want a stable shell on a signing-enforced DC, impacket-atexec or nxc ... -x tend to behave better than wmiexec/psexec, they go through the task scheduler / service control rather than DCOM.)\nAttack Chain Summary ImageUnattend.xml in REMINST (WDS) → svc_deploy (base64 UTF-16 + \"Password\" suffix) │ ▼ BloodHound: GenericWrite/WriteOwner/WriteDacl on GPO SRV-BASELINE pyGPOAbuse → scheduled task as SYSTEM → local admin on SRV │ ▼ SAM/LSA dump → SRV$ hash ; email reveals WSUS + DC FastScan insecure DNS dynamic update: wsus.agile-corp.hacklu → SRV │ ▼ ADCS (WebServer template, ESS): legit cert for wsus.agile-corp.hacklu rogue WSUS (pyWSUS) + socat TLS + Ligolo pivot (+ open SRV firewall) │ ▼ DC scan installs the \"update\" as SYSTEM local admin on DC → DCSync → Domain Admin References pyWSUS - GoSecure: https://github.com/GoSecure/pywsus · research: https://gosecure.ai/blog/2020/09/03/wsus-attacks-part-1-introducing-pywsus/ WSUS attack handbook - Syslifters: https://handbook.syslifters.com/pentesting-manual/active-directory/privilege-escalation/wsus pyGPOAbuse: https://github.com/Hackndo/pyGPOAbuse Ligolo-ng: https://github.com/nicocha30/ligolo-ng Certipy: https://github.com/ly4k/Certipy ESC15 / EKUwu (CVE-2024-49019) - SpecterOps: https://docs.specterops.io/ghostpack-docs/Certify.wik-mdx/esc15-ekuwu-application-policy-injection · TrustedSec: https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc ",
+  "wordCount" : "1633",
+  "inLanguage": "en",
+  "image": "https://ctf-hallllow.blog/images/wallpaper.jpg","datePublished": "2026-10-24T00:00:00Z",
+  "dateModified": "2026-10-24T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "hallllow"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ctf-hallllow.blog/posts/technical-debt/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "hallllow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ctf-hallllow.blog/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
 <body class="hw-on" id="top">
     <div class="hw-wall" aria-hidden="true"></div>
@@ -277,18 +351,18 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/active-directory/">Active-Directory</a></li>
-      <li><a href="http://localhost:1313/tags/gpo-abuse/">Gpo-Abuse</a></li>
-      <li><a href="http://localhost:1313/tags/adcs/">Adcs</a></li>
-      <li><a href="http://localhost:1313/tags/wsus/">Wsus</a></li>
-      <li><a href="http://localhost:1313/tags/dns-hijack/">Dns-Hijack</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/active-directory/">Active-Directory</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/gpo-abuse/">Gpo-Abuse</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/adcs/">Adcs</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/wsus/">Wsus</a></li>
+      <li><a href="https://ctf-hallllow.blog/tags/dns-hijack/">Dns-Hijack</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/ma/">
+  <a class="prev" href="https://ctf-hallllow.blog/posts/ma/">
     <span class="title">« Prev</span>
     <span>hack.lu - MA</span>
   </a>
-  <a class="next" href="http://localhost:1313/posts/delivery/">
+  <a class="next" href="https://ctf-hallllow.blog/posts/delivery/">
     <span class="title">Next »</span>
     <span>HTB - Delivery</span>
   </a>
@@ -303,33 +377,34 @@
     <section class="rail-sec">
       <h2 class="rail-h">most_read</h2>
       <ul class="rail-reads">
+          <li><a href="/posts/pirate/">Pirate</a></li>
+          <li><a href="/posts/blackfield/">Blackfield</a></li>
+          <li><a href="/posts/jerry/">Jerry</a></li>
           <li><a href="/posts/vulncicada/">VulnCicada</a></li>
-          <li><a href="/posts/reddish/">Reddish</a></li>
-          <li><a href="/posts/manager/">Manager</a></li>
-          <li><a href="/posts/driver/">Driver</a></li>
       </ul>
     </section>
     <section class="rail-sec">
       <h2 class="rail-h">#tags</h2>
       <div class="rail-tags">
           <a href="/tags/active-directory/">Active-Directory</a>
+          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/adcs/">Adcs</a>
           <a href="/tags/dcsync/">Dcsync</a>
-          <a href="/tags/acl-abuse/">Acl-Abuse</a>
           <a href="/tags/kerberoasting/">Kerberoasting</a>
-          <a href="/tags/bloodhound/">Bloodhound</a>
-          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/gmsa/">Gmsa</a>
+          <a href="/tags/asrep-roasting/">Asrep-Roasting</a>
+          <a href="/tags/bloodhound/">Bloodhound</a>
+          <a href="/tags/constrained-delegation/">Constrained-Delegation</a>
+          <a href="/tags/file-upload/">File-Upload</a>
           <a href="/tags/golden-ticket/">Golden-Ticket</a>
           <a href="/tags/mssql/">Mssql</a>
-          <a href="/tags/nfs/">Nfs</a>
-          <a href="/tags/password-spraying/">Password-Spraying</a>
       </div>
     </section>
 
     <section class="rail-sec">
       <h2 class="rail-h">timeline</h2>
       <ul class="rail-time">
+          <li><span class="mo">12/2026</span><span class="ct">3 posts</span></li>
           <li><span class="mo">11/2026</span><span class="ct">8 posts</span></li>
           <li><span class="mo">10/2026</span><span class="ct">12 posts</span></li>
           <li><span class="mo">09/2026</span><span class="ct">1 post</span></li>
@@ -344,7 +419,7 @@
 
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">hallllow</a></span> · 
+        <span>&copy; 2026 <a href="https://ctf-hallllow.blog/">hallllow</a></span> · 
 
     
     
