@@ -2,22 +2,22 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Sebackupprivilege on hallllow</title>
-    <link>https://ctf-hallllow.blog/tags/sebackupprivilege/</link>
+    <link>http://localhost:1313/tags/sebackupprivilege/</link>
     <description>Recent content in Sebackupprivilege on hallllow</description>
     <image>
       <title>hallllow</title>
-      <url>https://ctf-hallllow.blog/images/wallpaper.jpg</url>
-      <link>https://ctf-hallllow.blog/images/wallpaper.jpg</link>
+      <url>http://localhost:1313/images/wallpaper.jpg</url>
+      <link>http://localhost:1313/images/wallpaper.jpg</link>
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="https://ctf-hallllow.blog/tags/sebackupprivilege/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/sebackupprivilege/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>HTB - Blackfield</title>
-      <link>https://ctf-hallllow.blog/posts/blackfield/</link>
+      <link>http://localhost:1313/posts/blackfield/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/posts/blackfield/</guid>
+      <guid>http://localhost:1313/posts/blackfield/</guid>
       <description>HTB Blackfield (Hard). A guest SMB session lets me RID-brute the domain users (the profiles share is just decoys), feed them to kerbrute, and spot that support is AS-REP roastable. Cracking it gives a BloodHound path: ForceChangePassword over audit2020, who can read a forensic share holding an lsass dump. pypykatz pulls svc_backup from it for a WinRM shell, and svc_backup sits in Backup Operators, so I abuse SeBackupPrivilege with a shadow copy to steal ntds.dit and the SYSTEM hive, dump every hash, and pass-the-hash as Administrator.</description>
     </item>
   </channel>

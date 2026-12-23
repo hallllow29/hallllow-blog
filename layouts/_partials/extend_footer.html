@@ -1,54 +1,41 @@
-{{- /* hallllow — moving water-ripples + reveal-on-scroll */ -}}
 <script>
-(function(){
-  /* reveal on scroll */
-  var els=[].slice.call(document.querySelectorAll('.hw-reveal'));
-  if(els.length){
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
-      els.forEach(function(e,i){e.style.transitionDelay=(i%5)*60+'ms';io.observe(e);});
-    } else { els.forEach(function(e){e.classList.add('in');}); }
+(() => {
+  const music = document.getElementById('journal-audio');
+  const control = document.getElementById('music-control');
+  if (!music || !control) return;
+  const label = control.querySelector('b');
+  music.volume = 0.46;
+  function remember(key, value) {
+    try { sessionStorage.setItem('journal-' + key, value); } catch {}
   }
-
-  /* falling snow over the frozen peaks — fits the Norse scene */
-  var c=document.getElementById('hw-ripple'); if(!c) return;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce) return;
-  var ctx=c.getContext('2d'), DPR=Math.min(window.devicePixelRatio||1,2), W=0,H=0, flakes=[];
-  function resize(){
-    W=window.innerWidth; H=window.innerHeight; c.width=W*DPR; c.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
-    var n=Math.round(Math.min(130, W/14)); flakes=[];
-    for(var i=0;i<n;i++) flakes.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*2+0.6, s:Math.random()*0.55+0.22, d:Math.random()*6.28, sw:Math.random()*0.8+0.3, a:Math.random()*0.45+0.25});
+  function recall(key) {
+    try { return sessionStorage.getItem('journal-' + key); } catch { return null; }
   }
-  var t0=performance.now();
-  function draw(now){
-    var t=now-t0; ctx.clearRect(0,0,W,H);
-    for(var i=0;i<flakes.length;i++){ var f=flakes[i];
-      f.y+=f.s*0.9; f.x+=Math.sin(t*0.0005+f.d)*f.sw*0.4;
-      if(f.y>H+4){ f.y=-4; f.x=Math.random()*W; } if(f.x>W+4) f.x=-4; if(f.x<-4) f.x=W+4;
-      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.2832); ctx.fillStyle='rgba(228,234,242,'+f.a+')'; ctx.fill();
-    }
-    requestAnimationFrame(draw);
+  function display(playing) {
+    label.textContent = playing ? 'on' : 'off';
+    control.setAttribute('aria-pressed', String(playing));
   }
-  window.addEventListener('resize',resize); resize();
-  requestAnimationFrame(draw);
-})();
-
-/* reading progress bar + image lightbox (single posts) */
-(function(){
-  var post=document.querySelector('.post-single');
-  if(post){
-    var bar=document.createElement('div'); bar.className='hw-progress'; document.body.appendChild(bar);
-    function upd(){ var h=document.documentElement, top=h.scrollTop||document.body.scrollTop||0, max=h.scrollHeight-h.clientHeight; bar.style.transform='scaleX('+(max>0?top/max:0)+')'; }
-    window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+  music.addEventListener('playing', () => display(true));
+  music.addEventListener('pause', () => display(false));
+  async function play() {
+    try {
+      await music.play();
+      remember('music', 'on');
+    } catch { display(false); }
   }
-  var imgs=[].slice.call(document.querySelectorAll('.post-content img'));
-  if(imgs.length){
-    var ov=document.createElement('div'); ov.className='hw-lb'; ov.innerHTML='<img alt="">'; document.body.appendChild(ov);
-    var lbimg=ov.querySelector('img');
-    imgs.forEach(function(im){ im.style.cursor='zoom-in'; im.addEventListener('click',function(){ lbimg.src=im.currentSrc||im.src; ov.classList.add('on'); }); });
-    ov.addEventListener('click',function(){ ov.classList.remove('on'); });
-    window.addEventListener('keydown',function(e){ if(e.key==='Escape') ov.classList.remove('on'); });
+  control.addEventListener('click', () => {
+    if (music.paused) { play(); }
+    else { music.pause(); remember('music', 'off'); }
+  });
+  const position = Number(recall('position'));
+  if (Number.isFinite(position) && position > 0) music.currentTime = position;
+  // Sound is opt-in: it only resumes if the reader switched it on this session.
+  if (recall('music') === 'on') {
+    play();
+    document.addEventListener('click', event => {
+      if (event.isTrusted && !control.contains(event.target) && music.paused && recall('music') === 'on') play();
+    }, {once: true});
   }
+  window.addEventListener('pagehide', () => remember('position', music.currentTime));
 })();
 </script>

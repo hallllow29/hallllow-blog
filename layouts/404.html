@@ -1,8 +1,6 @@
 {{- define "main" }}
-<div class="nf">
-  <div class="nf-code">404</div>
-  <h1 class="nf-title">This hall stands empty</h1>
-  <p class="nf-text">The path you followed leads nowhere — moved, raided, or never forged. Turn back and find another way in.</p>
-  <a class="nf-home" href="{{ "/" | relLangURL }}">← back to ~/home</a>
+<div class="lost-path">
+  <p>The page may have moved. Pick up the trail in the journal.</p>
+  <a class="gold-button" href="{{ "" | relLangURL }}">{{ partial "journal_icon.html" "book" }} Return to the chronicle</a>
 </div>
 {{- end }}

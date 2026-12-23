@@ -2,50 +2,50 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Acl-Abuse on hallllow</title>
-    <link>https://ctf-hallllow.blog/tags/acl-abuse/</link>
+    <link>http://localhost:1313/tags/acl-abuse/</link>
     <description>Recent content in Acl-Abuse on hallllow</description>
     <image>
       <title>hallllow</title>
-      <url>https://ctf-hallllow.blog/images/wallpaper.jpg</url>
-      <link>https://ctf-hallllow.blog/images/wallpaper.jpg</link>
+      <url>http://localhost:1313/images/wallpaper.jpg</url>
+      <link>http://localhost:1313/images/wallpaper.jpg</link>
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="https://ctf-hallllow.blog/tags/acl-abuse/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/acl-abuse/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>HTB - Blackfield</title>
-      <link>https://ctf-hallllow.blog/posts/blackfield/</link>
+      <link>http://localhost:1313/posts/blackfield/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/posts/blackfield/</guid>
+      <guid>http://localhost:1313/posts/blackfield/</guid>
       <description>HTB Blackfield (Hard). A guest SMB session lets me RID-brute the domain users (the profiles share is just decoys), feed them to kerbrute, and spot that support is AS-REP roastable. Cracking it gives a BloodHound path: ForceChangePassword over audit2020, who can read a forensic share holding an lsass dump. pypykatz pulls svc_backup from it for a WinRM shell, and svc_backup sits in Backup Operators, so I abuse SeBackupPrivilege with a shadow copy to steal ntds.dit and the SYSTEM hive, dump every hash, and pass-the-hash as Administrator.</description>
     </item>
     <item>
       <title>HTB - Manager</title>
-      <link>https://ctf-hallllow.blog/posts/manager/</link>
+      <link>http://localhost:1313/posts/manager/</link>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/posts/manager/</guid>
+      <guid>http://localhost:1313/posts/manager/</guid>
       <description>HTB Manager (Medium). SMB guest access plus a RID brute and a lazy password spray land operator:operator, who has MSSQL access. From the database I list the web root with xp_dirtree, find a leftover site backup, and pull raven&amp;#39;s creds from a hidden config file for a WinRM shell. Then ADCS ESC7: raven has ManageCA on the CA, so I grant myself the officer right, abuse the SubCA template to issue a certificate for the Administrator, and authenticate with it for domain admin.</description>
     </item>
     <item>
       <title>HTB - Redelegate</title>
-      <link>https://ctf-hallllow.blog/posts/redelegate/</link>
+      <link>http://localhost:1313/posts/redelegate/</link>
       <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/posts/redelegate/</guid>
+      <guid>http://localhost:1313/posts/redelegate/</guid>
       <description>HTB Redelegate (Hard). Anonymous FTP leaks a KeePass vault, cracked with a SeasonYear! wordlist. The stored creds plus a password spray land Marie.Curie, who (via the Helpdesk group) can force-change passwords. That gives helen.frost and a WinRM shell, and helen (in the IT group) has GenericAll over FS01. With SeEnableDelegationPrivilege I configure FS01 for constrained delegation with protocol transition, S4U a ticket to the DC, and DCSync the Administrator for root.</description>
     </item>
     <item>
       <title>HTB - Administrator</title>
-      <link>https://ctf-hallllow.blog/posts/administrator/</link>
+      <link>http://localhost:1313/posts/administrator/</link>
       <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/posts/administrator/</guid>
+      <guid>http://localhost:1313/posts/administrator/</guid>
       <description>HTB Administrator (Medium). An assumed-breach AD box: chain ACLs from Olivia through Michael, Benjamin, Emily and Ethan using bloodyAD, crack a Password Safe vault for mid-chain creds, targeted-Kerberoast Ethan, and finish with DCSync for full domain compromise.</description>
     </item>
     <item>
       <title>HTB - Forest</title>
-      <link>https://ctf-hallllow.blog/posts/forest/</link>
+      <link>http://localhost:1313/posts/forest/</link>
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/posts/forest/</guid>
+      <guid>http://localhost:1313/posts/forest/</guid>
       <description>HTB Forest (Easy). A read-only domain controller leaks its user list over an SMB null session. One account, svc-alfresco, has Kerberos pre-auth disabled, so we AS-REP roast it, crack the hash, and log in over WinRM. BloodHound then reveals an ACL path to Domain Admin: GenericAll on Exchange Windows Permissions grants WriteDACL over the domain, which we turn into DCSync rights and dump the Administrator hash.</description>
     </item>
   </channel>

@@ -1,20 +1,9 @@
 {{- define "main" }}
-<header class="page-header">
-  <h1>{{ .Title }}</h1>
-</header>
-<p class="tab-quote">“A secret is a blade — it serves whoever learns to hold the hilt.”<span class="src">// lore · research &amp; notes</span></p>
-
-{{- with .Content }}<div class="post-content" style="margin-bottom:1.5rem;">{{ . }}</div>{{ end }}
-
+<div class="library-toolbar">
+<div class="folio-section-title"><p class="eyebrow"><span class="spear-rule"></span>Collected notes</p><h2>Research shelf</h2></div>
+</div>
 {{- $items := where site.RegularPages "Section" "research" }}
 
-<div class="term-win">
-  <div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span><span class="term-title">hallllow@lore: ~</span></div>
-  <input id="wuSearch" type="search" autocomplete="off" aria-label="search research"
-    placeholder="grep -i 'note' …" class="wu-search">
-</div>
-
-<div id="wuNoResults" class="wu-empty" hidden>Nothing matches that search.</div>
 
 {{- /* group by category, with an "Other" catch-all so nothing silently drops */ -}}
 {{- $cats := slice }}
@@ -44,7 +33,7 @@
             {{- with $tagline }}<p class="wu-sub">{{ . }}</p>{{ end }}
             <p class="wu-meta">{{ $p.Date.Format "Jan 2, 2006" }}</p>
           </div>
-          <div class="wu-card-foot"><span>Read →</span></div>
+          <div class="wu-card-foot">Read field note {{ partial "journal_icon.html" "arrow" }}</div>
         </a>
       {{- end }}
     </div>
@@ -52,26 +41,5 @@
   {{- end }}
 {{- end }}
 
-<script>
-(function () {
-  var input = document.getElementById("wuSearch");
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".wu-card"));
-  var groups = Array.prototype.slice.call(document.querySelectorAll("[data-group]"));
-  var none = document.getElementById("wuNoResults");
-  input.addEventListener("input", function () {
-    var q = input.value.trim().toLowerCase();
-    var any = false;
-    cards.forEach(function (c) {
-      var hit = !q || c.getAttribute("data-search").indexOf(q) !== -1;
-      c.style.display = hit ? "" : "none";
-      if (hit) any = true;
-    });
-    groups.forEach(function (g) {
-      var visible = g.querySelectorAll('.wu-card:not([style*="display: none"])').length;
-      g.style.display = visible ? "" : "none";
-    });
-    none.hidden = any;
-  });
-})();
-</script>
+
 {{- end }}

@@ -1,23 +1,47 @@
 {{- define "main" }}
 {{- $pages := where site.RegularPages "Section" "in" (slice "posts" "research") }}
-{{- $paginator := .Paginate (sort $pages "Date" "desc") }}
-
-<div class="feed-head">
-  <span class="feed-prompt">hallllow@valhalla</span><span class="feed-colon">:</span><span class="feed-path">~/home</span>
-  <span class="feed-cur" aria-hidden="true"></span>
-</div>
-
-<div class="feed">
-  {{- range $paginator.Pages }}
-    {{- partial "hw_feedcard.html" . }}
-  {{- end }}
-</div>
-
-{{- if gt $paginator.TotalPages 1 }}
-<nav class="feed-nav">
-  {{- if $paginator.HasPrev }}<a class="fn-btn" href="{{ $paginator.Prev.URL }}">‹ newer</a>{{ else }}<span></span>{{ end }}
-  <span class="fn-count">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
-  {{- if $paginator.HasNext }}<a class="fn-btn" href="{{ $paginator.Next.URL }}">older ›</a>{{ else }}<span></span>{{ end }}
-</nav>
+{{- $paginator := .Paginate (sort $pages "Date" "desc") 9 }}
+{{ partial "folio_banner.html" . }}
+<div class="book-paper home-paper">
+{{- if eq $paginator.PageNumber 1 }}
+<section class="home-author" aria-label="About the author">
+  {{ with resources.Get "images/logo.png" }}{{ with .Fill "176x176 Center" }}<a class="crest crest-lg" href="{{ "whoami/" | relURL }}" aria-label="About hallllow"><img src="{{ .RelPermalink }}" alt="" width="88" height="88"></a>{{ end }}{{ end }}
+  <div class="home-author-copy">
+    <span class="eyebrow"><span class="spear-rule"></span>Who writes this</span>
+    <strong>Hey, I'm hallllow</strong>
+    <span class="home-author-line">Red teamer from Portugal. Ex-army, AppSec by day, Active Directory by night. This is where I dump my write-ups and research.</span>
+  </div>
+  <div class="home-author-certs" aria-label="Certifications: CPTS, CCNA, eJPTv2, THM PT1">
+    {{ range slice "cpts.png" "ccna.png" "ejpt.svg" "pt1.svg" }}<i><img src="{{ printf "images/certs/%s" . | relURL }}" alt="" loading="lazy"></i>{{ end }}
+  </div>
+  <div class="home-author-links">
+    {{ range site.Params.socialIcons }}<a class="social-btn" href="{{ .url }}" target="_blank" rel="me noopener">{{ partial "journal_icon.html" .name }}{{ cond (eq .name "github") "GitHub" "LinkedIn" }}</a>{{ end }}
+    <a class="home-author-more" href="{{ "whoami/" | relURL }}">More about me {{ partial "journal_icon.html" "arrow" }}</a>
+  </div>
+</section>
+<section class="ledger" aria-label="Journal statistics">
+  <dl class="ledger-items">
+    {{- $boxes := where $pages "Params.categories" "intersect" (slice "HackTheBox") }}
+    {{- $win := len (where $boxes "Params.os" "Windows") }}
+    {{- range slice (dict "n" (len $boxes) "label" "Machines rooted") (dict "n" (len (where $pages "Params.tags" "intersect" (slice "active-directory"))) "label" "Active Directory boxes") (dict "n" (len (where $boxes "Params.difficulty" "in" (slice "Hard" "Insane"))) "label" "Hard & Insane") (dict "n" (printf "%d / %d" $win (sub (len $boxes) $win)) "label" "Windows / Linux") }}
+    <div class="ledger-item"><div><dt>{{ .label }}</dt><dd>{{ .n }}</dd></div></div>
+    {{- end }}
+  </dl>
+</section>
 {{- end }}
+<section id="dispatches" class="dispatches">
+  <div class="dispatch-head">
+    <div><p class="eyebrow"><span class="spear-rule"></span>The archive</p>
+      {{ if eq $paginator.PageNumber 1 }}<h2>Latest dispatches</h2>{{ else }}<h2>Dispatches</h2>{{ end }}</div>
+    <a class="archive-link" href="{{ "archive/" | relURL }}">View archive {{ partial "journal_icon.html" "arrow" }}</a>
+  </div>
+  <div class="dispatch-grid">
+    {{- range $paginator.Pages }}
+    {{ partial "dispatch_card.html" . }}
+    {{- end }}
+  </div>
+  {{ if gt $paginator.TotalPages 1 }}<nav class="feed-nav" aria-label="Journal pages">{{ if $paginator.HasPrev }}<a class="fn-btn" href="{{ $paginator.Prev.URL }}">← Newer</a>{{ else }}<span></span>{{ end }}<span class="fn-count">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>{{ if $paginator.HasNext }}<a class="fn-btn" href="{{ $paginator.Next.URL }}">Older →</a>{{ end }}</nav>{{ end }}
+</section>
+{{ partial "leaf_foot.html" . }}
+</div>
 {{- end }}

@@ -1,15 +1,19 @@
 {{- define "main" }}
-<article class="who">
-
-  <div class="who-head hw-reveal">
-    <div class="who-prompt">$ whoami</div>
-    <h1 class="who-name">{{ site.Params.author | default "hallllow" }}</h1>
-    <p class="who-tagline"><span class="who-handle">@hallllow</span> · Red Teaming · Active Directory · Security Student</p>
-    <p class="who-loc">Portugal · MSc Cybersecurity @ FCUP · ex-military (6.5y)</p>
-    <p class="who-quote">“Up the frozen peaks — from a foothold to the whole domain.”</p>
-  </div>
-
-  <div class="who-certs hw-reveal">
+<article class="author-layout">
+  <aside class="author-record">
+    <p class="eyebrow"><span class="spear-rule"></span>Author record</p>
+    <div class="record-head">
+      {{ with resources.Get "images/logo.png" }}{{ with .Fill "176x176 Center" }}<span class="crest crest-lg"><img src="{{ .RelPermalink }}" alt="hallllow's seagull" width="88" height="88"></span>{{ end }}{{ end }}
+      <div><h2>hallllow</h2>
+      <p class="author-loc">Portugal · MSc Cybersecurity @ FCUP · ex-military (6.5y)</p></div>
+    </div>
+    <h3>Certifications</h3>
+  <div class="who-certs">
+    <div class="cert">
+      <span class="cert-ic"><img src="/images/certs/cpts.png" alt="CPTS" loading="lazy"></span>
+      <span class="cert-t">CPTS</span>
+      <span class="cert-d">HackTheBox Certified Penetration Testing Specialist</span>
+    </div>
     <div class="cert">
       <span class="cert-ic"><img src="/images/certs/ccna.png" alt="CCNA" loading="lazy"></span>
       <span class="cert-t">CCNA</span>
@@ -27,16 +31,15 @@
     </div>
   </div>
 
-  <h2 class="who-about hw-reveal"><span class="bar" aria-hidden="true"></span>About</h2>
-  <div class="who-body post-content hw-reveal">
+  </aside>
+  <section class="author-story">
+    <div class="folio-section-title"><p class="eyebrow"><span class="spear-rule"></span>Personal history</p><h2>Behind the journal</h2></div>
+  <div class="who-body post-content">
     {{ .Content }}
   </div>
 
-  <a class="who-story hw-reveal" href="/posts/">
-    <span class="who-story-prompt">$ cat ~/raids.md</span>
-    <span class="who-story-t">Read the write-ups →</span>
-    <span class="who-story-d">Boxes, CTFs and the rabbit holes in between.</span>
-  </a>
-
+    <blockquote class="author-motto">“Up the frozen peaks — from a foothold to the whole domain.”</blockquote>
+    <a class="archive-link" href="{{ "posts/" | relURL }}">Read the write-ups {{ partial "journal_icon.html" "arrow" }}</a>
+  </section>
 </article>
 {{- end }}

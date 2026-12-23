@@ -2,22 +2,22 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Default-Credentials on hallllow</title>
-    <link>https://ctf-hallllow.blog/tags/default-credentials/</link>
+    <link>http://localhost:1313/tags/default-credentials/</link>
     <description>Recent content in Default-Credentials on hallllow</description>
     <image>
       <title>hallllow</title>
-      <url>https://ctf-hallllow.blog/images/wallpaper.jpg</url>
-      <link>https://ctf-hallllow.blog/images/wallpaper.jpg</link>
+      <url>http://localhost:1313/images/wallpaper.jpg</url>
+      <link>http://localhost:1313/images/wallpaper.jpg</link>
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="https://ctf-hallllow.blog/tags/default-credentials/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/default-credentials/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>HTB - Jerry</title>
-      <link>https://ctf-hallllow.blog/posts/jerry/</link>
+      <link>http://localhost:1313/posts/jerry/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/posts/jerry/</guid>
+      <guid>http://localhost:1313/posts/jerry/</guid>
       <description>HTB Jerry (Easy). One port, an Apache Tomcat 7 with the manager app exposed. Default creds tomcat:s3cret get me in, I deploy a WAR with a JSP webshell for RCE, upgrade to a reverse shell, and since Tomcat runs as SYSTEM both flags are right there on the Administrator desktop. One of the shortest boxes on HTB.</description>
     </item>
   </channel>

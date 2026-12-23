@@ -19,20 +19,23 @@
 {{- $isList := (or (ne .Kind "page") (eq .Layout "archives") (eq .Layout "search")) }}
 <body class="{{ if $isList }}list {{ end }}hw-on{{ if .IsHome }} hw-home{{ end }}" id="top">
 
-    {{- /* site-wide immersive background: wallpaper + mood veil + moving water-ripples */}}
-    <div class="hw-wall" aria-hidden="true"></div>
-    <div class="hw-veil" aria-hidden="true"></div>
-    <canvas id="hw-ripple" aria-hidden="true"></canvas>
+    {{ partial "journal_header.html" . }}
+    <main id="journal-main" tabindex="-1" class="journal-main book-spread{{ if not .IsHome }} journal-interior{{ end }}">
+        {{ if not .IsHome }}{{ partial "folio_banner.html" . }}<div class="book-paper folio-body">{{ end }}
+        {{- block "main" . }}{{ end }}
+        {{ if not .IsHome }}
+          {{ if .IsSection }}
+            {{ $next := index (dict "posts" "research" "research" "arsenal" "arsenal" "whoami") .Section }}
+            {{ with $next }}{{ with site.GetPage . }}
+            <a class="turn-chapter" href="{{ .RelPermalink }}"><span>Next chapter</span><strong>{{ .LinkTitle }}</strong>{{ partial "journal_icon.html" "arrow" }}</a>
+            {{ end }}{{ end }}
+          {{ end }}
+          {{ partial "leaf_foot.html" . }}
+        </div>{{ end }}
+    </main>
 
-    <div class="hw-shell">
-        {{- partial "hw_sidebar.html" . }}
-        <main class="main">
-            {{- block "main" . }}{{ end }}
-        </main>
-        {{- partial "hw_rail.html" . }}
-    </div>
-
-    {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+    {{ partial "hw_cmdk.html" . }}
+    {{ partial "journal_footer.html" . }}
 </body>
 
 </html>

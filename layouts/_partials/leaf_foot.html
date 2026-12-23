@@ -1,0 +1,10 @@
+{{- /* Closing lines of the right-hand page: links and colophon live inside the book so nothing trails below it. */ -}}
+<footer class="leaf-foot">
+  <nav class="journal-links" aria-label="Elsewhere">
+    {{- range site.Params.socialIcons }}<a href="{{ .url }}" target="_blank" rel="me noopener">{{ title .name }}</a>{{ end }}
+    <a href="{{ "tags/" | relLangURL }}">Tags</a>
+    <a href="{{ "archive/" | relLangURL }}">Archive</a>
+    <a href="{{ "index.xml" | relLangURL }}">RSS</a>
+  </nav>
+  {{ if not (.Param "hideFooter") }}<p class="leaf-colophon">© {{ now.Year }} {{ site.Title }} · Built with <a href="https://gohugo.io/" rel="noopener" target="_blank">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a></p>{{ end }}
+</footer>

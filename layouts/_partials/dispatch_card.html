@@ -1,0 +1,17 @@
+{{- $machine := in (default slice .Params.categories) "HackTheBox" -}}
+{{- $cover := .Resources.GetMatch "featured.*" -}}
+{{- $title := .Title | replaceRE "(?i)^(htb|hack\\.lu)\\s*-\\s*" "" -}}
+<article><a class="dispatch-card" href="{{ .RelPermalink }}">
+  <div class="dispatch-art{{ if $machine }} machine-art{{ end }}">
+    {{ if $cover }}
+      <img src="{{ $cover.RelPermalink }}" alt="" loading="lazy">
+    {{ else if not $machine }}
+      {{ $art := cond (eq .Section "research") "journal-raven" "journal-rider" }}
+      <img src="{{ printf "images/%s.webp" $art | relURL }}" alt="" loading="lazy">
+    {{ end }}
+    {{ with .Params.difficulty }}<span class="rank rank-{{ lower . }}"><i></i>{{ . }}</span>{{ end }}
+  </div>
+  <div class="dispatch-body"><p class="dispatch-meta">{{ with .Params.categories }}{{ index . 0 }}<span>◆</span>{{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>{{ with .Params.difficulty }}<span>◆</span><span class="lvl lvl-{{ lower . }}">{{ . }}</span>{{ end }}</p>
+  <h3>{{ $title }}</h3>
+  <p class="dispatch-summary">{{ .Summary | plainify | truncate 140 }}</p></div>
+</a></article>

@@ -2,6 +2,7 @@
 # Edit these to your real projects — name, rune glyph, description, language, tag, url.
 - name: hackbot
   rune: "ᚺ"
+  image: images/hackbot-workshop.webp
   desc: "A hacking assistant I built — my first tool in the armoury, sitting on GitHub. More to come."
   lang: Python
   tag: offensive

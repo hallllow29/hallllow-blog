@@ -1,0 +1,52 @@
+{{- $chapters := .TableOfContents }}
+{{- $hasChapters := in $chapters "<a " }}
+<div class="reader-layout" data-copy-code="{{ .Param "ShowCodeCopyButtons" }}">
+  <aside class="reader-index">
+    <a class="reader-back" href="{{ .Parent.RelPermalink }}"><span aria-hidden="true">←</span> {{ .Parent.LinkTitle }}</a>
+    {{ if $hasChapters }}<details class="reader-contents">
+      <summary>{{ partial "journal_icon.html" "book" }} In this entry</summary>
+      {{ $chapters }}
+    </details>{{ end }}
+    <button class="reader-size" type="button" aria-pressed="false" hidden><span aria-hidden="true">A<span>a</span></span> Larger text</button>
+  </aside>
+  <article class="post-single reader-sheet">
+    {{ if eq .Section "posts" }}{{ partial "hw_boxinfo.html" . }}{{ end }}
+    {{ with .Description }}<details class="reader-synopsis"><summary>Author’s synopsis</summary><p>{{ . }}</p></details>{{ end }}
+  {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+  {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
+  {{- $body := .Content }}
+  {{- if in (default slice .Params.categories) "HackTheBox" }}
+    {{- with .Resources.GetMatch "featured.*" }}
+      {{/* The banner already renders the machine portrait. Omit only a standalone copy at the start of the manuscript. */}}
+      {{- $lead := printf `(?is)^\s*<p(?:\s[^>]*)?>\s*<img\b[^>]*\ssrc="\Q%s\E"[^>]*>\s*</p>` .Name }}
+      {{- $body = replaceRE $lead "" $body | safeHTML }}
+    {{- end }}
+  {{- end }}
+  {{ with $body }}
+    <div class="post-content md-content">
+      {{ if $.Param "disableAnchoredHeadings" }}{{ . }}{{ else }}{{ partial "anchored_headings.html" . }}{{ end }}
+    </div>
+  {{ end }}
+
+  {{- partial "extend_post_content.html" . }}
+
+  <footer class="post-footer">
+    {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+    <ul class="post-tags">
+      {{- range ($.GetTerms $tags) }}
+      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+    {{- if (.Param "ShowPostNavLinks") }}
+    {{- partial "post_nav_links.html" . }}
+    {{- end }}
+    {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
+    {{- partial "share_icons.html" . -}}
+    {{- end }}
+  </footer>
+
+  {{- if (.Param "comments") }}
+  {{- partial "comments.html" . }}
+  {{- end }}
+  </article>
+</div>

@@ -1,114 +1,42 @@
 {{- define "main" }}
-<header class="page-header">
-  <h1>{{ .Title }}</h1>
-</header>
-<p class="tab-quote">“Every stronghold has a gate its lords forgot to bar — and that gate is mine.”<span class="src">// raids · boxes &amp; CTFs</span></p>
-
-<div class="term-win">
-  <div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span><span class="term-title">hallllow@raids: ~</span></div>
-  <input id="wuSearch" type="search" autocomplete="off" aria-label="search raids"
-    placeholder="grep -i 'box name' …" class="wu-search">
-</div>
-<div id="wuNoResults" class="wu-empty" hidden>No raids match that search.</div>
-
-{{- $posts := where site.RegularPages "Section" "posts" }}
-{{- $htb := where $posts "Params.categories" "intersect" (slice "HackTheBox") }}
-{{- $ctf := complement $htb $posts }}
-{{- $diffs := slice "Insane" "Hard" "Medium" "Easy" }}
-
-{{- $platforms := slice
-  (dict "name" "HackTheBox" "pages" $htb "byDiff" true)
-  (dict "name" "CTF's"      "pages" $ctf "byDiff" false) }}
-
-{{- range $plat := $platforms }}
-  {{- if $plat.pages }}
-  <section class="idx-plat" data-plat>
-    <h2 class="idx-plat-title">{{ $plat.name }}</h2>
-
-    {{- if $plat.byDiff }}
-      {{/* HackTheBox / VulnLab — grouped by difficulty */}}
-      {{- range $d := $diffs }}
-        {{- $grp := sort (where $plat.pages "Params.difficulty" $d) "Date" "desc" }}
-        {{- if $grp }}
-        <details class="idx-group">
-          <summary>
-            <span class="idx-caret"></span>
-            <span class="idx-group-name diff-{{ lower $d }}">{{ $d }}</span>
-            <span class="idx-count">{{ len $grp }}</span>
-          </summary>
-          <ul class="idx-list">
-            {{- range $grp }}
-              {{- $title := .Title | replaceRE "(?i)^htb\\s*-\\s*" "" }}
-              {{- $search := lower (printf "%s %s %s" .Title (delimit (default (slice) .Params.tags) " ") (delimit (default (slice) .Params.categories) " ")) }}
-              <li class="idx-row" data-search="{{ $search }}">
-                <a href="{{ .RelPermalink }}">
-                  <span class="idx-mark">❖</span>
-                  <span class="idx-name">{{ $title }}</span>
-                  {{- with .Params.os }}<span class="idx-os {{ if eq (lower .) "windows" }}win{{ else }}nix{{ end }}"><span class="dot"></span>{{ . }}</span>{{ end }}
-                  <span class="idx-go">read →</span>
-                </a>
-              </li>
-            {{- end }}
-          </ul>
-        </details>
-        {{- end }}
-      {{- end }}
-
-    {{- else }}
-      {{/* CTF's — grouped by event, no difficulty */}}
-      {{- $cats := slice }}
-      {{- range $plat.pages }}{{ range .Params.categories }}{{ $cats = $cats | append . }}{{ end }}{{ end }}
-      {{- $cats = $cats | uniq | sort }}
-      {{- range $c := $cats }}
-        {{- $grp := sort (where $plat.pages "Params.categories" "intersect" (slice $c)) "Date" "desc" }}
-        {{- if $grp }}
-        <details class="idx-group">
-          <summary>
-            <span class="idx-caret"></span>
-            <span class="idx-group-name">{{ $c }}</span>
-            <span class="idx-count">{{ len $grp }}</span>
-          </summary>
-          <ul class="idx-list">
-            {{- range $grp }}
-              {{- $title := .Title | replaceRE "(?i)^(htb|hack\\.lu)\\s*-\\s*" "" }}
-              {{- $search := lower (printf "%s %s %s" .Title (delimit (default (slice) .Params.tags) " ") (delimit (default (slice) .Params.categories) " ")) }}
-              <li class="idx-row" data-search="{{ $search }}">
-                <a href="{{ .RelPermalink }}">
-                  <span class="idx-mark">❖</span>
-                  <span class="idx-name">{{ $title }}</span>
-                  <span class="idx-go">read →</span>
-                </a>
-              </li>
-            {{- end }}
-          </ul>
-        </details>
-        {{- end }}
-      {{- end }}
-    {{- end }}
-  </section>
+{{- $pages := .RegularPages.ByDate.Reverse }}
+{{- $groups := slice }}
+{{- $ranked := slice "Easy" "Medium" "Hard" "Insane" }}
+{{- range $level := $ranked }}
+  {{- with where $pages "Params.difficulty" $level }}
+    {{- $groups = $groups | append (dict "label" $level "pages" .) }}
   {{- end }}
 {{- end }}
+{{- with complement (where $pages "Params.difficulty" "in" $ranked) $pages }}
+  {{- $groups = $groups | append (dict "label" "Unrated" "pages" .) }}
+{{- end }}
+<div class="catalogue">
+  <section class="raid-register">
+    <div class="register-title"><div class="folio-section-title"><p class="eyebrow"><span class="spear-rule"></span>Field reports</p><h2>Raid register</h2></div>
+      {{ with index $pages 0 }}<a href="{{ .RelPermalink }}" class="archive-link">Latest raid {{ partial "journal_icon.html" "arrow" }}</a>{{ end }}</div>
+    <div class="register-filters">
+      <label class="folio-search">{{ partial "journal_icon.html" "search" }}<input type="search" id="register-query" placeholder="Search machines or tags…" aria-label="Search raids by title, platform, operating system, or tag"></label>
+      <select id="register-level" aria-label="Filter by difficulty">
+        <option value="">All difficulties</option>
+        {{ range $groups }}<option>{{ .label }}</option>{{ end }}
+      </select>
+    </div>
+    <p class="register-count" aria-live="polite"><span id="register-count">{{ len $pages }}</span> of {{ len $pages }} reports</p>
+    {{ range $groups }}
+    <section class="register-group" data-level="{{ .label }}" aria-labelledby="level-{{ lower .label }}">
+      <h3 id="level-{{ lower .label }}"><span class="level-marker" aria-hidden="true"></span>{{ .label }}<small>{{ len .pages }}</small></h3>
+      <ul class="register-list">
+      {{ range .pages }}
+      <li data-search="{{ lower (delimit (slice .Title (default "" .Params.os) (delimit (default slice .Params.tags) " ") (delimit (default slice .Params.categories) " ")) " ") }}">
+        <a href="{{ .RelPermalink }}"><span class="register-mark">{{ with .Resources.GetMatch "featured.*" }}<img src="{{ .RelPermalink }}" alt="" loading="lazy">{{ else }}{{ partial "journal_icon.html" "swords" }}{{ end }}</span><span class="register-entry"><strong>{{ .Title | replaceRE "(?i)^(htb|hack\\.lu)\\s*-\\s*" "" }}</strong><small>{{ delimit (default slice .Params.categories) " · " }}{{ with .Params.os }} · {{ . }}{{ end }}</small></span>
+        {{ with .Params.difficulty }}<span class="lvl lvl-{{ lower . }}">{{ . }}</span>{{ end }}{{ partial "journal_icon.html" "arrow" }}</a>
+      </li>
+      {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+    <p class="folio-empty" id="register-empty" hidden>No reports match these filters.</p>
+  </section>
+</div>
 
-<script>
-(function () {
-  var input = document.getElementById("wuSearch");
-  var rows = [].slice.call(document.querySelectorAll(".idx-row"));
-  var groups = [].slice.call(document.querySelectorAll(".idx-group"));
-  var plats = [].slice.call(document.querySelectorAll("[data-plat]"));
-  var none = document.getElementById("wuNoResults");
-  if (!input) return;
-  function visibleRows(el){ return el.querySelectorAll('.idx-row:not([data-hidden])').length; }
-  input.addEventListener("input", function () {
-    var q = input.value.trim().toLowerCase(); var any = false;
-    rows.forEach(function (r) {
-      var hit = !q || r.getAttribute("data-search").indexOf(q) !== -1;
-      if (hit) { r.removeAttribute("data-hidden"); r.style.display = ""; any = true; }
-      else { r.setAttribute("data-hidden", ""); r.style.display = "none"; }
-    });
-    groups.forEach(function (g) { var v = visibleRows(g); g.style.display = v ? "" : "none"; if (q && v) g.open = true; });
-    plats.forEach(function (p) { p.style.display = visibleRows(p) ? "" : "none"; });
-    none.hidden = any;
-  });
-})();
-</script>
 {{- end }}

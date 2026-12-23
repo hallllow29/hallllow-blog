@@ -1,13 +1,8 @@
 {{- define "main" }}
-<header class="page-header">
-  <h1>{{ .Title }}</h1>
-</header>
-<p class="tab-quote">“Every name opens a different door.”<span class="src">// {{ .Data.Singular }} · {{ len .Pages }} write-up{{ if gt (len .Pages) 1 }}s{{ end }}</span></p>
-
 {{- $paginator := .Paginate .Pages }}
-<div class="feed">
+<div class="dispatch-grid">
   {{- range $paginator.Pages }}
-    {{- partial "hw_feedcard.html" . }}
+    {{- partial "dispatch_card.html" . }}
   {{- end }}
 </div>
 

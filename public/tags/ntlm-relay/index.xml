@@ -2,22 +2,22 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Ntlm-Relay on hallllow</title>
-    <link>https://ctf-hallllow.blog/tags/ntlm-relay/</link>
+    <link>http://localhost:1313/tags/ntlm-relay/</link>
     <description>Recent content in Ntlm-Relay on hallllow</description>
     <image>
       <title>hallllow</title>
-      <url>https://ctf-hallllow.blog/images/wallpaper.jpg</url>
-      <link>https://ctf-hallllow.blog/images/wallpaper.jpg</link>
+      <url>http://localhost:1313/images/wallpaper.jpg</url>
+      <link>http://localhost:1313/images/wallpaper.jpg</link>
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="https://ctf-hallllow.blog/tags/ntlm-relay/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/ntlm-relay/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>HTB - Pirate</title>
-      <link>https://ctf-hallllow.blog/posts/pirate/</link>
+      <link>http://localhost:1313/posts/pirate/</link>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/posts/pirate/</guid>
+      <guid>http://localhost:1313/posts/pirate/</guid>
       <description>HTB Pirate (Hard). An assumed-breach AD maze: pre-Windows 2000 computer accounts give a foothold, which can read two gMSA passwords. The DC turns out to be a Hyper-V host hiding a second machine (WEB01) on an internal network, reached with a ligolo pivot. WEB01 still allows NTLMv1, so I coerce it over WebDAV and relay to LDAP for RBCD, impersonate Administrator for a shell, and loot a.white. The finish is the subtle one: a.white_adm has constrained delegation to WEB01 plus WriteSPN, so I hijack the DC&amp;#39;s SPN to redelegate that delegation onto the domain controller itself and DCSync.</description>
     </item>
   </channel>

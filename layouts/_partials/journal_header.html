@@ -1,0 +1,24 @@
+<header class="journal-header">
+  <div class="journal-bar measure">
+    <a class="journal-brand" href="{{ "" | relLangURL }}" aria-label="Hallllow home">
+      {{ with resources.Get "images/logo.png" }}{{ with .Fill "112x112 Center" }}<span class="crest"><img src="{{ .RelPermalink }}" alt="" width="56" height="56"></span>{{ end }}{{ end }}
+      <span><strong>Hallllow</strong><small>Field journal</small></span>
+    </a>
+    <nav class="journal-nav" aria-label="Main navigation">
+      {{- $current := . }}
+      {{- range slice (dict "label" "Chronicle" "section" "" "path" "/") (dict "label" "Raids" "section" "posts" "path" "/posts/") (dict "label" "Lore" "section" "research" "path" "/research/") (dict "label" "Arsenal" "section" "arsenal" "path" "/arsenal/") (dict "label" "Whoami" "section" "whoami" "path" "/whoami/") }}
+      <a href="{{ .path | relLangURL }}" {{ if or (and $current.IsHome (eq .path "/")) (and (ne .section "") (eq $current.Section .section)) }}aria-current="page"{{ end }}>{{ .label }}</a>
+      {{- end }}
+    </nav>
+    <div class="journal-actions">
+      {{ range site.Params.socialIcons }}<a class="journal-social" href="{{ .url }}" target="_blank" rel="me noopener" aria-label="{{ title .name }}" title="{{ title .name }}">{{ partial "journal_icon.html" .name }}</a>{{ end }}
+      <button id="cmdk-open" class="journal-search" type="button" aria-label="Search journal" title="Search (Ctrl or Cmd + K)">{{ partial "journal_icon.html" "search" }}<span>Search</span><kbd>Ctrl K</kbd></button>
+      <button class="journal-theme" id="theme-toggle" type="button" accesskey="t">
+        <span class="theme-to-light">{{ partial "journal_icon.html" "sun" }}<span>Light mode</span></span>
+        <span class="theme-to-dark">{{ partial "journal_icon.html" "moon" }}<span>Dark mode</span></span>
+      </button>
+      <button class="music-control" id="music-control" type="button" aria-label="Background music" aria-pressed="false">{{ partial "journal_icon.html" "sound" }} <span>Sound <b>off</b></span></button>
+      <audio id="journal-audio" loop preload="none" src="{{ "audio/the-northern-watch.mp3" | relURL }}"></audio>
+    </div>
+  </div>
+</header>

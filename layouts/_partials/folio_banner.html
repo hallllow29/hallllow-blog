@@ -1,0 +1,49 @@
+{{- $report := and .IsPage (in (slice "posts" "research") .Section) -}}
+{{- $art := index (dict "posts" "roadstead" "research" "scriptorium" "arsenal" "forge" "whoami" "travellers-pass") .Section | default "chart-room" -}}
+{{- $machine := and $report (in (default slice .Params.categories) "HackTheBox") (.Resources.GetMatch "featured.*") -}}
+{{- $cover := and .IsHome (eq .Paginator.PageNumber 1) -}}
+{{- $heading := .Title -}}
+{{- $label := "Journal index" -}}
+{{- $intro := "" -}}
+{{- $place := index (dict "roadstead" "The northern roadstead" "scriptorium" "The scriptorium" "forge" "The keep forge" "chart-room" "The chart room" "travellers-pass" "The high pass" "northern-keep" "The Northern Keep") $art -}}
+{{- if $report -}}
+  {{- $heading = .Title | replaceRE "(?i)^(htb|hack\\.lu)\\s*-\\s*" "" -}}
+  {{- $label = cond (eq .Section "posts") "Field report" "Research note" -}}
+{{- else if $cover -}}
+  {{- $heading = "The Northern Chronicle" -}}{{- $label = "A security field journal" -}}{{- $intro = "Raids, research, and field notes from the world of offensive security. A personal record by hallllow." -}}{{- $art = "northern-keep" -}}{{- $place = "The Northern Keep" -}}
+{{- else if .IsHome -}}
+  {{- $heading = "Earlier dispatches" -}}{{- $intro = printf "Page %d of %d" .Paginator.PageNumber .Paginator.TotalPages -}}
+{{- else if eq .Kind "404" -}}
+  {{- $heading = "This hall stands empty" -}}{{- $label = "404 · Page missing" -}}{{- $art = "northern-keep" -}}{{- $place = "The Northern Keep" -}}
+{{- else if eq .Section "posts" -}}
+  {{- $label = "Expedition log" -}}{{- $intro = "Machine write-ups and CTF field reports from beyond the keep." -}}
+{{- else if eq .Section "research" -}}
+  {{- $label = "Research library" -}}{{- $intro = .Content | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- else if eq .Section "arsenal" -}}
+  {{- $label = "Workshop inventory" -}}{{- $intro = .Content | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- else if eq .Section "whoami" -}}
+  {{- $heading = site.Params.author -}}{{- $label = "About the author" -}}{{- $intro = "Red teamer, Active Directory enthusiast, and security student in Portugal." -}}
+{{- else if eq .Kind "term" -}}
+  {{- $label = printf "%s collection" (humanize .Data.Singular) -}}{{- $intro = printf "%d journal %s filed here." (len .Pages) (cond (eq (len .Pages) 1) "entry" "entries") -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $intro = "Browse the journal by subject." -}}
+{{- else if eq .Layout "archives" -}}
+  {{- $heading = "The archive" -}}{{- $intro = "The journal in chronological order." -}}
+{{- else if eq .Layout "search" -}}
+  {{- $heading = "Search the journal" -}}{{- $intro = "Find a write-up, a research note, or a topic." -}}
+{{- end -}}
+<header data-landscape="{{ $art }}" class="folio-banner book-plate{{ if $cover }} title-plate{{ end }} scene-{{ $art }}{{ if $report }} report-banner{{ end }}">
+  <div class="plate-scene"><img class="folio-landscape" src="{{ printf "images/plates/%s.webp" $art | relURL }}" alt="" fetchpriority="high"></div>
+  <span class="plate-frame" aria-hidden="true"></span>
+  <div class="folio-banner-inner{{ if $machine }} machine-banner-inner{{ end }}">
+    {{ with $machine }}<img class="machine-portrait" src="{{ .RelPermalink }}" alt="{{ $heading }} box">{{ end }}
+    <p class="eyebrow"><span class="spear-rule"></span>{{ $label }}{{ if $report }}{{ with .Params.categories }}<span class="folio-dot">/</span>{{ index . 0 }}{{ end }}{{ end }}</p>
+    <h1>{{ if $cover }}The Northern<br><em>Chronicle</em>{{ else }}{{ $heading }}{{ end }}{{ if .Draft }} <small>Draft</small>{{ end }}</h1>
+    {{ with $intro }}<p class="folio-intro">{{ . }}</p>{{ end }}
+    {{ if and $report (not (.Param "hideMeta")) }}<div class="folio-byline">
+      {{ partial "journal_icon.html" "quill" }}{{ partial "post_meta.html" . }}{{ partial "translation_list.html" . }}{{ partial "edit_post.html" . }}{{ partial "post_canonical.html" . }}
+    </div>{{ end }}
+    {{ if $cover }}<div class="plate-links"><a href="#dispatches">{{ partial "journal_icon.html" "book" }} Read the journal</a><a href="{{ "whoami/" | relURL }}">Meet the author {{ partial "journal_icon.html" "arrow" }}</a></div>{{ end }}
+    <span class="scene-caption">{{ partial "journal_icon.html" "pin" }} {{ $place }}</span>
+  </div>
+</header>

@@ -1,18 +1,16 @@
 {{- define "main" }}
-<header class="page-header">
-  <h1>{{ .Title }}</h1>
-</header>
-<p class="tab-quote">“A warrior is only as sharp as the steel they carry into the hall.”<span class="src">// arsenal · tools &amp; weapons</span></p>
-
-{{- with .Content }}<div class="post-content" style="margin-bottom:1.6rem;">{{ . }}</div>{{ end }}
-
+<div class="folio-section-title"><p class="eyebrow"><span class="spear-rule"></span>Inventory</p><h2>Tools &amp; projects</h2></div>
 {{- with .Site.Data.arsenal }}
 <div class="hw-arsenal">
   {{- range . }}
-  <a class="hw-relic" href="{{ .url | default "#" }}"{{ if .url }} target="_blank" rel="noopener noreferrer"{{ end }}>
-    <div class="rh"><span class="g">{{ .rune }}</span> {{ .name }}</div>
-    <p>{{ .desc }}</p>
-    <div class="meta"><span class="lang">{{ .lang }}</span><span>{{ .tag }}</span></div>
+  <a class="project-card{{ if .image }} illustrated{{ end }}" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+    {{ with .image }}<img class="project-art" src="{{ . | relURL }}" alt="" loading="lazy" width="960" height="640">{{ end }}
+    <div class="project-copy">
+      <div class="project-meta"><span>{{ .lang }}</span><span>{{ .tag }}</span></div>
+      <h3>{{ .name }}</h3>
+      <p>{{ .desc }}</p>
+      <span class="project-link">View on GitHub {{ partial "journal_icon.html" "arrow" }}</span>
+    </div>
   </a>
   {{- end }}
 </div>

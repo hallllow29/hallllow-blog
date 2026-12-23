@@ -2,603 +2,603 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Tags on hallllow</title>
-    <link>https://ctf-hallllow.blog/tags/</link>
+    <link>http://localhost:1313/tags/</link>
     <description>Recent content in Tags on hallllow</description>
     <image>
       <title>hallllow</title>
-      <url>https://ctf-hallllow.blog/images/wallpaper.jpg</url>
-      <link>https://ctf-hallllow.blog/images/wallpaper.jpg</link>
+      <url>http://localhost:1313/images/wallpaper.jpg</url>
+      <link>http://localhost:1313/images/wallpaper.jpg</link>
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="https://ctf-hallllow.blog/tags/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Active-Directory</title>
-      <link>https://ctf-hallllow.blog/tags/active-directory/</link>
+      <link>http://localhost:1313/tags/active-directory/</link>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/active-directory/</guid>
+      <guid>http://localhost:1313/tags/active-directory/</guid>
       <description></description>
     </item>
     <item>
       <title>Constrained-Delegation</title>
-      <link>https://ctf-hallllow.blog/tags/constrained-delegation/</link>
+      <link>http://localhost:1313/tags/constrained-delegation/</link>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/constrained-delegation/</guid>
+      <guid>http://localhost:1313/tags/constrained-delegation/</guid>
       <description></description>
     </item>
     <item>
       <title>Gmsa</title>
-      <link>https://ctf-hallllow.blog/tags/gmsa/</link>
+      <link>http://localhost:1313/tags/gmsa/</link>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/gmsa/</guid>
+      <guid>http://localhost:1313/tags/gmsa/</guid>
       <description></description>
     </item>
     <item>
       <title>Hyper-V</title>
-      <link>https://ctf-hallllow.blog/tags/hyper-v/</link>
+      <link>http://localhost:1313/tags/hyper-v/</link>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/hyper-v/</guid>
+      <guid>http://localhost:1313/tags/hyper-v/</guid>
       <description></description>
     </item>
     <item>
       <title>Ntlm-Relay</title>
-      <link>https://ctf-hallllow.blog/tags/ntlm-relay/</link>
+      <link>http://localhost:1313/tags/ntlm-relay/</link>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/ntlm-relay/</guid>
+      <guid>http://localhost:1313/tags/ntlm-relay/</guid>
       <description></description>
     </item>
     <item>
       <title>Rbcd</title>
-      <link>https://ctf-hallllow.blog/tags/rbcd/</link>
+      <link>http://localhost:1313/tags/rbcd/</link>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/rbcd/</guid>
+      <guid>http://localhost:1313/tags/rbcd/</guid>
       <description></description>
     </item>
     <item>
       <title>Writespn</title>
-      <link>https://ctf-hallllow.blog/tags/writespn/</link>
+      <link>http://localhost:1313/tags/writespn/</link>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/writespn/</guid>
+      <guid>http://localhost:1313/tags/writespn/</guid>
       <description></description>
     </item>
     <item>
       <title>Acl-Abuse</title>
-      <link>https://ctf-hallllow.blog/tags/acl-abuse/</link>
+      <link>http://localhost:1313/tags/acl-abuse/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/acl-abuse/</guid>
+      <guid>http://localhost:1313/tags/acl-abuse/</guid>
       <description></description>
     </item>
     <item>
       <title>Asrep-Roasting</title>
-      <link>https://ctf-hallllow.blog/tags/asrep-roasting/</link>
+      <link>http://localhost:1313/tags/asrep-roasting/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/asrep-roasting/</guid>
+      <guid>http://localhost:1313/tags/asrep-roasting/</guid>
       <description></description>
     </item>
     <item>
       <title>Default-Credentials</title>
-      <link>https://ctf-hallllow.blog/tags/default-credentials/</link>
+      <link>http://localhost:1313/tags/default-credentials/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/default-credentials/</guid>
+      <guid>http://localhost:1313/tags/default-credentials/</guid>
       <description></description>
     </item>
     <item>
       <title>Jsp-Webshell</title>
-      <link>https://ctf-hallllow.blog/tags/jsp-webshell/</link>
+      <link>http://localhost:1313/tags/jsp-webshell/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/jsp-webshell/</guid>
+      <guid>http://localhost:1313/tags/jsp-webshell/</guid>
       <description></description>
     </item>
     <item>
       <title>Lsass-Dump</title>
-      <link>https://ctf-hallllow.blog/tags/lsass-dump/</link>
+      <link>http://localhost:1313/tags/lsass-dump/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/lsass-dump/</guid>
+      <guid>http://localhost:1313/tags/lsass-dump/</guid>
       <description></description>
     </item>
     <item>
       <title>Ntds</title>
-      <link>https://ctf-hallllow.blog/tags/ntds/</link>
+      <link>http://localhost:1313/tags/ntds/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/ntds/</guid>
+      <guid>http://localhost:1313/tags/ntds/</guid>
       <description></description>
     </item>
     <item>
       <title>Rce</title>
-      <link>https://ctf-hallllow.blog/tags/rce/</link>
+      <link>http://localhost:1313/tags/rce/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/rce/</guid>
+      <guid>http://localhost:1313/tags/rce/</guid>
       <description></description>
     </item>
     <item>
       <title>Sebackupprivilege</title>
-      <link>https://ctf-hallllow.blog/tags/sebackupprivilege/</link>
+      <link>http://localhost:1313/tags/sebackupprivilege/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/sebackupprivilege/</guid>
+      <guid>http://localhost:1313/tags/sebackupprivilege/</guid>
       <description></description>
     </item>
     <item>
       <title>Tomcat</title>
-      <link>https://ctf-hallllow.blog/tags/tomcat/</link>
+      <link>http://localhost:1313/tags/tomcat/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/tomcat/</guid>
+      <guid>http://localhost:1313/tags/tomcat/</guid>
       <description></description>
     </item>
     <item>
       <title>War-Deploy</title>
-      <link>https://ctf-hallllow.blog/tags/war-deploy/</link>
+      <link>http://localhost:1313/tags/war-deploy/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/war-deploy/</guid>
+      <guid>http://localhost:1313/tags/war-deploy/</guid>
       <description></description>
     </item>
     <item>
       <title>Adcs</title>
-      <link>https://ctf-hallllow.blog/tags/adcs/</link>
+      <link>http://localhost:1313/tags/adcs/</link>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/adcs/</guid>
+      <guid>http://localhost:1313/tags/adcs/</guid>
       <description></description>
     </item>
     <item>
       <title>Bloodhound</title>
-      <link>https://ctf-hallllow.blog/tags/bloodhound/</link>
+      <link>http://localhost:1313/tags/bloodhound/</link>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/bloodhound/</guid>
+      <guid>http://localhost:1313/tags/bloodhound/</guid>
       <description></description>
     </item>
     <item>
       <title>Dcsync</title>
-      <link>https://ctf-hallllow.blog/tags/dcsync/</link>
+      <link>http://localhost:1313/tags/dcsync/</link>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/dcsync/</guid>
+      <guid>http://localhost:1313/tags/dcsync/</guid>
       <description></description>
     </item>
     <item>
       <title>Esc8</title>
-      <link>https://ctf-hallllow.blog/tags/esc8/</link>
+      <link>http://localhost:1313/tags/esc8/</link>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/esc8/</guid>
+      <guid>http://localhost:1313/tags/esc8/</guid>
       <description></description>
     </item>
     <item>
       <title>Kerberos</title>
-      <link>https://ctf-hallllow.blog/tags/kerberos/</link>
+      <link>http://localhost:1313/tags/kerberos/</link>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/kerberos/</guid>
+      <guid>http://localhost:1313/tags/kerberos/</guid>
       <description></description>
     </item>
     <item>
       <title>Krbrelayx</title>
-      <link>https://ctf-hallllow.blog/tags/krbrelayx/</link>
+      <link>http://localhost:1313/tags/krbrelayx/</link>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/krbrelayx/</guid>
+      <guid>http://localhost:1313/tags/krbrelayx/</guid>
       <description></description>
     </item>
     <item>
       <title>Nfs</title>
-      <link>https://ctf-hallllow.blog/tags/nfs/</link>
+      <link>http://localhost:1313/tags/nfs/</link>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/nfs/</guid>
+      <guid>http://localhost:1313/tags/nfs/</guid>
       <description></description>
     </item>
     <item>
       <title>Pass-the-Hash</title>
-      <link>https://ctf-hallllow.blog/tags/pass-the-hash/</link>
+      <link>http://localhost:1313/tags/pass-the-hash/</link>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/pass-the-hash/</guid>
+      <guid>http://localhost:1313/tags/pass-the-hash/</guid>
       <description></description>
     </item>
     <item>
       <title>Petitpotam</title>
-      <link>https://ctf-hallllow.blog/tags/petitpotam/</link>
+      <link>http://localhost:1313/tags/petitpotam/</link>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/petitpotam/</guid>
+      <guid>http://localhost:1313/tags/petitpotam/</guid>
       <description></description>
     </item>
     <item>
       <title>Crontab</title>
-      <link>https://ctf-hallllow.blog/tags/crontab/</link>
+      <link>http://localhost:1313/tags/crontab/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/crontab/</guid>
+      <guid>http://localhost:1313/tags/crontab/</guid>
       <description></description>
     </item>
     <item>
       <title>Docker</title>
-      <link>https://ctf-hallllow.blog/tags/docker/</link>
+      <link>http://localhost:1313/tags/docker/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/docker/</guid>
+      <guid>http://localhost:1313/tags/docker/</guid>
       <description></description>
     </item>
     <item>
       <title>Docker-Escape</title>
-      <link>https://ctf-hallllow.blog/tags/docker-escape/</link>
+      <link>http://localhost:1313/tags/docker-escape/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/docker-escape/</guid>
+      <guid>http://localhost:1313/tags/docker-escape/</guid>
       <description></description>
     </item>
     <item>
       <title>Ligolo</title>
-      <link>https://ctf-hallllow.blog/tags/ligolo/</link>
+      <link>http://localhost:1313/tags/ligolo/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/ligolo/</guid>
+      <guid>http://localhost:1313/tags/ligolo/</guid>
       <description></description>
     </item>
     <item>
       <title>Node-Red</title>
-      <link>https://ctf-hallllow.blog/tags/node-red/</link>
+      <link>http://localhost:1313/tags/node-red/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/node-red/</guid>
+      <guid>http://localhost:1313/tags/node-red/</guid>
       <description></description>
     </item>
     <item>
       <title>Pivoting</title>
-      <link>https://ctf-hallllow.blog/tags/pivoting/</link>
+      <link>http://localhost:1313/tags/pivoting/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/pivoting/</guid>
+      <guid>http://localhost:1313/tags/pivoting/</guid>
       <description></description>
     </item>
     <item>
       <title>Redis</title>
-      <link>https://ctf-hallllow.blog/tags/redis/</link>
+      <link>http://localhost:1313/tags/redis/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/redis/</guid>
+      <guid>http://localhost:1313/tags/redis/</guid>
       <description></description>
     </item>
     <item>
       <title>Rsync</title>
-      <link>https://ctf-hallllow.blog/tags/rsync/</link>
+      <link>http://localhost:1313/tags/rsync/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/rsync/</guid>
+      <guid>http://localhost:1313/tags/rsync/</guid>
       <description></description>
     </item>
     <item>
       <title>Esc7</title>
-      <link>https://ctf-hallllow.blog/tags/esc7/</link>
+      <link>http://localhost:1313/tags/esc7/</link>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/esc7/</guid>
+      <guid>http://localhost:1313/tags/esc7/</guid>
       <description></description>
     </item>
     <item>
       <title>Mssql</title>
-      <link>https://ctf-hallllow.blog/tags/mssql/</link>
+      <link>http://localhost:1313/tags/mssql/</link>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/mssql/</guid>
+      <guid>http://localhost:1313/tags/mssql/</guid>
       <description></description>
     </item>
     <item>
       <title>Password-Spraying</title>
-      <link>https://ctf-hallllow.blog/tags/password-spraying/</link>
+      <link>http://localhost:1313/tags/password-spraying/</link>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/password-spraying/</guid>
+      <guid>http://localhost:1313/tags/password-spraying/</guid>
       <description></description>
     </item>
     <item>
       <title>Metasploit</title>
-      <link>https://ctf-hallllow.blog/tags/metasploit/</link>
+      <link>http://localhost:1313/tags/metasploit/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/metasploit/</guid>
+      <guid>http://localhost:1313/tags/metasploit/</guid>
       <description></description>
     </item>
     <item>
       <title>Netntlm</title>
-      <link>https://ctf-hallllow.blog/tags/netntlm/</link>
+      <link>http://localhost:1313/tags/netntlm/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/netntlm/</guid>
+      <guid>http://localhost:1313/tags/netntlm/</guid>
       <description></description>
     </item>
     <item>
       <title>Responder</title>
-      <link>https://ctf-hallllow.blog/tags/responder/</link>
+      <link>http://localhost:1313/tags/responder/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/responder/</guid>
+      <guid>http://localhost:1313/tags/responder/</guid>
       <description></description>
     </item>
     <item>
       <title>Ricoh-Driver</title>
-      <link>https://ctf-hallllow.blog/tags/ricoh-driver/</link>
+      <link>http://localhost:1313/tags/ricoh-driver/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/ricoh-driver/</guid>
+      <guid>http://localhost:1313/tags/ricoh-driver/</guid>
       <description></description>
     </item>
     <item>
       <title>Scf</title>
-      <link>https://ctf-hallllow.blog/tags/scf/</link>
+      <link>http://localhost:1313/tags/scf/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/scf/</guid>
+      <guid>http://localhost:1313/tags/scf/</guid>
       <description></description>
     </item>
     <item>
       <title>Smb</title>
-      <link>https://ctf-hallllow.blog/tags/smb/</link>
+      <link>http://localhost:1313/tags/smb/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/smb/</guid>
+      <guid>http://localhost:1313/tags/smb/</guid>
       <description></description>
     </item>
     <item>
       <title>Keepass</title>
-      <link>https://ctf-hallllow.blog/tags/keepass/</link>
+      <link>http://localhost:1313/tags/keepass/</link>
       <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/keepass/</guid>
+      <guid>http://localhost:1313/tags/keepass/</guid>
       <description></description>
     </item>
     <item>
       <title>Ad-Recycle-Bin</title>
-      <link>https://ctf-hallllow.blog/tags/ad-recycle-bin/</link>
+      <link>http://localhost:1313/tags/ad-recycle-bin/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/ad-recycle-bin/</guid>
+      <guid>http://localhost:1313/tags/ad-recycle-bin/</guid>
       <description></description>
     </item>
     <item>
       <title>Api</title>
-      <link>https://ctf-hallllow.blog/tags/api/</link>
+      <link>http://localhost:1313/tags/api/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/api/</guid>
+      <guid>http://localhost:1313/tags/api/</guid>
       <description></description>
     </item>
     <item>
       <title>Dpapi</title>
-      <link>https://ctf-hallllow.blog/tags/dpapi/</link>
+      <link>http://localhost:1313/tags/dpapi/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/dpapi/</guid>
+      <guid>http://localhost:1313/tags/dpapi/</guid>
       <description></description>
     </item>
     <item>
       <title>Eval-Injection</title>
-      <link>https://ctf-hallllow.blog/tags/eval-injection/</link>
+      <link>http://localhost:1313/tags/eval-injection/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/eval-injection/</guid>
+      <guid>http://localhost:1313/tags/eval-injection/</guid>
       <description></description>
     </item>
     <item>
       <title>Gogs</title>
-      <link>https://ctf-hallllow.blog/tags/gogs/</link>
+      <link>http://localhost:1313/tags/gogs/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/gogs/</guid>
+      <guid>http://localhost:1313/tags/gogs/</guid>
       <description></description>
     </item>
     <item>
       <title>Hashicorp-Vault</title>
-      <link>https://ctf-hallllow.blog/tags/hashicorp-vault/</link>
+      <link>http://localhost:1313/tags/hashicorp-vault/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/hashicorp-vault/</guid>
+      <guid>http://localhost:1313/tags/hashicorp-vault/</guid>
       <description></description>
     </item>
     <item>
       <title>Kerberoasting</title>
-      <link>https://ctf-hallllow.blog/tags/kerberoasting/</link>
+      <link>http://localhost:1313/tags/kerberoasting/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/kerberoasting/</guid>
+      <guid>http://localhost:1313/tags/kerberoasting/</guid>
       <description></description>
     </item>
     <item>
       <title>Mysql</title>
-      <link>https://ctf-hallllow.blog/tags/mysql/</link>
+      <link>http://localhost:1313/tags/mysql/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/mysql/</guid>
+      <guid>http://localhost:1313/tags/mysql/</guid>
       <description></description>
     </item>
     <item>
       <title>Ssh</title>
-      <link>https://ctf-hallllow.blog/tags/ssh/</link>
+      <link>http://localhost:1313/tags/ssh/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/ssh/</guid>
+      <guid>http://localhost:1313/tags/ssh/</guid>
       <description></description>
     </item>
     <item>
       <title>Adfs</title>
-      <link>https://ctf-hallllow.blog/tags/adfs/</link>
+      <link>http://localhost:1313/tags/adfs/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/adfs/</guid>
+      <guid>http://localhost:1313/tags/adfs/</guid>
       <description></description>
     </item>
     <item>
       <title>Command-Injection</title>
-      <link>https://ctf-hallllow.blog/tags/command-injection/</link>
+      <link>http://localhost:1313/tags/command-injection/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/command-injection/</guid>
+      <guid>http://localhost:1313/tags/command-injection/</guid>
       <description></description>
     </item>
     <item>
       <title>Golden-Saml</title>
-      <link>https://ctf-hallllow.blog/tags/golden-saml/</link>
+      <link>http://localhost:1313/tags/golden-saml/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/golden-saml/</guid>
+      <guid>http://localhost:1313/tags/golden-saml/</guid>
       <description></description>
     </item>
     <item>
       <title>Golden-Ticket</title>
-      <link>https://ctf-hallllow.blog/tags/golden-ticket/</link>
+      <link>http://localhost:1313/tags/golden-ticket/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/golden-ticket/</guid>
+      <guid>http://localhost:1313/tags/golden-ticket/</guid>
       <description></description>
     </item>
     <item>
       <title>Ldap-Injection</title>
-      <link>https://ctf-hallllow.blog/tags/ldap-injection/</link>
+      <link>http://localhost:1313/tags/ldap-injection/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/ldap-injection/</guid>
+      <guid>http://localhost:1313/tags/ldap-injection/</guid>
       <description></description>
     </item>
     <item>
       <title>Ftp</title>
-      <link>https://ctf-hallllow.blog/tags/ftp/</link>
+      <link>http://localhost:1313/tags/ftp/</link>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/ftp/</guid>
+      <guid>http://localhost:1313/tags/ftp/</guid>
       <description></description>
     </item>
     <item>
       <title>Passpie</title>
-      <link>https://ctf-hallllow.blog/tags/passpie/</link>
+      <link>http://localhost:1313/tags/passpie/</link>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/passpie/</guid>
+      <guid>http://localhost:1313/tags/passpie/</guid>
       <description></description>
     </item>
     <item>
       <title>Password-Cracking</title>
-      <link>https://ctf-hallllow.blog/tags/password-cracking/</link>
+      <link>http://localhost:1313/tags/password-cracking/</link>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/password-cracking/</guid>
+      <guid>http://localhost:1313/tags/password-cracking/</guid>
       <description></description>
     </item>
     <item>
       <title>Sqli</title>
-      <link>https://ctf-hallllow.blog/tags/sqli/</link>
+      <link>http://localhost:1313/tags/sqli/</link>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/sqli/</guid>
+      <guid>http://localhost:1313/tags/sqli/</guid>
       <description></description>
     </item>
     <item>
       <title>Wordpress</title>
-      <link>https://ctf-hallllow.blog/tags/wordpress/</link>
+      <link>http://localhost:1313/tags/wordpress/</link>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/wordpress/</guid>
+      <guid>http://localhost:1313/tags/wordpress/</guid>
       <description></description>
     </item>
     <item>
       <title>Xxe</title>
-      <link>https://ctf-hallllow.blog/tags/xxe/</link>
+      <link>http://localhost:1313/tags/xxe/</link>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/xxe/</guid>
+      <guid>http://localhost:1313/tags/xxe/</guid>
       <description></description>
     </item>
     <item>
       <title>Ansible-Vault</title>
-      <link>https://ctf-hallllow.blog/tags/ansible-vault/</link>
+      <link>http://localhost:1313/tags/ansible-vault/</link>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/ansible-vault/</guid>
+      <guid>http://localhost:1313/tags/ansible-vault/</guid>
       <description></description>
     </item>
     <item>
       <title>Esc1</title>
-      <link>https://ctf-hallllow.blog/tags/esc1/</link>
+      <link>http://localhost:1313/tags/esc1/</link>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/esc1/</guid>
+      <guid>http://localhost:1313/tags/esc1/</guid>
       <description></description>
     </item>
     <item>
       <title>Ldap</title>
-      <link>https://ctf-hallllow.blog/tags/ldap/</link>
+      <link>http://localhost:1313/tags/ldap/</link>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/ldap/</guid>
+      <guid>http://localhost:1313/tags/ldap/</guid>
       <description></description>
     </item>
     <item>
       <title>Dns-Hijack</title>
-      <link>https://ctf-hallllow.blog/tags/dns-hijack/</link>
+      <link>http://localhost:1313/tags/dns-hijack/</link>
       <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/dns-hijack/</guid>
+      <guid>http://localhost:1313/tags/dns-hijack/</guid>
       <description></description>
     </item>
     <item>
       <title>Gpo-Abuse</title>
-      <link>https://ctf-hallllow.blog/tags/gpo-abuse/</link>
+      <link>http://localhost:1313/tags/gpo-abuse/</link>
       <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/gpo-abuse/</guid>
+      <guid>http://localhost:1313/tags/gpo-abuse/</guid>
       <description></description>
     </item>
     <item>
       <title>Sid-History</title>
-      <link>https://ctf-hallllow.blog/tags/sid-history/</link>
+      <link>http://localhost:1313/tags/sid-history/</link>
       <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/sid-history/</guid>
+      <guid>http://localhost:1313/tags/sid-history/</guid>
       <description></description>
     </item>
     <item>
       <title>Wsus</title>
-      <link>https://ctf-hallllow.blog/tags/wsus/</link>
+      <link>http://localhost:1313/tags/wsus/</link>
       <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/wsus/</guid>
+      <guid>http://localhost:1313/tags/wsus/</guid>
       <description></description>
     </item>
     <item>
       <title>Hashcat-Rules</title>
-      <link>https://ctf-hallllow.blog/tags/hashcat-rules/</link>
+      <link>http://localhost:1313/tags/hashcat-rules/</link>
       <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/hashcat-rules/</guid>
+      <guid>http://localhost:1313/tags/hashcat-rules/</guid>
       <description></description>
     </item>
     <item>
       <title>Mattermost</title>
-      <link>https://ctf-hallllow.blog/tags/mattermost/</link>
+      <link>http://localhost:1313/tags/mattermost/</link>
       <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/mattermost/</guid>
+      <guid>http://localhost:1313/tags/mattermost/</guid>
       <description></description>
     </item>
     <item>
       <title>Osticket</title>
-      <link>https://ctf-hallllow.blog/tags/osticket/</link>
+      <link>http://localhost:1313/tags/osticket/</link>
       <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/osticket/</guid>
+      <guid>http://localhost:1313/tags/osticket/</guid>
       <description></description>
     </item>
     <item>
       <title>Printspoofer</title>
-      <link>https://ctf-hallllow.blog/tags/printspoofer/</link>
+      <link>http://localhost:1313/tags/printspoofer/</link>
       <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/printspoofer/</guid>
+      <guid>http://localhost:1313/tags/printspoofer/</guid>
       <description></description>
     </item>
     <item>
       <title>Umbraco</title>
-      <link>https://ctf-hallllow.blog/tags/umbraco/</link>
+      <link>http://localhost:1313/tags/umbraco/</link>
       <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/umbraco/</guid>
+      <guid>http://localhost:1313/tags/umbraco/</guid>
       <description></description>
     </item>
     <item>
       <title>File-Upload</title>
-      <link>https://ctf-hallllow.blog/tags/file-upload/</link>
+      <link>http://localhost:1313/tags/file-upload/</link>
       <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/file-upload/</guid>
+      <guid>http://localhost:1313/tags/file-upload/</guid>
       <description></description>
     </item>
     <item>
       <title>Gpp-Password</title>
-      <link>https://ctf-hallllow.blog/tags/gpp-password/</link>
+      <link>http://localhost:1313/tags/gpp-password/</link>
       <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/gpp-password/</guid>
+      <guid>http://localhost:1313/tags/gpp-password/</guid>
       <description></description>
     </item>
     <item>
       <title>Gtfobins</title>
-      <link>https://ctf-hallllow.blog/tags/gtfobins/</link>
+      <link>http://localhost:1313/tags/gtfobins/</link>
       <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/gtfobins/</guid>
+      <guid>http://localhost:1313/tags/gtfobins/</guid>
       <description></description>
     </item>
     <item>
       <title>Websocket-Sqli</title>
-      <link>https://ctf-hallllow.blog/tags/websocket-sqli/</link>
+      <link>http://localhost:1313/tags/websocket-sqli/</link>
       <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/websocket-sqli/</guid>
+      <guid>http://localhost:1313/tags/websocket-sqli/</guid>
       <description></description>
     </item>
     <item>
       <title>Llmnr-Poisoning</title>
-      <link>https://ctf-hallllow.blog/tags/llmnr-poisoning/</link>
+      <link>http://localhost:1313/tags/llmnr-poisoning/</link>
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/llmnr-poisoning/</guid>
+      <guid>http://localhost:1313/tags/llmnr-poisoning/</guid>
       <description></description>
     </item>
     <item>
       <title>Symlink</title>
-      <link>https://ctf-hallllow.blog/tags/symlink/</link>
+      <link>http://localhost:1313/tags/symlink/</link>
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/symlink/</guid>
+      <guid>http://localhost:1313/tags/symlink/</guid>
       <description></description>
     </item>
     <item>
       <title>Webmin</title>
-      <link>https://ctf-hallllow.blog/tags/webmin/</link>
+      <link>http://localhost:1313/tags/webmin/</link>
       <pubDate>Tue, 29 Sep 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/webmin/</guid>
+      <guid>http://localhost:1313/tags/webmin/</guid>
       <description></description>
     </item>
     <item>
       <title>Open-Redirect</title>
-      <link>https://ctf-hallllow.blog/tags/open-redirect/</link>
+      <link>http://localhost:1313/tags/open-redirect/</link>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
-      <guid>https://ctf-hallllow.blog/tags/open-redirect/</guid>
+      <guid>http://localhost:1313/tags/open-redirect/</guid>
       <description></description>
     </item>
   </channel>

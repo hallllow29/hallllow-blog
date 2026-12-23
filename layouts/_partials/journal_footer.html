@@ -1,0 +1,5 @@
+{{ if not site.Params.disableScrollToTop }}<a href="#top" class="top-link hidden" id="top-link" aria-label="Go to top" title="Go to top" accesskey="g">↑</a>{{ end }}
+{{ partial "extend_footer.html" . }}
+{{ with resources.Get "js/journal-navigation.js" | js.Build (dict "targetPath" "js/journal.js" "minify" true) | fingerprint }}
+<script defer src="{{ .RelPermalink }}"></script>
+{{ end }}

@@ -1,0 +1,9 @@
+{{- $lang := .Type | default "" -}}
+{{- $label := cond (ne $lang "") $lang "code" -}}
+<div class="codewin" data-lang="{{ $label }}">
+  <div class="codewin-bar">
+    <span class="cw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="cw-lang">{{ $label }}</span>
+  </div>
+  {{ transform.Highlight (trim .Inner "\n") $lang "style=gruvbox,tabWidth=4" }}
+</div>

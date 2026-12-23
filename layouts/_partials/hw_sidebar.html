@@ -19,6 +19,11 @@
       <p class="hw-ava-motto">{{ site.Params.motto | default "Beneath me, the earth — above me, only sky." }}</p>
     </div>
 
+    <button class="hw-search-btn" id="cmdk-open" aria-label="Search (Ctrl or Cmd + K)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <span>Search</span><kbd>⌘K</kbd>
+    </button>
+
     <nav class="hw-nav" aria-label="main">
       <ul>
         <li><a href="{{ "/" | relLangURL }}"{{ if .IsHome }} class="active"{{ end }} data-ic="home"><span class="ic" aria-hidden="true"></span><span class="p">~/home</span></a></li>

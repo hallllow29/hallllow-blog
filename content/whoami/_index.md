@@ -17,8 +17,10 @@ security and programming. Then I started working in AppSec at Celfocus, mostly o
 cloud infrastructure and web pentesting. My main focus is red team though, and
 that's what I spend most of my free time studying and playing with.
 
-Along the way I got my eJPTv2 in 2023, CCNA in 2025 and TryHackMe PT1 in 2026,
-and right now I'm working towards the OSCP.
+Along the way I got my eJPTv2 in 2023, CCNA in 2025 and TryHackMe PT1 in 2026.
+Then in December 2026 I passed the HackTheBox **CPTS**, which was easily the
+hardest exam I've done so far and the one I'm most proud of. Next on the list is
+the OSCP.
 
 These days I still work in AppSec, building and maintaining pipelines, doing
 vulnerability management and web pentesting. At the same time I'm doing a
