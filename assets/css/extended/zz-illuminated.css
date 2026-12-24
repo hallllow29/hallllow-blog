@@ -61,7 +61,7 @@ body.hw-on .reader-sheet .post-content h3 { font-size: 1.12em; color: var(--gold
 .plate-links a:first-child { background: #d3b983; color: #1c1a14; border-color: #e6d09c; }
 .plate-links a:hover { text-decoration: none; transform: translateY(-2px); border-color: #f0dcae; }
 .plate-links a:first-child:hover { background: #ecd7a6; }
-.book-plate .machine-portrait { filter: drop-shadow(0 6px 18px #000c); animation: rise .8s var(--ease) both, hover-float 6s ease-in-out 1s infinite; }
+.book-plate .machine-portrait { filter: drop-shadow(0 6px 18px #000c); animation: rise .8s var(--ease) both; }
 
 /* ---------- the leaf ---------- */
 .book-paper::after {
@@ -188,7 +188,6 @@ body.hw-on .author-record .cert-ic, .home-author-certs i { border-radius: 50%; b
 @keyframes foil { 0%,100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
 @keyframes ribbon { from { transform: scaleY(.2); opacity: 0; } }
 @keyframes chord { from { transform: scaleY(.55); } to { transform: scaleY(1.1); } }
-@keyframes hover-float { 50% { transform: translateY(-5px); } }
 @keyframes leaf-out { to { opacity: 0; } }
 @keyframes leaf-in { from { opacity: 0; } }
 @keyframes plate-in { from { opacity: 0; transform: scale(1.04); } }
