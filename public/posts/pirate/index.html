@@ -10,7 +10,7 @@
 <meta name="description" content="HTB Pirate (Hard). An assumed-breach AD maze: pre-Windows 2000 computer accounts give a foothold, which can read two gMSA passwords. The DC turns out to be a Hyper-V host hiding a second machine (WEB01) on an internal network, reached with a ligolo pivot. WEB01 still allows NTLMv1, so I coerce it over WebDAV and relay to LDAP for RBCD, impersonate Administrator for a shell, and loot a.white. The finish is the subtle one: a.white_adm has constrained delegation to WEB01 plus WriteSPN, so I hijack the DC&#39;s SPN to redelegate that delegation onto the domain controller itself and DCSync.">
 <meta name="author" content="hallllow">
 <link rel="canonical" href="http://localhost:1313/posts/pirate/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.5dcb7d0ed7b0d196402f9d0f5e354d9ef649b85c90448545f7d2620314240165.css" integrity="sha256-Xct9Dtew0ZZAL50PXjVNnvZJuFyQRIVF99JiAxQkAWU=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.fb01bf25fa464be0b5bee6813a919213bcda10c82119c35c447b9abd85e8e65c.css" integrity="sha256-&#43;wG/JfpGS&#43;C1vuaBOpGSE7zaEMghGcNcRHuavYXo5lw=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">

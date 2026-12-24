@@ -254,3 +254,9 @@ body.hw-on .project-link { margin-top: 14px; }
 .author-story .post-content li { margin: .35em 0; }
 .author-story .post-content li::marker { color: var(--gold); }
 .author-story .post-content a { color: var(--gold); text-underline-offset: 3px; }
+
+/* cert badges get fixed boxes so tall artwork (the eJPT ribbon) stays inside its disc */
+.home-author-certs i { overflow: hidden; }
+.home-author-certs img { width: 27px; height: 27px; flex: none; }
+body.hw-on .author-record .cert-ic { overflow: hidden; }
+body.hw-on .author-record .cert-ic img { width: 42px; height: 42px; }
