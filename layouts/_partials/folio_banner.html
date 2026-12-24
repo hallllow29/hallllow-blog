@@ -22,7 +22,7 @@
 {{- else if eq .Section "arsenal" -}}
   {{- $label = "Workshop inventory" -}}{{- $intro = .Content | plainify | htmlUnescape | strings.TrimSpace -}}
 {{- else if eq .Section "whoami" -}}
-  {{- $heading = site.Params.author -}}{{- $label = "About the author" -}}{{- $intro = "Red teamer, Active Directory enthusiast, and security student in Portugal." -}}
+  {{- $heading = site.Params.author -}}{{- $label = "About the author" -}}{{- $intro = "6.5 years in the army, now in AppSec and chasing red team." -}}
 {{- else if eq .Kind "term" -}}
   {{- $label = printf "%s collection" (humanize .Data.Singular) -}}{{- $intro = printf "%d journal %s filed here." (len .Pages) (cond (eq (len .Pages) 1) "entry" "entries") -}}
 {{- else if eq .Kind "taxonomy" -}}

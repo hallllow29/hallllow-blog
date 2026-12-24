@@ -1,30 +1,27 @@
 ---
 title: "whoami"
 ---
-Hey, I'm hallllow, a red teamer from Portugal.
+Hey, I'm hallllow. I hack boxes, mostly Active Directory, and write down how I
+did it so I don't forget.
 
-I didn't start out in security. I spent 6.5 years in the Portuguese Army at the
-**Regimento de Cavalaria Nº6** in Braga, where I worked in the Transmissions and
-Communications platoon and also at the regiment's cryptography centre. During
-that time I did two international missions. In 2019 I went to Afghanistan as an
-MRAP driver, and in 2022 I went to Romania as a top gunner. The army is where I
-got used to working under pressure and paying attention to detail, and that's a
-big part of how I ended up in security.
+Before any of this I was in the Portuguese Army for 6.5 years, at the
+**Regimento de Cavalaria Nº6** in Braga. I was in the Transmissions and
+Communications platoon and also worked at the regiment's cryptography centre. I
+did two missions abroad, Afghanistan in 2019 as an MRAP driver and Romania in
+2022 as a top gunner.
 
-After that I switched careers completely. I did a bachelor's degree at ESTG in
-Information Security and Computer Networks, where I got my foundations in
-security and programming. Then I started working in AppSec at Celfocus, mostly on
-cloud infrastructure and web pentesting. My main focus is red team though, and
-that's what I spend most of my free time studying and playing with.
+When I left I went back to school and did a bachelor's in Information Security
+and Computer Networks at ESTG. That's where I started with security and
+programming.
 
-Along the way I got my eJPTv2 in 2023, CCNA in 2025 and TryHackMe PT1 in 2026.
-Then in December 2026 I passed the HackTheBox **CPTS**, which was easily the
-hardest exam I've done so far and the one I'm most proud of. Next on the list is
-the OSCP.
+Now I work in AppSec at Celfocus. Day to day it's pipelines, vulnerability
+management, cloud infrastructure and web pentesting. Red team is what I really
+like though, so that's where most of my free time goes.
 
-These days I still work in AppSec, building and maintaining pipelines, doing
-vulnerability management and web pentesting. At the same time I'm doing a
-master's in Cybersecurity at FCUP.
+Certs so far: eJPTv2 (2023), CCNA (2025), TryHackMe PT1 (2026) and HackTheBox
+CPTS (December 2026). OSCP is next.
+
+I'm also doing a master's in Cybersecurity at FCUP.
 
 This blog is where I dump my write-ups, notes and whatever research I think is
 worth sharing.
