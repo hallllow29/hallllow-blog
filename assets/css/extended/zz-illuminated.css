@@ -118,7 +118,7 @@ body.hw-on .reader-sheet .post-content h3 { font-size: 1.12em; color: var(--gold
 .folio-body .terms-tags a::before { content: "#"; color: var(--gold); margin-right: 1px; }
 
 /* author */
-.author-story .post-content > p:first-of-type { font: 500 1.32em/1.4 var(--read); color: var(--letters); padding-bottom: .7em; border-bottom: 1px solid var(--rule); }
+.author-story .post-content > p:first-of-type { font: 500 1.32em/1.4 var(--read); color: var(--letters); }
 .author-story .post-content > p:first-of-type::first-letter { font: 900 1.5em/1 var(--runic); background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .author-motto { font: italic 21px/1.5 var(--read); }
 .author-record .cert { transition: transform .3s var(--ease); } .author-record .cert:hover { transform: translateX(5px); }
@@ -246,3 +246,11 @@ body.hw-on .project-link { margin-top: 14px; }
 .leaf-foot .journal-links a { transition: color .2s; }
 .leaf-colophon { margin: 14px 0 0; color: var(--muted); font: 11px/1.6 var(--mono); opacity: .8; }
 .leaf-colophon a:hover { color: var(--gold); }
+
+/* author story: section headings and lists */
+.author-story .post-content h2 { border: 0; padding: 0; margin: 1.9em 0 .55em; font: 600 13px/1.4 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 12px; }
+.author-story .post-content h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.author-story .post-content ul { padding-left: 1.1em; }
+.author-story .post-content li { margin: .35em 0; }
+.author-story .post-content li::marker { color: var(--gold); }
+.author-story .post-content a { color: var(--gold); text-underline-offset: 3px; }
