@@ -1,8 +1,8 @@
 ---
 title: "whoami"
 ---
-Hey, I'm hallllow. I hack boxes, mostly Active Directory, and write down how I
-did it so I don't forget.
+Hey, I'm hallllow. I hack boxes, mostly Active Directory, and write up how I did
+it to share what I learn and give something back to the community.
 
 Before any of this I was in the Portuguese Army for 6.5 years, at the
 **Regimento de Cavalaria Nº6** in Braga. I was in the Transmissions and
@@ -23,5 +23,6 @@ CPTS (December 2026). OSCP is next.
 
 I'm also doing a master's in Cybersecurity at FCUP.
 
-This blog is where I dump my write-ups, notes and whatever research I think is
-worth sharing.
+I learned most of what I know from other people's write-ups, so this blog is me
+doing the same. Write-ups, notes and whatever research I think can help someone
+else.
